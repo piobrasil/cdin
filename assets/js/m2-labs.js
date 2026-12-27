@@ -43,8 +43,9 @@
       if (t <= 5) { vs.push(Math.max(5, b.v0 + b.a1 * t)); ss.push(b.v0 * t + 0.5 * b.a1 * t * t); }
       else { var dt = t - 5; vs.push(Math.max(5, v5 + b.a2 * dt)); ss.push(s1 + v5 * dt + 0.5 * b.a2 * dt * dt); }
     }
-    L.drawPlot(ctx, 64, 62, 410, 260, { T: T, vals: vs, min: 0, max: b.v0 * 1.1, color: T.accent, fill: 'rgba(217,119,6,0.18)', title: 'v(t) até 5 m/s (t\' = ' + L.fmt(tTot, 2) + ' s)', xLabel: 'Tempo t (s)' });
-    var gpS = L.drawPlot(ctx, 520, 62, 406, 260, { T: T, vals: ss, min: 0, max: Math.max(sTot, 440) * 1.08, color: sTot <= 400 ? T.ok : T.danger, title: 'Distância de pista consumida [m]', xLabel: 'Tempo t (s)' });
+    var hide = L.emDesafioOculto('cv-m2-b2');
+    L.drawPlot(ctx, 64, 62, 410, 260, { T: T, vals: vs, min: 0, max: b.v0 * 1.1, color: T.accent, fill: 'rgba(217,119,6,0.18)', title: hide ? 'v(t) até 5 m/s (t\' = ??? s)' : 'v(t) até 5 m/s (t\' = ' + L.fmt(tTot, 2) + ' s)', xLabel: 'Tempo t (s)' });
+    var gpS = L.drawPlot(ctx, 520, 62, 406, 260, { T: T, vals: ss, min: 0, max: Math.max(sTot, 440) * 1.08, color: hide ? T.primary : (sTot <= 400 ? T.ok : T.danger), title: 'Distância de pista consumida [m]', xLabel: 'Tempo t (s)' });
     ctx.strokeStyle = T.danger; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(520, gpS.ty(400)); ctx.lineTo(926, gpS.ty(400)); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = T.danger; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.fillText('Limite: 400 m', 528, gpS.ty(400) - 8);

@@ -200,7 +200,7 @@
   var PRESETS = {
     mru: {
       id: 'mru',
-      titulo: 'MRU — Trilho de Ar / Viscosidade',
+      titulo: 'MRU — AGV em Corredor Reto',
       nomeX: 't',
       unidadeX: 's',
       nomeY: 's',
@@ -210,18 +210,18 @@
       forcarOrigem: false,
       nota: 'A inclinação (a) fornece a velocidade constante v (em m/s) e o intercepto (b) fornece a posição inicial s₀.',
       linhas: [
-        { x: '0,0', y: '0,10', dy: '0,02' },
-        { x: '0,5', y: '0,31', dy: '0,02' },
-        { x: '1,0', y: '0,49', dy: '0,02' },
-        { x: '1,5', y: '0,72', dy: '0,02' },
-        { x: '2,0', y: '0,90', dy: '0,02' },
-        { x: '2,5', y: '1,11', dy: '0,02' },
-        { x: '3,0', y: '1,32', dy: '0,02' }
+        { x: '0,0', y: '2,0', dy: '0,2' },
+        { x: '1,0', y: '6,4', dy: '0,2' },
+        { x: '2,0', y: '10,8', dy: '0,2' },
+        { x: '3,0', y: '15,5', dy: '0,3' },
+        { x: '4,0', y: '19,9', dy: '0,3' },
+        { x: '5,0', y: '24,3', dy: '0,3' },
+        { x: '6,0', y: '28,9', dy: '0,3' }
       ]
     },
     mruv: {
       id: 'mruv',
-      titulo: 'MRUV — Plano Inclinado (Phyphox)',
+      titulo: 'MRUV — Aceleração / Rampa',
       nomeX: 't',
       unidadeX: 's',
       nomeY: 'Δs',
@@ -229,55 +229,54 @@
       transX: 'x2',
       transY: 'orig',
       forcarOrigem: true,
-      nota: 'Como Δs = (a_mruv / 2)·t², linearizando X em t² a inclinação da reta vale a_mruv / 2.',
+      nota: 'Como Δs = (a/2)·t², linearizando X em t² a inclinação da reta vale a / 2 (m/s²).',
       linhas: [
-        { x: '0,40', y: '0,10', dy: '0,01' },
-        { x: '0,58', y: '0,20', dy: '0,01' },
-        { x: '0,71', y: '0,30', dy: '0,01' },
-        { x: '0,81', y: '0,40', dy: '0,02' },
-        { x: '0,92', y: '0,50', dy: '0,02' },
-        { x: '1,00', y: '0,60', dy: '0,02' },
-        { x: '1,09', y: '0,70', dy: '0,02' }
+        { x: '0,50', y: '0,31', dy: '0,02' },
+        { x: '1,00', y: '1,24', dy: '0,04' },
+        { x: '1,50', y: '2,81', dy: '0,06' },
+        { x: '2,00', y: '4,98', dy: '0,08' },
+        { x: '2,50', y: '7,82', dy: '0,10' },
+        { x: '3,00', y: '11,22', dy: '0,12' }
       ]
     },
     hooke: {
       id: 'hooke',
-      titulo: 'Lei de Hooke — Mola Helicoidal',
-      nomeX: 'Δx',
+      titulo: 'Steiner — Inércia I × d²',
+      nomeX: 'd',
       unidadeX: 'm',
-      nomeY: 'F',
-      unidadeY: 'N',
-      transX: 'orig',
+      nomeY: 'I',
+      unidadeY: 'kg·m²',
+      transX: 'x2',
       transY: 'orig',
-      forcarOrigem: true,
-      nota: 'Como F = k·Δx, o coeficiente angular (a) representa diretamente a constante elástica k da mola (N/m).',
+      forcarOrigem: false,
+      nota: 'Pelo Teorema de Steiner I(d) = I_cm + M·d²: linearizando em d², a inclinação (a) vale a massa M (kg) e o intercepto (b) vale I_cm (kg·m²)!',
       linhas: [
-        { x: '0,020', y: '0,49', dy: '0,05' },
-        { x: '0,041', y: '0,98', dy: '0,05' },
-        { x: '0,059', y: '1,47', dy: '0,05' },
-        { x: '0,080', y: '1,96', dy: '0,05' },
-        { x: '0,099', y: '2,45', dy: '0,05' },
-        { x: '0,122', y: '2,94', dy: '0,05' }
+        { x: '0,00', y: '1,07', dy: '0,04' },
+        { x: '0,20', y: '1,39', dy: '0,05' },
+        { x: '0,30', y: '1,78', dy: '0,05' },
+        { x: '0,40', y: '2,36', dy: '0,06' },
+        { x: '0,50', y: '3,05', dy: '0,08' },
+        { x: '0,60', y: '3,97', dy: '0,09' }
       ]
     },
     queda: {
       id: 'queda',
-      titulo: 'Queda Livre — Tempo × Altura',
+      titulo: 'Rotação — MCUV (ω × t)',
       nomeX: 't',
       unidadeX: 's',
-      nomeY: 'h',
-      unidadeY: 'm',
-      transX: 'x2',
+      nomeY: 'ω',
+      unidadeY: 'rad/s',
+      transX: 'orig',
       transY: 'orig',
-      forcarOrigem: true,
-      nota: 'Com h = (g/2)·t², linearizando X em t² a inclinação (a) vale g/2 ≈ 4,90 m/s² → g ≈ 2·a.',
+      forcarOrigem: false,
+      nota: 'Com ω(t) = ω₀ + α·t, a inclinação (a) fornece a aceleração angular α (rad/s²) e o intercepto (b) fornece ω₀ (rad/s).',
       linhas: [
-        { x: '0,20', y: '0,20', dy: '0,02' },
-        { x: '0,29', y: '0,40', dy: '0,02' },
-        { x: '0,35', y: '0,60', dy: '0,02' },
-        { x: '0,40', y: '0,80', dy: '0,03' },
-        { x: '0,45', y: '1,00', dy: '0,03' },
-        { x: '0,50', y: '1,20', dy: '0,03' }
+        { x: '0,0', y: '2,0', dy: '0,2' },
+        { x: '1,0', y: '6,8', dy: '0,2' },
+        { x: '2,0', y: '11,5', dy: '0,3' },
+        { x: '3,0', y: '16,4', dy: '0,3' },
+        { x: '4,0', y: '21,1', dy: '0,4' },
+        { x: '5,0', y: '25,9', dy: '0,4' }
       ]
     }
   };

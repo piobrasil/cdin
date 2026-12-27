@@ -97,7 +97,7 @@
     var sc = L.setupCanvas('cv-m0-b2', 960, 400); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, T = sc.T, b = st.b2, c = calcB2();
     L.drawSky(ctx, w, 175, T);
-    L.drawHeader(ctx, '2. Encontro de AGVs no Corredor Logístico', 'SP2 • Lista de Revisão', T, w);
+    L.drawHeader(ctx, '2. Encontro de AGVs no Corredor Logístico', 'SP2 • Revisão de Cinemática', T, w);
     var padL = 62, padR = 40, xOf = function (s) { return padL + (s / b.D) * (w - padL - padR); };
     L.drawRoad(ctx, padL, 108, w - padL - padR, 52, T);
 
@@ -177,8 +177,8 @@
       ['N = P·cos θ', L.fmt(N, 1) + ' N', T.ok],
       ['Pₓ = P·sen θ', L.fmt(Px, 1) + ' N', T.accent],
       ['f_at,máx = μ·N', L.fmt(fatMax, 1) + ' N', T.textSec],
-      ['Estado', move ? 'DESLIZA (a > 0)' : 'REPOUSO (estático)', move ? T.danger : T.ok],
-      ['Aceleração a', L.fmt(a, 2) + ' m/s²', T.primary]
+      ['Estado', L.emDesafioOculto('cv-m0-b3') ? 'Oculto no Desafio' : (move ? 'DESLIZA (a > 0)' : 'REPOUSO (estático)'), L.emDesafioOculto('cv-m0-b3') ? T.textSec : (move ? T.danger : T.ok)],
+      ['Aceleração a', L.emDesafioOculto('cv-m0-b3') ? '??? m/s²' : L.fmt(a, 2) + ' m/s²', T.primary]
     ];
     lines.forEach(function (ln, idx) {
       ctx.fillStyle = T.textSec; ctx.fillText(ln[0], rx + 20, ry + 68 + idx * 28);

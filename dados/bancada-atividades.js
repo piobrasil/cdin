@@ -18,7 +18,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #1 • Carrinho Industrial', titulo: 'Tração e Frenagem em Linha de Transporte', enunciado: 'Um carrinho industrial parte do repouso em piso horizontal, é acelerado por uma força de tração controlada até atingir velocidade operacional e depois freia até parar. Modele o DCL em cada fase, calcule a aceleração e discuta limites de segurança.', dica: 'Separe o movimento em aceleração, cruzeiro e frenagem; identifique peso, normal, tração e atrito em cada DCL.' },
-        { tipo: 'sp', tag: 'SP Lista • Assistência à Condução', titulo: 'Frenagem com Tempo de Reação (96 km/h)', enunciado: 'Um veículo a $96\\,\\text{km/h}$ vê o sinal amarelo a $150\\,\\text{m}$. Compare a desaceleração ideal ($-2{,}37\\,\\text{m/s}^2$) com o cenário real incluindo $0{,}8\\,\\text{s}$ de atraso eletrônico e avalie o limite de conforto de $-3{,}0\\,\\text{m/s}^2$.', dica: 'Durante $0{,}8\\,\\text{s}$ o carro anda em MRU: $\\Delta s_r = 26{,}67 \\times 0{,}8 \\approx 21{,}3\\,\\text{m}$.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Assistência à Condução', titulo: 'Frenagem com Tempo de Reação (96 km/h)', enunciado: 'Um veículo a $96\\,\\text{km/h}$ vê o sinal amarelo a $150\\,\\text{m}$. Compare a desaceleração ideal ($-2{,}37\\,\\text{m/s}^2$) com o cenário real incluindo $0{,}8\\,\\text{s}$ de atraso eletrônico e avalie o limite de conforto de $-3{,}0\\,\\text{m/s}^2$.', dica: 'Durante $0{,}8\\,\\text{s}$ o carro anda em MRU: $\\Delta s_r = 26{,}67 \\times 0{,}8 \\approx 21{,}3\\,\\text{m}$.' }
       ]
     },
     m1: {
@@ -31,7 +31,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #2 • Veículo de Inspeção', titulo: 'Ciclo Completo em Corredor Industrial', enunciado: 'Um veículo de inspeção parte de $x=0$ com $v_0=2\\,\\text{m/s}$, acelera a $1{,}5\\,\\text{m/s}^2$ por $8\\,\\text{s}$, mantém cruzeiro por $12\\,\\text{s}$ e freia até parar diante de faixa de pedestres. Determine as equações e distâncias de cada etapa.', dica: 'Em $t=8\\,\\text{s}$: $v=14\\,\\text{m/s}$ e $x=64\\,\\text{m}$. Durante os $12\\,\\text{s}$ de cruzeiro percorre mais $168\\,\\text{m}$.' },
-        { tipo: 'sp', tag: 'SP Lista • Freio Magnético', titulo: 'Desaceleração Variável a = −2t', enunciado: 'Um carrinho de testes entra em frenagem regenerativa a $70\\,\\text{m/s}$ com $a(t)=-2t\\,\\text{m/s}^2$. Calcule $v$ após $10\\,\\text{m}$ e a distância total de parada. Ele para antes da barreira a $100\\,\\text{m}$?', dica: 'Use $a\\,dt = dv \\implies v(t)=70-t^2$ e pare quando $t=\\sqrt{70}\\approx 8{,}37\\,\\text{s}$.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Freio Magnético', titulo: 'Desaceleração Variável a = −2t', enunciado: 'Um carrinho de testes entra em frenagem regenerativa a $70\\,\\text{m/s}$ com $a(t)=-2t\\,\\text{m/s}^2$. Calcule $v$ após $10\\,\\text{m}$ e a distância total de parada. Ele para antes da barreira a $100\\,\\text{m}$?', dica: 'Use $a\\,dt = dv \\implies v(t)=70-t^2$ e pare quando $t=\\sqrt{70}\\approx 8{,}37\\,\\text{s}$.' }
       ]
     },
     m2: {
@@ -44,7 +44,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #3 • Carrinho Autônomo', titulo: 'Análise de Ciclo com Retorno Parcial', enunciado: 'Um AGV de manufatura realiza aceleração, cruzeiro, frenagem, pausa operacional, retorno parcial ($v<0$) e parada. A partir do gráfico $v\\text{–}t$, construa $a\\text{–}t$ e $s\\text{–}t$, diferenciando deslocamento final de distância total percorrida.', dica: 'Some os módulos das áreas para a distância total; mantenha os sinais para o deslocamento resultante.' },
-        { tipo: 'sp', tag: 'SP Lista • Pouso em Pista Curta', titulo: 'Frenagem de Aeronave em Dois Estágios', enunciado: 'A aeronave toca a pista a $70\\,\\text{m/s}$, sofre $a=-10\\,\\text{m/s}^2$ por $5\\,\\text{s}$ e depois $a=-4\\,\\text{m/s}^2$ até atingir $5\\,\\text{m/s}$. Calcule $t\'$, a pista consumida e reprojete o 2º estágio para parar em $380\\,\\text{m}$.', dica: 'Em $t=5\\,\\text{s}$, $v=20\\,\\text{m/s}$ e $s=225\\,\\text{m}$. Restam $155\\,\\text{m}$ para cair de $20$ a $5\\,\\text{m/s}$!' }
+        { tipo: 'sp', tag: 'SP Aplicada • Pouso em Pista Curta', titulo: 'Frenagem de Aeronave em Dois Estágios', enunciado: 'A aeronave toca a pista a $70\\,\\text{m/s}$, sofre $a=-10\\,\\text{m/s}^2$ por $5\\,\\text{s}$ e depois $a=-4\\,\\text{m/s}^2$ até atingir $5\\,\\text{m/s}$. Calcule $t\'$, a pista consumida e reprojete o 2º estágio para parar em $380\\,\\text{m}$.', dica: 'Em $t=5\\,\\text{s}$, $v=20\\,\\text{m/s}$ e $s=225\\,\\text{m}$. Restam $155\\,\\text{m}$ para cair de $20$ a $5\\,\\text{m/s}$!' }
       ]
     },
     m3: {
@@ -57,7 +57,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #4 • Contenção de Cargas', titulo: 'Engate Mecânico de Carro Industrial', enunciado: 'Um carro de $420\\,\\text{kg}$ a $1{,}8\\,\\text{m/s}$ acopla-se a um módulo móvel de $280\\,\\text{kg}$ em repouso. Determine a velocidade final do conjunto, a fração de energia cinética dissipada e avalie requisitos de segurança do batente.', dica: 'Compare $K_i = \\frac{1}{2}(420)(1{,}8)^2 = 680{,}4\\,\\text{J}$ com $K_f = \\frac{1}{2}(700)(1{,}08)^2 = 408{,}2\\,\\text{J}$ (40% dissipada!).' },
-        { tipo: 'sp', tag: 'SP Lista • Colisão Frontal', titulo: 'Perícia de Acidente com Restituição e', enunciado: 'Analise uma colisão entre dois veículos variando o coeficiente de restituição $e$ entre $0$ e $1$ e justifique como zonas de deformação programada dissipam energia protegendo os ocupantes.', dica: 'Quanto menor $e$, maior a energia transformada em deformação plástica da estrutura.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Colisão Frontal', titulo: 'Perícia de Acidente com Restituição e', enunciado: 'Analise uma colisão entre dois veículos variando o coeficiente de restituição $e$ entre $0$ e $1$ e justifique como zonas de deformação programada dissipam energia protegendo os ocupantes.', dica: 'Quanto menor $e$, maior a energia transformada em deformação plástica da estrutura.' }
       ]
     },
     m4: {
@@ -70,7 +70,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #5 • Amortecedor de Carga', titulo: 'Redimensionamento de Impacto (Caixa 12 kg)', enunciado: 'Uma caixa de $12\\,\\text{kg}$ a $4{,}5\\,\\text{m/s}$ é parada por um amortecedor em $0{,}18\\,\\text{s}$. Calcule o impulso e a força média. Se o limite estrutural for $150\\,\\text{N}$, qual o tempo mínimo de amortecimento necessário?', dica: '$J = 54\\,\\text{N}\\cdot\\text{s}$; $F_m = 300\\,\\text{N}$. Para limitar a $150\\,\\text{N}$, é preciso dobrar $\\Delta t$ para $0{,}36\\,\\text{s}$!' },
-        { tipo: 'sp', tag: 'SP Lista • Força Variável F(t)', titulo: 'Integração de Pulso em Batente', enunciado: 'Compare um pulso retangular e um triangular com mesmo impulso $J$ e mesma duração $\\Delta t$. Demonstre por que a força de pico do pulso triangular é o dobro da força média.', dica: 'Área do triângulo: $J = \\frac{1}{2} F_{\\text{pico}} \\Delta t \\implies F_{\\text{pico}} = 2 F_m$.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Força Variável F(t)', titulo: 'Integração de Pulso em Batente', enunciado: 'Compare um pulso retangular e um triangular com mesmo impulso $J$ e mesma duração $\\Delta t$. Demonstre por que a força de pico do pulso triangular é o dobro da força média.', dica: 'Área do triângulo: $J = \\frac{1}{2} F_{\\text{pico}} \\Delta t \\implies F_{\\text{pico}} = 2 F_m$.' }
       ]
     },
     m5: {
@@ -83,7 +83,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #6 • Centrífuga de Laboratório', titulo: 'Análise Cinemática até 2400 rpm', enunciado: 'Uma centrífuga mantém amostras a $r = 0{,}18\\,\\text{m}$ do eixo, partindo do repouso até $2400\\,\\text{rpm}$ em $20\\,\\text{s}$. Calcule $\\omega$, $\\alpha$, o número de voltas na partida, $v$, $a_t$ e $a_c$ (em múltiplos de $g$!).', dica: '$\\omega = 251{,}3\\,\\text{rad/s}$, $a_c = \\omega^2 r \\approx 11.370\\,\\text{m/s}^2 \\approx 1159\\,g$!' },
-        { tipo: 'sp', tag: 'SP Lista • Rotação Parte 1', titulo: 'Aceleração Resultante em Rotor', enunciado: 'Avalie a transição de um rotor de aceleração tangencial dominante (início da partida) para aceleração centrípeta dominante (alta rotação) e explique como isso afeta o projeto de fixação das pás.', dica: '$|\\vec{a}| = \\sqrt{a_t^2 + a_c^2}$: em regime, $a_c$ cresce com $\\omega^2$!' }
+        { tipo: 'sp', tag: 'SP Aplicada • Rotação Parte 1', titulo: 'Aceleração Resultante em Rotor', enunciado: 'Avalie a transição de um rotor de aceleração tangencial dominante (início da partida) para aceleração centrípeta dominante (alta rotação) e explique como isso afeta o projeto de fixação das pás.', dica: '$|\\vec{a}| = \\sqrt{a_t^2 + a_c^2}$: em regime, $a_c$ cresce com $\\omega^2$!' }
       ]
     },
     m6: {
@@ -96,7 +96,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #7 • Caixa Redutora', titulo: 'Comparação de Duas Alternativas de Transmissão', enunciado: 'Compare uma transmissão por correia e um par de engrenagens externas para reduzir a rotação de um motor em razão 3:1. Analise velocidades lineares, sentidos de giro, manutenção, perdas por escorregamento e segurança.', dica: 'Correia absorve choques e permite maior distância entre eixos; engrenagens garantem sincronismo exato sem escorregamento.' },
-        { tipo: 'sp', tag: 'SP Lista • Rotação Parte 2', titulo: 'Trem de Engrenagens em Redução', enunciado: 'Em um sistema motor–polia–eixo–engrenagem, rastreie $\\omega$ e $\\alpha$ passo a passo desde o eixo de entrada até o tambor de saída, verificando a compatibilidade com o limite de rotação da carga.', dica: 'Use $v_A = v_B$ em cada contato/correia e $\\omega_B = \\omega_C$ em cada eixo compartilhado.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Rotação Parte 2', titulo: 'Trem de Engrenagens em Redução', enunciado: 'Em um sistema motor–polia–eixo–engrenagem, rastreie $\\omega$ e $\\alpha$ passo a passo desde o eixo de entrada até o tambor de saída, verificando a compatibilidade com o limite de rotação da carga.', dica: 'Use $v_A = v_B$ em cada contato/correia e $\\omega_B = \\omega_C$ em cada eixo compartilhado.' }
       ]
     },
     m7: {
@@ -109,7 +109,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #8 • Tambor Transportador', titulo: 'Seleção de Geometria para Eficiência Energética', enunciado: 'Um transportador industrial precisa acelerar e frear um tambor/rolete frequentemente. Compare um cilindro maciço, um cilindro vazado e um anel fino de mesma massa e raio externo. Qual minimiza a energia consumida na partida?', dica: 'Menor $I$ significa menor torque e menor energia $K = \\frac{1}{2}I\\omega^2$ exigida a cada partida.' },
-        { tipo: 'sp', tag: 'SP Lista • Momento de Inércia', titulo: 'Cálculo em Sistemas de Partículas e Barras', enunciado: 'Modele um rotor com massas discretas fixadas em uma haste delgada e determine $I$ e o raio de giração equivalente $k$.', dica: 'Lembre-se de somar a contribuição da haste ($\\frac{1}{12}mL^2$ ou $\\frac{1}{3}mL^2$) com $\\sum m_i r_i^2$!' }
+        { tipo: 'sp', tag: 'SP Aplicada • Momento de Inércia', titulo: 'Cálculo em Sistemas de Partículas e Barras', enunciado: 'Modele um rotor com massas discretas fixadas em uma haste delgada e determine $I$ e o raio de giração equivalente $k$.', dica: 'Lembre-se de somar a contribuição da haste ($\\frac{1}{12}mL^2$ ou $\\frac{1}{3}mL^2$) com $\\sum m_i r_i^2$!' }
       ]
     },
     m8: {
@@ -122,7 +122,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #9 • Placa Rotativa Excêntrica', titulo: 'Módulo de Inspeção (1,20 m × 0,40 m)', enunciado: 'Uma placa retangular metálica delgada de $1{,}20\\,\\text{m} \\times 0{,}40\\,\\text{m}$ gira em torno de um eixo perpendicular deslocado $d = 0{,}50\\,\\text{m}$ do CM. Calcule $I_{\\text{cm}} = \\frac{1}{12}M(a^2+b^2)$, aplique Steiner e avalie o impacto da excentricidade.', dica: 'Note que $Md^2$ pode dominar sobre $I_{\\text{cm}}$ mesmo com deslocamentos moderados!' },
-        { tipo: 'sp', tag: 'SP Lista • Corpo Composto', titulo: 'Haste com Disco e Furo Excêntrico', enunciado: 'Determine o momento de inércia total de um conjunto soldado usando Steiner em cada peça — lembrando de subtrair furos vazados (com sua própria parcela $I_{\\text{cm}} + M_{\\text{furo}}d^2$).', dica: 'Princípio da superposição: $I_{\\text{total}} = I_{\\text{base}} + I_{\\text{adicional}} - I_{\\text{furo}}$.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Corpo Composto', titulo: 'Haste com Disco e Furo Excêntrico', enunciado: 'Determine o momento de inércia total de um conjunto soldado usando Steiner em cada peça — lembrando de subtrair furos vazados (com sua própria parcela $I_{\\text{cm}} + M_{\\text{furo}}d^2$).', dica: 'Princípio da superposição: $I_{\\text{total}} = I_{\\text{base}} + I_{\\text{adicional}} - I_{\\text{furo}}$.' }
       ]
     },
     m9: {
@@ -135,7 +135,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #10 • Barra Articulada', titulo: 'Múltiplas Forças e Aceleração Angular', enunciado: 'Uma barra rígida articulada em uma extremidade recebe múltiplas forças em pontos e ângulos distintos. Calcule o torque de cada força (com sinal!), o torque resultante, $\\alpha$ e a potência instantânea.', dica: 'Escolha o sentido anti-horário como positivo e sempre projete $F_\\perp = F\\sin\\theta$.' },
-        { tipo: 'sp', tag: 'SP Lista • Torque & Potência', titulo: 'Acionamento de Tambor / Elevador', enunciado: 'Dimensione o torque e a potência mínima de um motor elétrico para elevar uma carga usando polia de inércia não desprezível dentro de um tempo de aceleração especificado.', dica: 'Some o torque necessário para vencer o peso ($mgR$) ao torque de aceleração ($I\\alpha + maR$).' }
+        { tipo: 'sp', tag: 'SP Aplicada • Torque & Potência', titulo: 'Acionamento de Tambor / Elevador', enunciado: 'Dimensione o torque e a potência mínima de um motor elétrico para elevar uma carga usando polia de inércia não desprezível dentro de um tempo de aceleração especificado.', dica: 'Some o torque necessário para vencer o peso ($mgR$) ao torque de aceleração ($I\\alpha + maR$).' }
       ]
     },
     m10: {
@@ -148,7 +148,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #11 • Volante de Inércia', titulo: 'Carro de Inspeção em Deslocamento Radial', enunciado: 'Um volante de inércia gira livremente enquanto um carro de inspeção move-se radialmente sobre sua estrutura. Determine a nova velocidade angular $\\omega_f$, verifique o limite de segurança de rotação e proponha recomendações operacionais.', dica: 'Lembre-se: $I_{\\text{total}}(r) = I_{\\text{volante}} + m_{\\text{carro}} r^2$.' },
-        { tipo: 'sp', tag: 'SP Lista • Plataforma Giratória', titulo: 'Aproximação de Operador ao Eixo', enunciado: 'Analise a mudança de $\\omega$ e de $K_{\\text{rot}}$ quando massas são deslocadas radialmente em uma plataforma industrial e explique de onde vem a energia adicional quando $\\omega$ cresce.', dica: 'A energia adicional provém do trabalho realizado pelas forças internas radiais.' }
+        { tipo: 'sp', tag: 'SP Aplicada • Plataforma Giratória', titulo: 'Aproximação de Operador ao Eixo', enunciado: 'Analise a mudança de $\\omega$ e de $K_{\\text{rot}}$ quando massas são deslocadas radialmente em uma plataforma industrial e explique de onde vem a energia adicional quando $\\omega$ cresce.', dica: 'A energia adicional provém do trabalho realizado pelas forças internas radiais.' }
       ]
     },
     m11: {
@@ -161,7 +161,7 @@
       ],
       slides: [
         { tipo: 'sp', tag: 'SP Aula #12 • Frenagem Controlada', titulo: 'Disco Industrial sob Torque Variável M(t) = −1200 + 200t', enunciado: 'Um disco homogêneo ($M=40\\,\\text{kg}, R=0{,}50\\,\\text{m}$) gira a $18\\,\\text{rad/s}$ e sofre um torque resistente $M(t) = -1200 + 200t\\,\\text{N}\\cdot\\text{m}$. Modele $\\Delta L = \\int M(t)\\,dt$ e determine o instante exato de parada.', dica: '$I = \\frac{1}{2}(40)(0{,}5)^2 = 5\\,\\text{kg}\\cdot\\text{m}^2$, logo $L_0 = 90\\,\\text{N}\\cdot\\text{m}\\cdot\\text{s}$. Resolva $-1200t + 100t^2 = -90$!' },
-        { tipo: 'sp', tag: 'SP Lista • Impacto Excêntrico', titulo: 'Barra de Proteção contra Impactos (e = 0,7)', enunciado: 'Uma barra fina de $3\\,\\text{kg}$ e $0{,}9\\,\\text{m}$ suspensa em A é atingida por uma bola de $0{,}5\\,\\text{kg}$ a $15\\,\\text{m/s}$ em $d=0{,}6\\,\\text{m}$ ($e=0{,}7$). Encontre $\\omega=7{,}73\\,\\text{rad/s}$ e reprojete $d$ para limitar $\\omega$ a $5{,}0\\,\\text{rad/s}$.', dica: 'Monte a conservação de $L_A$ junto com $e = (\\omega d - v\')/v$!' }
+        { tipo: 'sp', tag: 'SP Aplicada • Impacto Excêntrico', titulo: 'Barra de Proteção contra Impactos (e = 0,7)', enunciado: 'Uma barra fina de $3\\,\\text{kg}$ e $0{,}9\\,\\text{m}$ suspensa em A é atingida por uma bola de $0{,}5\\,\\text{kg}$ a $15\\,\\text{m/s}$ em $d=0{,}6\\,\\text{m}$ ($e=0{,}7$). Encontre $\\omega=7{,}73\\,\\text{rad/s}$ e reprojete $d$ para limitar $\\omega$ a $5{,}0\\,\\text{rad/s}$.', dica: 'Monte a conservação de $L_A$ junto com $e = (\\omega d - v\')/v$!' }
       ]
     }
   };

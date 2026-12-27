@@ -26,12 +26,13 @@
 
     ctx.fillStyle = T.dark ? '#1B2A47' : '#F8FAFC'; ctx.strokeStyle = T.border; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(530, 82, 380, 244, 12); ctx.fill(); ctx.stroke();
+    var h9 = L.emDesafioOculto('cv-m9-b1');
     var rows = [
       ['Inércia polia (½MR²)', L.fmt(I, 3) + ' kg·m²', T.primary],
-      ['Aceleração linear a', L.fmt(a, 2) + ' m/s²', T.accent],
-      ['Aceleração angular α', L.fmt(alpha, 2) + ' rad/s²', T.primary],
-      ['Tração no cabo T', L.fmt(tr, 2) + ' N', T.ok],
-      ['Torque na polia (T·R)', L.fmt(tau, 2) + ' N·m', T.danger],
+      ['Aceleração linear a', h9 ? '??? m/s²' : L.fmt(a, 2) + ' m/s²', T.accent],
+      ['Aceleração angular α', h9 ? '??? rad/s²' : L.fmt(alpha, 2) + ' rad/s²', T.primary],
+      ['Tração no cabo T', h9 ? '??? N' : L.fmt(tr, 2) + ' N', T.ok],
+      ['Torque na polia (T·R)', h9 ? '??? N·m' : L.fmt(tau, 2) + ' N·m', T.danger],
       ['Comparação ideal (I=0)', '9,81 m/s² (queda livre)', T.textSec]
     ];
     ctx.font = '700 12.5px ui-monospace, monospace';

@@ -2639,6 +2639,83 @@ body.em-projetor-bancada .bancada-slide-corpo .btn-row button {
   gap: 0.5rem;
   align-items: stretch;
 }
+.lab-selector-bar.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.lab-model-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+.lab-model-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  padding: 0.25rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.lab-model-lvl {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-sec);
+  padding: 0 0.3rem;
+}
+.lab-model-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.64rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.lab-model-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.lab-model-btn.ativo {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.lab-model-btn.lvl-medio.ativo {
+  background: var(--amber);
+  color: #FFFFFF;
+}
+.lab-model-btn.lvl-complexo.ativo {
+  background: #7C2D12;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .lab-model-btn.lvl-complexo.ativo {
+  background: #EA580C;
+  color: #FFFFFF;
+}
+.lab-model-desc {
+  font-size: 0.84rem;
+  color: var(--text-sec);
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+html[data-theme="dark"] .lab-model-desc {
+  background: rgba(251, 146, 60, 0.10);
+}
 .lab-sel-btn {
   display: flex;
   flex-direction: column;
@@ -3350,6 +3427,23 @@ body.modo-projetor .exemplo-revelavel-corpo {
   display: flex;
   flex-direction: column;
   gap: 0.38rem;
+}
+.lab-guia-passos > li {
+  margin-top: 0.1rem;
+}
+.lab-guia-subpassos {
+  margin: 0.28rem 0 0.2rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  font-size: 0.86rem;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+.lab-guia-subpassos strong {
+  color: var(--text-main);
 }
 .lab-guia-grid {
   display: grid;

@@ -158,7 +158,7 @@
     overlayEl.innerHTML =
       '<div class="pitch-page-overlay-box">' +
         '<div class="pitch-page-overlay-head">' +
-          '<strong class="pitch-page-overlay-title" id="pitch-page-overlay-title">CFIS</strong>' +
+          '<strong class="pitch-page-overlay-title" id="pitch-page-overlay-title">CDIN</strong>' +
           '<div class="pitch-page-overlay-actions">' +
             '<a class="btn btn-outline btn-sm" id="pitch-page-overlay-ext" href="index.html">Abrir página inteira ↗</a>' +
             '<button type="button" class="btn btn-primary btn-sm" id="pitch-page-overlay-close">✕ Fechar</button>' +
@@ -179,7 +179,7 @@
 
   function abrirOverlayPagina(href, titulo) {
     construirOverlayPagina();
-    if (overlayTitle) overlayTitle.textContent = titulo || 'Visualização — CFIS';
+    if (overlayTitle) overlayTitle.textContent = titulo || 'Visualização — CDIN';
     if (overlayOpenExt) overlayOpenExt.setAttribute('href', href);
     if (overlayFrame) overlayFrame.setAttribute('src', href);
     overlayEl.classList.add('aberto');
@@ -225,7 +225,7 @@
 
       ev.preventDefault();
       var href = a.getAttribute('href');
-      var txt = (a.getAttribute('data-overlay-titulo') || a.textContent || 'CFIS').replace(/\s+/g, ' ').replace(/[→↗]+$/, '').trim();
+      var txt = (a.getAttribute('data-overlay-titulo') || a.textContent || 'CDIN').replace(/\s+/g, ' ').replace(/[→↗]+$/, '').trim();
       abrirOverlayPagina(href, txt);
     });
   }
@@ -820,84 +820,102 @@
         }
       }
     } else {
-      var v0 = p1, th = p2;
-      var r = th * Math.PI / 180;
-      var g = 10;
-      var vx = v0 * Math.cos(r);
-      var vy = v0 * Math.sin(r);
-      var tVoo = (2 * vy) / g;
-      var Hmax = (vy * vy) / (2 * g);
-      var alcance = (v0 * v0 * Math.sin(2 * r)) / g;
+      // CDIN — Mini simulador de Torque & Aceleração Angular (M9)
+      var F = p1, th = p2;
+      var rad = th * Math.PI / 180;
+      var R = 0.50;
+      var I = 2.0;
+      var dPerp = R * Math.sin(rad);
+      var tau = F * dPerp;
+      var alfa = tau / I;
 
-      if (v1El) v1El.textContent = fmtBr(v0, 0) + ' m/s';
+      if (v1El) v1El.textContent = fmtBr(F, 0) + ' N';
       if (v2El) v2El.textContent = fmtBr(th, 0) + '°';
-      if (t1) t1.textContent = fmtBr(alcance, 1) + ' m';
-      if (t2) t2.textContent = fmtBr(Hmax, 1) + ' m';
-      if (t3) t3.textContent = fmtBr(tVoo, 2) + ' s';
+      if (t1) t1.textContent = fmtBr(tau, 1) + ' N·m';
+      if (t2) {
+        t2.textContent = fmtBr(alfa, 2) + ' rad/s²';
+        t2.style.color = tc.primary;
+      }
+      if (t3) t3.textContent = fmtBr(dPerp, 2) + ' m';
 
-      var ox = 46, oy = H - 34;
-      var plotW = W - 78, plotH = H - 62;
-      var sx = plotW / 128;
-      var sy = plotH / 64;
+      var cx = 215, cy = H / 2 + 4, rPx = 76;
+      var frac = (tAnim == null) ? 0 : tAnim;
+      var phi = 0.5 * alfa * Math.pow(frac * 1.4, 2);
 
-      ctx.strokeStyle = tc.axis;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy); ctx.lineTo(ox + plotW + 10, oy);
-      ctx.moveTo(ox, oy); ctx.lineTo(ox, 16);
-      ctx.stroke();
-
-      ctx.fillStyle = tc.textSec;
-      ctx.font = '700 10.5px ui-monospace, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText('x (m)', ox + plotW + 8, oy + 16);
-      ctx.textAlign = 'left';
-      ctx.fillText('y (m)', ox + 8, 22);
-
+      // Disco rotativo
+      ctx.fillStyle = tc.dark ? 'rgba(251,146,60,0.16)' : 'rgba(154,52,18,0.10)';
       ctx.strokeStyle = tc.primary;
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      for (var i = 0; i <= 60; i++) {
-        var ti = (tVoo * i) / 60;
-        var xi = vx * ti;
-        var yi = vy * ti - 0.5 * g * ti * ti;
-        var px = ox + xi * sx;
-        var py = oy - yi * sy;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-      var xApex = ox + (alcance / 2) * sx;
-      var yApex = oy - Hmax * sy;
-      ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = tc.accent;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(xApex, oy); ctx.lineTo(xApex, yApex); ctx.stroke();
-      ctx.restore();
+      // Raios marcadores girando com phi
+      ctx.strokeStyle = tc.gridMajor;
+      ctx.lineWidth = 1.6;
+      for (var k = 0; k < 4; k++) {
+        var ak = phi + k * Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ak) * rPx, cy + Math.sin(ak) * rPx);
+        ctx.stroke();
+      }
       ctx.fillStyle = tc.accent;
-      ctx.font = '800 10.5px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('H = ' + fmtBr(Hmax, 1) + ' m', xApex, Math.max(18, yApex - 8));
+      ctx.beginPath(); ctx.arc(cx + Math.cos(phi) * (rPx - 14), cy + Math.sin(phi) * (rPx - 14), 5, 0, Math.PI * 2); ctx.fill();
+
+      // Pivô central
+      ctx.fillStyle = tc.axis;
+      ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = tc.bg;
+      ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI * 2); ctx.fill();
+
+      // Ponto de aplicação na borda direita
+      var px = cx + rPx, py = cy;
+      var fLen = 30 + (F / 80) * 62;
+      var fxEnd = px + Math.cos(rad) * fLen;
+      var fyEnd = py - Math.sin(rad) * fLen;
 
       if (window.CFIS && window.CFIS.desenharSeta) {
-        var vecEsc = 2.0;
-        window.CFIS.desenharSeta(ctx, ox, oy, ox + vx * vecEsc, oy, {
-          cor: tc.ok, largura: 2.2, rotulo: 'v₀ₓ', offX: 0, offY: 13, corHalo: tc.bg
+        window.CFIS.desenharSeta(ctx, cx, cy, px, py, {
+          cor: tc.textSec, largura: 2.2, rotulo: 'r = 0,5 m', offX: 0, offY: 16, corHalo: tc.bg
         });
-        window.CFIS.desenharSeta(ctx, ox, oy, ox + vx * vecEsc, oy - vy * vecEsc, {
-          cor: tc.danger, largura: 3.1, rotulo: 'v₀', offX: Math.cos(r) * 12, offY: -Math.sin(r) * 10, corHalo: tc.bg
+        window.CFIS.desenharSeta(ctx, px, py, fxEnd, fyEnd, {
+          cor: tc.danger, largura: 3.4, rotulo: 'F', offX: Math.cos(rad) * 14, offY: -Math.sin(rad) * 12, corHalo: tc.bg
         });
       }
 
-      var frac = (tAnim == null) ? 0.5 : tAnim;
-      var tp = frac * tVoo;
-      var xp = ox + vx * tp * sx;
-      var yp = oy - (vy * tp - 0.5 * g * tp * tp) * sy;
+      // Arco do ângulo theta
+      ctx.strokeStyle = tc.accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(px, py, 24, -rad, 0, false);
+      ctx.stroke();
       ctx.fillStyle = tc.accent;
-      ctx.beginPath(); ctx.arc(xp, yp, 6.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = tc.bg; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.font = '800 10.5px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmtBr(th, 0) + '°', px + 26, py - 10);
+
+      // Barra lateral de desempenho (torque vs máximo)
+      var bx = 378, bw = 132, tauMax = 80 * R;
+      var pct = Math.min(1, tau / tauMax);
+      ctx.fillStyle = tc.text;
+      ctx.font = '800 11px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('I = 2,0 kg·m²', bx, 64);
+      ctx.fillStyle = tc.textSec;
+      ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText('Torque τ / τ_máx', bx, 96);
+      ctx.fillStyle = tc.gridMinor;
+      ctx.fillRect(bx, 106, bw, 18);
+      ctx.fillStyle = tc.primary;
+      ctx.fillRect(bx, 106, bw * pct, 18);
+      ctx.strokeStyle = tc.border; ctx.lineWidth = 1; ctx.strokeRect(bx, 106, bw, 18);
+      ctx.fillStyle = tc.primary;
+      ctx.font = '800 12px ui-monospace, monospace';
+      ctx.fillText(fmtBr(tau, 1) + ' N·m', bx, 142);
+      ctx.fillStyle = tc.ok;
+      ctx.fillText('α = ' + fmtBr(alfa, 2) + ' rad/s²', bx, 166);
+      ctx.fillStyle = tc.textSec;
+      ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('τ_máx = 40 N·m (90°)', bx, 190);
     }
 
     if (window.CFIS && window.CFIS.desenharMarcaDagua) {
@@ -1001,19 +1019,19 @@
       }
     } : {
       d1: {
-        user: 'Esqueci por que $45^\\circ$ dá o maior alcance sem arrasto...',
-        direto: 'Porque $\\sin(90^\\circ) = 1$ na fórmula $A = \\frac{v_0^2}{g}\\sin(2\\theta)$.',
-        guru: 'Ótima dúvida! Em vez de decorar: se você chutar muito baixo ($10^\\circ$), o que falta pra bola ir longe? E se chutar quase pra cima ($85^\\circ$)? Agora teste no simulador ao lado como $\\sin(2\\theta)$ equilibra os dois!'
+        user: 'Por que o torque é máximo em $\\theta = 90^\\circ$ e zero em $0^\\circ$?',
+        direto: 'Porque $\\sin 90^\\circ = 1$ e $\\sin 0^\\circ = 0$ na fórmula $\\tau = Fr\\sin\\theta$.',
+        guru: 'Pense numa porta: se você empurrar <strong>de encontro à dobradiça</strong> ($0^\\circ$), ela gira? E se empurrar bem perpendicular ($90^\\circ$)? Teste no Mini-Lab ao lado variando $\\theta$!'
       },
       d2: {
-        user: 'Tenho vergonha de perguntar: quando uso $\\sin$ ou $\\cos$?',
-        direto: 'Com ângulo colado é cos, oposto é sin.',
-        guru: 'Relaxa, todo mundo confunde isso! Desenhe o triângulo com o ângulo $\\theta$: o cateto que <strong>encosta</strong> nele (adjacente) usa $\\cos\\theta$; o que fica <strong>do outro lado</strong> (oposto) usa $\\sin\\theta$. Quer testar no vetor $\\vec{v}_0$?'
+        user: 'Tenho dúvida: quando somo $+Md^2$ no Teorema de Steiner?',
+        direto: 'Sempre usa $I = I_{\\text{cm}} + Md^2$.',
+        guru: 'A regra de ouro tem 2 checagens rápidas: (1) os dois eixos são <strong>paralelos</strong>? (2) o $I_{\\text{cm}}$ passa mesmo pelo <strong>centro de massa</strong>? Se faltar a 2ª, passe pelo CM primeiro!'
       },
       d3: {
-        user: 'Sempre esqueço de converter km/h para m/s!',
-        direto: 'Divide por 3,6.',
-        guru: 'Vamos entender o porquê pra você nunca mais esquecer: $1\\,\\text{km}$ tem quantos metros? E $1\\,\\text{h}$ tem quantos segundos? Divide um pelo outro e veja aparecer o $3{,}6$!'
+        user: 'Sempre me enrolo convertendo rpm para rad/s!',
+        direto: 'Multiplica por $2\\pi/60$.',
+        guru: 'Vamos deduzir em 2 passos pra nunca esquecer: cada volta tem $2\\pi$ radianos, e cada minuto tem $60$ segundos. Logo $N\\,\\text{rpm} = N\\cdot\\frac{2\\pi}{60}\\,\\text{rad/s}$!'
       }
     };
 
@@ -1024,7 +1042,7 @@
       box.innerHTML =
         '<div class="pitch-guru-msg user"><strong>Você:</strong> ' + d.user + '</div>' +
         '<div class="pitch-guru-msg bad"><strong>IA comum (copia e esquece):</strong> ' + d.direto + '</div>' +
-        '<div class="pitch-guru-msg good"><strong>Guru CFIS:</strong> ' + d.guru + '</div>';
+        '<div class="pitch-guru-msg good"><strong>Guru CDIN:</strong> ' + d.guru + '</div>';
       renderMath(box);
     }
 
@@ -1092,10 +1110,10 @@
     { x: 4.0, y: 139.6 },
     { x: 6.0, y: 160.8 }
   ] : [
-    { x: 0.02, y: 1.0 },
-    { x: 0.04, y: 2.1 },
-    { x: 0.06, y: 2.9 },
-    { x: 0.08, y: 4.1 }
+    { x: 0.00, y: 0.50 },
+    { x: 0.09, y: 0.87 },
+    { x: 0.25, y: 1.49 },
+    { x: 0.49, y: 2.48 }
   ];
 
   function calcularMMQ(pts) {
@@ -1149,8 +1167,8 @@
     var bEl = byId('pitch-mmq-b');
     var r2El = byId('pitch-mmq-r2');
     if (fit) {
-      if (aEl) aEl.textContent = fmtBr(fit.a, isCFIS2() ? 2 : 1) + (isCFIS2() ? ' kPa/m' : ' N/m');
-      if (bEl) bEl.textContent = fmtBr(fit.b, isCFIS2() ? 1 : 2) + (isCFIS2() ? ' kPa' : ' N');
+      if (aEl) aEl.textContent = fmtBr(fit.a, 2) + (isCFIS2() ? ' kPa/m' : ' kg');
+      if (bEl) bEl.textContent = fmtBr(fit.b, 2) + (isCFIS2() ? ' kPa' : ' kg·m²');
       if (r2El) r2El.textContent = fmtBr(fit.r2, 4);
     } else {
       if (aEl) aEl.textContent = '—';
@@ -1253,12 +1271,12 @@
     ctx.font = '700 10.5px ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(isCFIS2() ? 'Profundidade h (m)' : 'Deformação Δx (m)', padL + pW / 2, H - 8);
+    ctx.fillText(isCFIS2() ? 'Profundidade h (m)' : 'Afastamento² d² (m²)', padL + pW / 2, H - 8);
     ctx.save();
     ctx.translate(14, padT + pH / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textBaseline = 'middle';
-    ctx.fillText(isCFIS2() ? 'Pressão p (kPa)' : 'Força F (N)', 0, 0);
+    ctx.fillText(isCFIS2() ? 'Pressão p (kPa)' : 'Inércia I (kg·m²)', 0, 0);
     ctx.restore();
 
     if (window.CFIS && window.CFIS.desenharMarcaDagua) {

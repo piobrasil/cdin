@@ -29,10 +29,10 @@ Derivado da arquitetura consolidada da **CFIS / CFIS2** (100% HTML5, CSS3 e JS E
 
 ## 3. Recursos da Plataforma
 - **36 bancadas interativas `<canvas>` HiDPI (3 por módulo)** via [cdin-lab-engine.js](assets/js/cdin-lab-engine.js) + `m0-labs.js`–`m11-labs.js`, com suporte a **Modo Escuro** (`CFIS.temaCanvas()`), vetores padronizados, **marca d'água** (`CFIS.desenharMarcaDagua()`) e **Export PNG 2×**.
-- **48 ilustrações físicas SVG animadas em 3 etapas** na aba *Conceito & Síntese*, com badges em **LaTeX/KaTeX** real (`.ilustra-latex-badge`).
+- **48 ilustrações físicas SVG animadas em 3 etapas** na aba *Conceito & Síntese*, com badges em **LaTeX/KaTeX** real (`.ilustra-latex-badge`) e **240 pares Exemplo/Desafio** (480 cartões em `dados/cdin-exdes.js`).
 - **Guia *Saiba Mais* (`saiba-mais.html`):** 48 tópicos alinhados 1:1 com os slides (`M0`–`M11`), com SVGs físicos nítidos, ponte matemática, exemplos resolvidos e erros comuns.
 - **Folha de Fórmulas (`formulas.html`) & Gerador de Listas (`listas.html`)** dinâmicos com QR-Codes e Versão Aluno + Gabarito.
-- **Simulado Cronometrado (`simulado.html`)**, **Lab de Dados MMQ (`lab-dados.html`)**, **Busca Global (`Ctrl+K` / `⌘K`)**, **Meu Progresso** (`cdin_*`), **PWA offline** (`manifest.json` + `sw.js`).
+- **Simulado Cronometrado (`simulado.html`)**, **Lab de Dados MMQ (`lab-dados.html`)** com presets **MRU / MRUV / Steiner ($I\times d^2$) / MCUV ($\omega\times t$)**, **Busca Global (`Ctrl+K` / `⌘K`)**, **Meu Progresso** (`cdin_*`), **PWA offline** (`manifest.json` + `sw.js`).
 - **Banco de questões:** 5 Prof + 5 Aluno + 2 SPs + 21 graduadas por módulo = **396 itens**.
 - **Integrações Google Apps Script:** desativadas por padrão (`''` em `dados/config-cfis.js`) para operar imediatamente em **Modo Demo/Offline seguro**; basta inserir URLs próprias da disciplina quando publicar.
 

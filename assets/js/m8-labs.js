@@ -47,10 +47,11 @@
     var ex = cx + b.d * pxM;
     ctx.strokeStyle = T.danger; ctx.lineWidth = 3.5; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(ex, 68); ctx.lineTo(ex, 214); ctx.stroke(); ctx.setLineDash([]);
+    var h82 = L.emDesafioOculto('cv-m8-b2');
     ctx.fillStyle = T.text; ctx.font = '800 14px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('I(cm) = ' + L.fmt(Icm, 3) + ' kg·m²   |   M·d² = ' + L.fmt(b.M * b.d * b.d, 3) + ' kg·m²   |   I = ' + L.fmt(I, 3) + ' kg·m²', cx, 290);
+    ctx.fillText(h82 ? 'I(cm) = ???   |   M·d² = ???   |   I = ??? kg·m²' : 'I(cm) = ' + L.fmt(Icm, 3) + ' kg·m²   |   M·d² = ' + L.fmt(b.M * b.d * b.d, 3) + ' kg·m²   |   I = ' + L.fmt(I, 3) + ' kg·m²', cx, 290);
     ctx.fillStyle = T.primary; ctx.font = '800 13px ui-monospace, monospace';
-    ctx.fillText('Fator de multiplicação sobre o CM: ' + L.fmt(I / Icm, 2) + '×', cx, 326);
+    ctx.fillText(h82 ? 'Fator de multiplicação sobre o CM: ???×' : 'Fator de multiplicação sobre o CM: ' + L.fmt(I / Icm, 2) + '×', cx, 326);
     L.wm(ctx, w, h);
     L.setText('m8-b2-m-v', b.M + ' kg'); L.setText('m8-b2-l-v', L.fmt(b.L, 2) + ' m'); L.setText('m8-b2-d-v', L.fmt(b.d, 2) + ' m');
     L.setText('k-m8-b2cm', L.fmt(Icm, 3) + ' kg·m²'); L.setText('k-m8-b2tot', L.fmt(I, 3) + ' kg·m²'); L.setText('k-m8-b2f', L.fmt(I / Icm, 2) + '×');
@@ -71,13 +72,14 @@
 
     ctx.fillStyle = T.dark ? '#1B2A47' : '#F8FAFC'; ctx.strokeStyle = T.border; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(520, 82, 390, 240, 12); ctx.fill(); ctx.stroke();
+    var h8 = L.emDesafioOculto('cv-m8-b3');
     var rows = [
       ['Disco cheio (I₁)', L.fmt(I1, 4) + ' kg·m²', T.primary],
       ['Massa removida (m_f)', L.fmt(M2, 3) + ' kg', T.danger],
       ['I_furo no CM', L.fmt(0.5 * M2 * b.r * b.r, 4) + ' kg·m²', T.textSec],
       ['Parcela Steiner (m_f·d²)', L.fmt(M2 * b.d * b.d, 4) + ' kg·m²', T.accent],
-      ['I_furo subtraído (I₂)', '-' + L.fmt(I2, 4) + ' kg·m²', T.danger],
-      ['I resultante (I₁ − I₂)', L.fmt(Iliq, 4) + ' kg·m²', T.ok]
+      ['I_furo subtraído (I₂)', h8 ? '???' : '-' + L.fmt(I2, 4) + ' kg·m²', T.danger],
+      ['I resultante (I₁ − I₂)', h8 ? '??? kg·m²' : L.fmt(Iliq, 4) + ' kg·m²', T.ok]
     ];
     ctx.font = '700 12.5px ui-monospace, monospace';
     rows.forEach(function (r, idx) {

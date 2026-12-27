@@ -28,19 +28,20 @@
 
     // Barras comparativas
     var bx = 480, bw = 420;
+    var h101 = L.emDesafioOculto('cv-m10-b1');
     function bar(y, lbl, v0, vf, u, cor) {
       var mx = Math.max(v0, vf, 0.1);
       ctx.fillStyle = T.text; ctx.font = '800 12px ui-monospace, monospace'; ctx.textAlign = 'left';
-      ctx.fillText(lbl + ': ' + L.fmt(v0, 2) + ' → ' + L.fmt(vf, 2) + ' ' + u, bx, y - 8);
+      ctx.fillText(h101 ? lbl + ': ' + L.fmt(v0, 2) + ' → ??? ' + u : lbl + ': ' + L.fmt(v0, 2) + ' → ' + L.fmt(vf, 2) + ' ' + u, bx, y - 8);
       ctx.fillStyle = T.gridMajor; ctx.fillRect(bx, y, bw, 18); ctx.fillRect(bx, y + 22, bw, 18);
       ctx.fillStyle = T.textSec; ctx.globalAlpha = 0.55; ctx.fillRect(bx, y, bw * (v0 / mx), 18); ctx.globalAlpha = 1;
-      ctx.fillStyle = cor; ctx.fillRect(bx, y + 22, bw * (vf / mx), 18);
+      ctx.fillStyle = h101 ? T.textSec : cor; ctx.fillRect(bx, y + 22, h101 ? bw * 0.5 : bw * (vf / mx), 18);
     }
     bar(98, 'Inércia I', I0, If, 'kg·m²', T.primary);
     bar(182, 'Velocidade ω', b.w0, wf, 'rad/s', T.accent);
     bar(266, 'Energia K_rot', K0, Kf, 'J', T.danger);
     ctx.fillStyle = T.ok; ctx.font = '800 13.5px ui-monospace, monospace';
-    ctx.fillText('L = ' + L.fmt(Lval, 2) + ' kg·m²/s (INVARIÁVEL)', bx, 342);
+    ctx.fillText(h101 ? 'L = ??? kg·m²/s (INVARIÁVEL)' : 'L = ' + L.fmt(Lval, 2) + ' kg·m²/s (INVARIÁVEL)', bx, 342);
     L.wm(ctx, w, h);
     L.setText('m10-b1-r-v', L.fmt(b.r, 2) + ' m'); L.setText('m10-b1-m-v', b.m + ' kg'); L.setText('m10-b1-w0-v', L.fmt(b.w0, 1) + ' rad/s');
     L.setText('k-m10-l', L.fmt(Lval, 2) + ' kg·m²/s'); L.setText('k-m10-wf', L.fmt(wf, 2) + ' rad/s'); L.setText('k-m10-dk', (Kf - K0 >= 0 ? '+' : '') + L.fmt(Kf - K0, 1) + ' J');
@@ -56,12 +57,13 @@
     L.drawWheel(ctx, 200, 170, 62, 0.3, T.primary, false, 'Disco 1: I₁=' + b.I1 + ', ω₁=' + b.w1, T);
     L.drawWheel(ctx, 390, 170, 68, -0.2, T.accent, false, 'Disco 2: I₂=' + b.I2 + ', ω₂=' + b.w2, T);
     L.drawArrow(ctx, 495, 170, 580, 170, T.ok, 4, 'acopla', { offY: -18 });
-    L.drawWheel(ctx, 720, 170, 74, 0.6, T.ok, false, 'Conjunto: ω_f=' + L.fmt(wf, 2) + ' rad/s', T);
+    var h102 = L.emDesafioOculto('cv-m10-b2');
+    L.drawWheel(ctx, 720, 170, 74, 0.6, T.ok, false, h102 ? 'Conjunto: ω_f=??? rad/s' : 'Conjunto: ω_f=' + L.fmt(wf, 2) + ' rad/s', T);
 
-    ctx.fillStyle = T.ok; ctx.fillRect(120, 298, 720 * (kf / Math.max(ki, 1)), 30);
-    ctx.fillStyle = T.danger; ctx.fillRect(120 + 720 * (kf / Math.max(ki, 1)), 298, 720 * (Math.max(0, ki - kf) / Math.max(ki, 1)), 30);
+    ctx.fillStyle = T.ok; ctx.fillRect(120, 298, 720 * (h102 ? 0.5 : kf / Math.max(ki, 1)), 30);
+    ctx.fillStyle = T.danger; ctx.fillRect(120 + 720 * (h102 ? 0.5 : kf / Math.max(ki, 1)), 298, 720 * (h102 ? 0.5 : Math.max(0, ki - kf) / Math.max(ki, 1)), 30);
     ctx.fillStyle = T.text; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ' + L.fmt(kf, 1) + ' J  (dissipado em calor: ' + L.fmt(Math.max(0, pct), 1) + '%)', 480, 354);
+    ctx.fillText(h102 ? 'Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ??? J  (dissipado: ???%)' : 'Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ' + L.fmt(kf, 1) + ' J  (dissipado em calor: ' + L.fmt(Math.max(0, pct), 1) + '%)', 480, 354);
     L.wm(ctx, w, h);
     L.setText('m10-b2-i1-v', b.I1 + ' kg·m²'); L.setText('m10-b2-w1-v', b.w1 + ' rad/s'); L.setText('m10-b2-i2-v', b.I2 + ' kg·m²');
     L.setText('k-m10-wf2', L.fmt(wf, 2) + ' rad/s'); L.setText('k-m10-dk2', '-' + L.fmt(ki - kf, 1) + ' J'); L.setText('k-m10-p2', L.fmt(Math.max(0, pct), 1) + '%');
@@ -84,7 +86,7 @@
     L.drawArrow(ctx, 560, ly, 780, ly, T.primary, 4, 'p = mv = ' + L.fmt(b.m * b.v, 1) + ' kg·m/s', { offY: -22 });
     L.drawArrow(ctx, ox, oy, 526, ly + 8, T.accent, 2.4, 'r', { offY: 16 });
     ctx.fillStyle = T.primary; ctx.font = '900 18px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('L(O) = m · v · d⊥ = ' + L.fmt(Lo, 1) + ' kg·m²/s', 480, 360);
+    ctx.fillText(L.emDesafioOculto('cv-m10-b3') ? 'L(O) = m · v · d⊥ = ??? kg·m²/s' : 'L(O) = m · v · d⊥ = ' + L.fmt(Lo, 1) + ' kg·m²/s', 480, 360);
     L.wm(ctx, w, h);
     L.setText('m10-b3-m-v', b.m + ' kg'); L.setText('m10-b3-v-v', b.v + ' m/s'); L.setText('m10-b3-d-v', L.fmt(b.d, 1) + ' m');
     L.setText('k-m10-lo', L.fmt(Lo, 1) + ' kg·m²/s'); L.setText('k-m10-p3', L.fmt(b.m * b.v, 1) + ' kg·m/s'); L.setText('k-m10-d3', L.fmt(b.d, 1) + ' m');

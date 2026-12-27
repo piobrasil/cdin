@@ -422,9 +422,17 @@
     });
   }
 
+  function emDesafioOculto(canvasId) {
+    var cv = typeof canvasId === 'string' ? document.getElementById(canvasId) : canvasId;
+    if (!cv) return false;
+    var pane = cv.closest('.lab-hero-stage');
+    return !!(pane && pane.classList.contains('cdin-modo-desafio') && !pane.classList.contains('cdin-desafio-revelado'));
+  }
+
   function observeTheme(fn) {
     new MutationObserver(function () { if (typeof fn === 'function') fn(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    document.addEventListener('cdin:modo-desafio', function () { if (typeof fn === 'function') fn(); });
     window.addEventListener('resize', function () { if (typeof fn === 'function') fn(); });
   }
 
@@ -454,6 +462,7 @@
     setHtml: setHtml,
     bindTabs: bindTabs,
     bindAnims: bindAnims,
+    emDesafioOculto: emDesafioOculto,
     observeTheme: observeTheme,
     exportPng: exportPng
   };

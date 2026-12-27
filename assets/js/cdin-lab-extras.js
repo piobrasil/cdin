@@ -127,6 +127,7 @@
         elInp.value = '';
         elFb.innerHTML = '';
         pane.classList.remove('cdin-desafio-revelado');
+        document.dispatchEvent(new CustomEvent('cdin:modo-desafio'));
         if (window.CFIS && typeof window.CFIS.renderizarMath === 'function') {
           window.CFIS.renderizarMath(chalBox);
         }
@@ -146,6 +147,7 @@
         if (ok) {
           acertos++;
           pane.classList.add('cdin-desafio-revelado');
+          document.dispatchEvent(new CustomEvent('cdin:modo-desafio'));
           elFb.style.color = '#15803D';
           elFb.innerHTML = '✔ Excelente! Resposta exata: <strong>' + fmtBr(cur.alvo, cur.dec != null ? cur.dec : 2) + ' ' + (cur.unidade || '') + '</strong>.';
         } else {
@@ -170,6 +172,7 @@
       chalBox.querySelector('.cdin-chal-rev').addEventListener('click', function () {
         if (!cur) return;
         pane.classList.add('cdin-desafio-revelado');
+        document.dispatchEvent(new CustomEvent('cdin:modo-desafio'));
         elFb.style.color = '#9A3412';
         elFb.innerHTML = '📌 <strong>Gabarito:</strong> ' + fmtBr(cur.alvo, cur.dec != null ? cur.dec : 2) + ' ' + (cur.unidade || '') + (cur.explica ? ' — ' + cur.explica : '');
         if (window.CFIS && window.CFIS.renderizarMath) window.CFIS.renderizarMath(elFb);
@@ -185,6 +188,7 @@
         gModo.querySelectorAll('[data-cdin-modo]').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         pane.classList.toggle('cdin-modo-desafio', modo === 'desafio');
         if (modo !== 'desafio') pane.classList.remove('cdin-desafio-revelado');
+        document.dispatchEvent(new CustomEvent('cdin:modo-desafio'));
         if (chalBox) {
           chalBox.style.display = modo === 'desafio' ? '' : 'none';
           if (modo === 'desafio' && !chalBox.querySelector('.cdin-chal-enunc').textContent) {

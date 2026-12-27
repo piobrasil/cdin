@@ -5,18 +5,19 @@
   'use strict';
   var L = window.CDIN_LAB; if (!L) return;
   var st = {
-    b1: { m: 12, vi: 4.5, vf: 0, dt: 0.18, forma: 'tri' },
+    b1: { m: 12, vi: 4.5, vf: 0, dt: 0.18, forma: 'tri', prog: 0, run: false },
     b2: { m: 70, vkmh: 54, dtRig: 0.02, dtAir: 0.12 },
     b3: { m: 0.5, vi: 20, vf: -15, dt: 0.02 }
   };
-  var active = 'pulso';
+  var active = 'pulso', lastTs = 0;
 
   function drawB1() {
     var sc = L.setupCanvas('cv-m4-b1', 960, 400); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, T = sc.T, b = st.b1;
+    var hide = L.emDesafioOculto('cv-m4-b1');
     var dp = b.m * (b.vf - b.vi), J = Math.abs(dp), Fm = J / b.dt;
     var fat = b.forma === 'ret' ? 1 : (b.forma === 'sen' ? Math.PI / 2 : 2), Fp = Fm * fat;
-    L.drawHeader(ctx, '1. Perfil F(t) vs. Tempo de Impacto', 'Área = Impulso J = |Δp| = ' + L.fmt(J, 1) + ' N·s', T, w);
+    L.drawHeader(ctx, '1. Perfil F(t) vs. Tempo de Impacto', hide ? 'Modo Desafio: calcule F_pico' : 'Área = Impulso J = |Δp| = ' + L.fmt(J, 1) + ' N·s', T, w);
     var N = 140, vals = [], tMax = Math.max(b.dt * 1.35, 0.45);
     for (var i = 0; i <= N; i++) {
       var t = (i / N) * tMax;
@@ -24,11 +25,28 @@
       var u = t / b.dt;
       vals.push(b.forma === 'ret' ? Fp : b.forma === 'sen' ? Fp * Math.sin(Math.PI * u) : (u <= 0.5 ? Fp * 2 * u : Fp * 2 * (1 - u)));
     }
-    var gp = L.drawPlot(ctx, 76, 62, 844, 276, { T: T, vals: vals, min: 0, max: Math.max(Fp * 1.2, 200), color: T.primary, fill: 'rgba(154,52,18,0.20)', title: 'Força F(t) [N] — Pico = ' + L.fmt(Fp, 0) + ' N (' + L.fmt(fat, 2) + '× Fm)', xLabel: 'Tempo t (0 a ' + L.fmt(tMax, 2) + ' s)' });
+    var gp = L.drawPlot(ctx, 76, 62, 844, 224, { T: T, vals: vals, min: 0, max: Math.max(Fp * 1.2, 200), color: T.primary, fill: 'rgba(154,52,18,0.20)', title: hide ? 'Força F(t) [N] — Pico: ??? N (calcule!)' : 'Força F(t) [N] — Pico = ' + L.fmt(Fp, 0) + ' N (' + L.fmt(fat, 2) + '× Fm)', xLabel: 'Tempo t (0 a ' + L.fmt(tMax, 2) + ' s)' });
     ctx.strokeStyle = T.accent; ctx.lineWidth = 2.6; ctx.setLineDash([7, 4]);
     ctx.beginPath(); ctx.moveTo(76, gp.ty(Fm)); ctx.lineTo(76 + (b.dt / tMax) * 844, gp.ty(Fm)); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = T.accent; ctx.font = '800 12px ui-monospace, monospace'; ctx.textAlign = 'left';
-    ctx.fillText('F méd = ' + L.fmt(Fm, 0) + ' N', 86, gp.ty(Fm) - 10);
+    ctx.fillText(hide ? 'F_média = ??? N' : 'F_média = ' + L.fmt(Fm, 0) + ' N', 86, gp.ty(Fm) - 10);
+
+    // Animação ao vivo: ponto no pulso + bloco freando na pista inferior
+    var uCur = b.prog, tCur = uCur * b.dt;
+    var fCur = b.forma === 'ret' ? Fp : b.forma === 'sen' ? Fp * Math.sin(Math.PI * uCur) : (uCur <= 0.5 ? Fp * 2 * uCur : Fp * 2 * (1 - uCur));
+    if (uCur > 0) {
+      var xCur = 76 + (tCur / tMax) * 844;
+      ctx.fillStyle = T.danger; ctx.beginPath(); ctx.arc(xCur, gp.ty(fCur), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = T.danger; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(xCur, gp.ty(0)); ctx.lineTo(xCur, gp.ty(fCur)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    var fracJ = b.forma === 'ret' ? uCur : b.forma === 'sen' ? (1 - Math.cos(Math.PI * uCur)) / 2 : (uCur <= 0.5 ? 2 * uCur * uCur : 1 - 2 * (1 - uCur) * (1 - uCur));
+    var vCur = b.vi + (b.vf - b.vi) * fracJ;
+    L.drawRoad(ctx, 76, 356, 844, 18, T);
+    var xBlk = 120 + uCur * 640;
+    L.drawBlock(ctx, xBlk, 326, 58, 30, T.primary, b.m + 'kg', T);
+    if (Math.abs(vCur) > 0.2) L.drawArrow(ctx, xBlk + 62, 341, xBlk + 62 + vCur * 7, 341, T.ok, 2.6, L.fmt(vCur, 1) + ' m/s', { offY: -13 });
+
     L.wm(ctx, w, h);
     L.setText('m4-b1-m-v', b.m + ' kg'); L.setText('m4-b1-vi-v', L.fmt(b.vi, 1) + ' m/s');
     L.setText('m4-b1-vf-v', L.fmt(b.vf, 1) + ' m/s'); L.setText('m4-b1-dt-v', L.fmt(b.dt, 2) + ' s');
@@ -73,20 +91,31 @@
     var xEnd = 680 + (b.vf < 0 ? -480 * Math.min(1, Math.abs(b.vf) / 25) : 0);
     L.drawArrow(ctx, 680, 254, Math.min(660, xEnd), 254, T.ok, 4, 'p_f = ' + L.fmt(b.m * b.vf, 1) + ' kg·m/s', { offY: -20 });
     ctx.fillStyle = T.danger; ctx.font = '800 14px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('|J(rebote)| = ' + L.fmt(jReb, 2) + ' N·s  (' + L.fmt(jReb / Math.max(0.01, jPar), 2) + '× maior que parar!)', 410, 344);
+    ctx.fillText(L.emDesafioOculto('cv-m4-b3') ? '|J(rebote)| = ??? N·s  (calcule!)' : '|J(rebote)| = ' + L.fmt(jReb, 2) + ' N·s  (' + L.fmt(jReb / Math.max(0.01, jPar), 2) + '× maior que parar!)', 410, 344);
     L.wm(ctx, w, h);
     L.setText('m4-b3-m-v', L.fmt(b.m, 2) + ' kg'); L.setText('m4-b3-vi-v', b.vi + ' m/s'); L.setText('m4-b3-vf-v', b.vf + ' m/s');
     L.setText('k-m4-jpar', L.fmt(jPar, 2) + ' N·s'); L.setText('k-m4-jreb', L.fmt(jReb, 2) + ' N·s'); L.setText('k-m4-freb', L.fmt(fReb, 0) + ' N');
   }
 
   function drawActive() { if (active === 'pulso') drawB1(); else if (active === 'airbag') drawB2(); else drawB3(); }
+  function loop(ts) {
+    if (!lastTs) lastTs = ts; var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    if (st.b1.run && active === 'pulso') {
+      st.b1.prog += dt * 0.45;
+      if (st.b1.prog >= 1) { st.b1.prog = 1; st.b1.run = false; L.setText('m4-b1-play', '▶ Animar'); }
+      drawB1();
+    }
+    requestAnimationFrame(loop);
+  }
   function bind(id, obj, k) { var e = document.getElementById(id); if (e) { e.addEventListener('input', function () { obj[k] = e.tagName === 'SELECT' ? e.value : parseFloat(e.value); drawActive(); }); e.addEventListener('change', function () { obj[k] = e.tagName === 'SELECT' ? e.value : parseFloat(e.value); drawActive(); }); } }
   document.addEventListener('DOMContentLoaded', function () {
     L.bindTabs(function (id) { active = id; drawActive(); });
     bind('m4-b1-m', st.b1, 'm'); bind('m4-b1-vi', st.b1, 'vi'); bind('m4-b1-vf', st.b1, 'vf'); bind('m4-b1-dt', st.b1, 'dt'); bind('m4-b1-forma', st.b1, 'forma');
     bind('m4-b2-v', st.b2, 'vkmh'); bind('m4-b2-dt', st.b2, 'dtAir');
     bind('m4-b3-m', st.b3, 'm'); bind('m4-b3-vi', st.b3, 'vi'); bind('m4-b3-vf', st.b3, 'vf');
+    var pl4 = document.getElementById('m4-b1-play');
+    if (pl4) pl4.addEventListener('click', function () { if (st.b1.prog >= 1) st.b1.prog = 0; st.b1.run = !st.b1.run; pl4.textContent = st.b1.run ? '⏸ Pausar' : '▶ Animar'; });
     ['1', '2', '3'].forEach(function (n) { var b = document.getElementById('m4-b' + n + '-png'); if (b) b.addEventListener('click', function () { L.exportPng('cv-m4-b' + n, 'cdin-m4-lab' + n + '.png'); }); });
-    L.bindAnims(window.CDIN_ANIMS_M4); L.observeTheme(drawActive); drawActive();
+    L.bindAnims(window.CDIN_ANIMS_M4); L.observeTheme(drawActive); drawActive(); requestAnimationFrame(loop);
   });
 })();

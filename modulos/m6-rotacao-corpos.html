@@ -59,7 +59,7 @@
 
       <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
         <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
-        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo</button>
         <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
         <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
       </nav>
@@ -202,10 +202,120 @@
         </article>
       </section>
 
-      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (4 BANCADAS VIRTUAIS HiDPI) -->
       <section class="tab-panel" data-panel="lab">
-        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M6"><button type="button" class="lab-sel-btn ativo" data-lab-id="correia"><strong class="lab-sel-tit">1. Correias</strong><span class="lab-sel-sub">Aberta / Cruzada</span></button><button type="button" class="lab-sel-btn" data-lab-id="eng"><strong class="lab-sel-tit">2. Engrenagens</strong><span class="lab-sel-sub">Dentes & giro</span></button><button type="button" class="lab-sel-btn" data-lab-id="redutor"><strong class="lab-sel-tit">3. Redutor 2 Est.</strong><span class="lab-sel-sub">Eixo coaxial</span></button></div>
-        <div class="card"><div class="lab-hero-stage" data-lab-pane="correia"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m6-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button><label class="lab-chip"><input type="checkbox" id="m6-b1-cruz" style="margin-right:6px;" />Cruzada</label></div></div><div class="lab-canvas-interactive"><canvas id="cv-m6-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$r_1$</span><input id="m6-b1-r1" type="range" min="0.05" max="0.25" step="0.01" value="0.1" aria-label="$r_1$" /><span class="lab-slider-val" id="m6-b1-r1-v">10 cm</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$r_2$</span><input id="m6-b1-r2" type="range" min="0.05" max="0.35" step="0.01" value="0.25" aria-label="$r_2$" /><span class="lab-slider-val" id="m6-b1-r2-v">25 cm</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b1-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b1-w1-v">12 rad/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-w2">4,80 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v_1 = v_2$</span><span class="lab-kpi-val" id="k-m6-v">1,20 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Razão $i$</span><span class="lab-kpi-val" id="k-m6-i">2,50 : 1</span><span class="lab-kpi-sub">Mesma v!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="eng" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m6-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$N_1$</span><input id="m6-b2-n1" type="range" min="10" max="40" step="2" value="20" aria-label="$N_1$" /><span class="lab-slider-val" id="m6-b2-n1-v">20 d</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$N_2$</span><input id="m6-b2-n2" type="range" min="20" max="80" step="2" value="60" aria-label="$N_2$" /><span class="lab-slider-val" id="m6-b2-n2-v">60 d</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b2-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b2-w1-v">12 rad/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-g2">-4,00 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Redução</span><span class="lab-kpi-val" id="k-m6-raz">3,00 : 1</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Ganho torque</span><span class="lab-kpi-val" id="k-m6-tmult">3,00×</span><span class="lab-kpi-sub">Inverte!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="redutor" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m6-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$i_1$</span><input id="m6-b3-i1" type="range" min="1" max="5" step="0.5" value="3" aria-label="$i_1$" /><span class="lab-slider-val" id="m6-b3-i1-v">3:1</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$i_2$</span><input id="m6-b3-i2" type="range" min="1" max="5" step="0.5" value="4" aria-label="$i_2$" /><span class="lab-slider-val" id="m6-b3-i2-v">4:1</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$N_{\text{in}}$</span><input id="m6-b3-n" type="range" min="600" max="3600" step="100" value="1800" aria-label="$N_{\text{in}}$" /><span class="lab-slider-val" id="m6-b3-n-v">1800 rpm</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$i_{\text{total}}$</span><span class="lab-kpi-val" id="k-m6-itot">12,0 : 1</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Eixo interm.</span><span class="lab-kpi-val" id="k-m6-nmid">600 rpm</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Saída</span><span class="lab-kpi-val" id="k-m6-nout">150 rpm</span><span class="lab-kpi-sub">i₁ × i₂</span></div></div></div></div>
+        <div class="lab-selector-bar cols-4" role="tablist" aria-label="Bancadas virtuais do M6"><button type="button" class="lab-sel-btn ativo" data-lab-id="correia"><strong class="lab-sel-tit">1. Correias</strong><span class="lab-sel-sub">Aberta / Cruzada</span></button><button type="button" class="lab-sel-btn" data-lab-id="eng"><strong class="lab-sel-tit">2. Engrenagens</strong><span class="lab-sel-sub">Engrenamento real</span></button><button type="button" class="lab-sel-btn" data-lab-id="redutor"><strong class="lab-sel-tit">3. Redutor 2 Est.</strong><span class="lab-sel-sub">Eixo coaxial + corte</span></button><button type="button" class="lab-sel-btn" data-lab-id="caixas"><strong class="lab-sel-tit">4. Caixas de Redução</strong><span class="lab-sel-sub">Simples → Complexo</span></button></div>
+        <div class="card">
+          <div class="lab-hero-stage" data-lab-pane="correia">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <button type="button" id="m6-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button>
+                <label class="lab-chip"><input type="checkbox" id="m6-b1-cruz" style="margin-right:6px;" />Cruzada</label>
+              </div>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-m6-b1" width="960" height="400"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$r_1$</span><input id="m6-b1-r1" type="range" min="0.05" max="0.25" step="0.01" value="0.1" aria-label="$r_1$" /><span class="lab-slider-val" id="m6-b1-r1-v">10 cm</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$r_2$</span><input id="m6-b1-r2" type="range" min="0.05" max="0.35" step="0.01" value="0.25" aria-label="$r_2$" /><span class="lab-slider-val" id="m6-b1-r2-v">25 cm</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b1-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b1-w1-v">12 rad/s</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-w2">4,80 rad/s</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$v_1 = v_2$</span><span class="lab-kpi-val" id="k-m6-v">1,20 m/s</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Razão $i$</span><span class="lab-kpi-val" id="k-m6-i">2,50 : 1</span><span class="lab-kpi-sub">Mesma v!</span></div>
+            </div>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="eng" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <button type="button" id="m6-b2-play" class="btn btn-primary btn-sm">⏸ Pausar</button>
+                <label class="lab-chip"><input type="checkbox" id="m6-b2-prim" checked style="margin-right:6px;" />Círculos primitivos</label>
+              </div>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-m6-b2" width="960" height="400"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$N_1$</span><input id="m6-b2-n1" type="range" min="10" max="40" step="2" value="20" aria-label="$N_1$" /><span class="lab-slider-val" id="m6-b2-n1-v">20 d</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$N_2$</span><input id="m6-b2-n2" type="range" min="20" max="80" step="2" value="60" aria-label="$N_2$" /><span class="lab-slider-val" id="m6-b2-n2-v">60 d</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b2-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b2-w1-v">12 rad/s</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-g2">-4,00 rad/s</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Redução</span><span class="lab-kpi-val" id="k-m6-raz">3,00 : 1</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Ganho torque</span><span class="lab-kpi-val" id="k-m6-tmult">3,00×</span><span class="lab-kpi-sub">Inverte!</span></div>
+            </div>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="redutor" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <button type="button" id="m6-b3-play" class="btn btn-primary btn-sm">⏸ Pausar</button>
+                <label class="lab-chip"><input type="checkbox" id="m6-b3-prim" checked style="margin-right:6px;" />Primitivos &amp; contatos</label>
+                <button type="button" id="m6-b3-vista" class="lab-chip" title="Alternar entre vista frontal real com corte axial e estágios explodidos">Vista: Frontal + Corte</button>
+              </div>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-m6-b3" width="960" height="420"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$i_1$</span><input id="m6-b3-i1" type="range" min="1" max="5" step="0.5" value="3" aria-label="$i_1$" /><span class="lab-slider-val" id="m6-b3-i1-v">3:1</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$i_2$</span><input id="m6-b3-i2" type="range" min="1" max="5" step="0.5" value="4" aria-label="$i_2$" /><span class="lab-slider-val" id="m6-b3-i2-v">4:1</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$N_{\text{in}}$</span><input id="m6-b3-n" type="range" min="600" max="3600" step="100" value="1800" aria-label="$N_{\text{in}}$" /><span class="lab-slider-val" id="m6-b3-n-v">1800 rpm</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">$i_{\text{total}}$</span><span class="lab-kpi-val" id="k-m6-itot">12,0 : 1</span><span class="lab-kpi-sub" id="k-m6-zinfo">12→36 | 12→48</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Eixo interm. (B/C)</span><span class="lab-kpi-val" id="k-m6-nmid">600 rpm</span><span class="lab-kpi-sub">sentido oposto a A</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Saída (D)</span><span class="lab-kpi-val" id="k-m6-nout">150 rpm</span><span class="lab-kpi-sub" id="k-m6-dir">mesmo sentido de A</span></div>
+            </div>
+          </div>
+
+          <div class="lab-hero-stage" data-lab-pane="caixas" style="display:none;">
+            <div class="lab-toolbar">
+              <div class="lab-mode-group">
+                <button type="button" id="m6-b4-play" class="btn btn-primary btn-sm">⏸ Pausar</button>
+                <span id="m6-b4-plmode-wrap" style="display:none;align-items:center;gap:0.25rem;">
+                  <span class="lab-group-lbl" style="margin-left:0.35rem;">Fixo</span>
+                  <button type="button" class="lab-chip ativo" data-pl-mode="anel">Anel</button>
+                  <button type="button" class="lab-chip" data-pl-mode="portador">Portador</button>
+                  <button type="button" class="lab-chip" data-pl-mode="sol">Sol</button>
+                </span>
+              </div>
+            </div>
+            <div class="lab-model-bar" role="group" aria-label="Modelos de caixa de redução">
+              <div class="lab-model-grp">
+                <span class="lab-model-lvl">Simples</span>
+                <button type="button" class="lab-model-btn ativo" data-gb-model="simples">Par Simples</button>
+                <button type="button" class="lab-model-btn" data-gb-model="louca">Roda Louca</button>
+              </div>
+              <div class="lab-model-grp">
+                <span class="lab-model-lvl">Médio</span>
+                <button type="button" class="lab-model-btn lvl-medio" data-gb-model="coaxial">Coaxial 2 Est.</button>
+                <button type="button" class="lab-model-btn lvl-medio" data-gb-model="tres">3 Estágios</button>
+              </div>
+              <div class="lab-model-grp">
+                <span class="lab-model-lvl">Complexo</span>
+                <button type="button" class="lab-model-btn lvl-complexo" data-gb-model="semfim">Rosca Sem-Fim</button>
+                <button type="button" class="lab-model-btn lvl-complexo" data-gb-model="planetario">Planetário</button>
+              </div>
+            </div>
+            <div class="lab-model-desc" id="m6-b4-desc">
+              <span id="m6-b4-desc-txt"><strong>Par Simples (1 estágio):</strong> contato externo direto entre pinhão e coroa. Inverte o sentido e multiplica o torque.</span>
+              <span class="mono" id="m6-b4-eq" style="font-size:0.8rem;font-weight:800;color:var(--primary);">i = Z₂ / Z₁</span>
+            </div>
+            <div class="lab-canvas-interactive"><canvas id="cv-m6-b4" width="960" height="440"></canvas></div>
+            <div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;">
+              <div class="lab-slider-item"><span class="lab-slider-lbl" id="m6-b4-p1-lbl">$Z_1$</span><input id="m6-b4-p1" type="range" min="10" max="24" step="2" value="14" aria-label="Parâmetro 1" /><span class="lab-slider-val" id="m6-b4-p1-v">14 d</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl" id="m6-b4-p2-lbl">$Z_2$</span><input id="m6-b4-p2" type="range" min="20" max="60" step="2" value="42" aria-label="Parâmetro 2" /><span class="lab-slider-val" id="m6-b4-p2-v">42 d</span></div>
+              <div class="lab-slider-item" id="m6-b4-p3-wrap" style="display:none;"><span class="lab-slider-lbl" id="m6-b4-p3-lbl">$Z_L$</span><input id="m6-b4-p3" type="range" min="12" max="36" step="2" value="20" aria-label="Parâmetro 3" /><span class="lab-slider-val" id="m6-b4-p3-v">20 d</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$N_{\text{in}}$</span><input id="m6-b4-n" type="range" min="600" max="3600" step="100" value="1800" aria-label="Rotação de entrada" /><span class="lab-slider-val" id="m6-b4-n-v">1800 rpm</span></div>
+              <div class="lab-slider-item"><span class="lab-slider-lbl">$\eta_{\text{est}}$</span><input id="m6-b4-eta" type="range" min="50" max="100" step="2" value="96" aria-label="Rendimento" /><span class="lab-slider-val" id="m6-b4-eta-v">96%</span></div>
+            </div>
+            <div class="lab-kpi-strip">
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Razão $i_{\text{total}}$</span><span class="lab-kpi-val" id="k-m6-b4-i">3,00 : 1</span><span class="lab-kpi-sub" id="k-m6-b4-isub">1 estágio</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Rotação de saída</span><span class="lab-kpi-val" id="k-m6-b4-nout">600 rpm</span><span class="lab-kpi-sub" id="k-m6-b4-dir">sentido oposto</span></div>
+              <div class="lab-kpi destaque"><span class="lab-kpi-lbl">Ganho de torque</span><span class="lab-kpi-val" id="k-m6-b4-tau">2,88×</span><span class="lab-kpi-sub" id="k-m6-b4-eta">η total: 96%</span></div>
+              <div class="lab-kpi"><span class="lab-kpi-lbl">Aplicação típica</span><span class="lab-kpi-val" id="k-m6-b4-app" style="font-size:0.9rem;">Redutor leve</span><span class="lab-kpi-sub" id="k-m6-b4-cplx">Complexidade: Simples</span></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
@@ -220,7 +330,7 @@
           </div>
           <p class="text-sec">Compare correia aberta vs. engrenagens para reduzir $1800\,\text{rpm}$ para $600\,\text{rpm}$ (Aula #7) e projete um redutor de dois estágios.</p>
           <div class="callout callout-primary" style="margin-top:0.75rem;">
-            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 4 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
           </div>
         </div>
       </section>

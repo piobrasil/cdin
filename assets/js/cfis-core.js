@@ -2393,7 +2393,19 @@
     }
     if (guia.passos && guia.passos.length) {
       html += '<section class="lab-guia-sec"><h3>Como usar esta bancada</h3><ol class="lab-guia-passos">';
-      guia.passos.forEach(function (p) { html += '<li>' + p + '</li>'; });
+      guia.passos.forEach(function (p) {
+        if (p && typeof p === 'object') {
+          html += '<li><strong>' + (p.titulo || '') + '</strong>';
+          if (Array.isArray(p.subitens) && p.subitens.length) {
+            html += '<ul class="lab-guia-subpassos">';
+            p.subitens.forEach(function (sub) { html += '<li>' + sub + '</li>'; });
+            html += '</ul>';
+          }
+          html += '</li>';
+        } else {
+          html += '<li>' + p + '</li>';
+        }
+      });
       html += '</ol></section>';
     }
     if (guia.interacoes && guia.interacoes.length) {

@@ -7,7 +7,7 @@
 
   window.M6_QUESTOES = {
     professor: [
-      { id: 'm6p1', origem: 'Lista Rot.2 Ex. 4 (M6EP1)', enunciado: 'O motor da engrenagem A ($r_A = 0{,}05\\,\\text{m}$) acelera do repouso até $3000\\,\\text{rpm}$ em $200$ voltas. Acoplada à engrenagem D ($r_D = 0{,}15\\,\\text{m}$), determine $\\omega_D$ após $3\\,\\text{s}$.', gab: '$\\alpha_A=39{,}27\\,\\text{rad/s}^2$; $\\omega_D(3) = 39{,}27\\,\\text{rad/s}$', res: '$\\omega_A=100\\pi=314{,}16\\,\\text{rad/s}$; $\\Delta\\theta=400\\pi \\implies \\alpha_A = 39{,}27\\,\\text{rad/s}^2$. Em $3\\,\\text{s}$: $\\omega_A=117{,}8\\,\\text{rad/s} \\implies \\omega_D = 117{,}8/3 = 39{,}27\\,\\text{rad/s}$.' },
+      { id: 'm6p1', origem: 'Situação Proposta (M6EP1)', enunciado: 'O motor da engrenagem A ($r_A = 0{,}05\\,\\text{m}$) acelera do repouso até $3000\\,\\text{rpm}$ em $200$ voltas. Acoplada à engrenagem D ($r_D = 0{,}15\\,\\text{m}$), determine $\\omega_D$ após $3\\,\\text{s}$.', gab: '$\\alpha_A=39{,}27\\,\\text{rad/s}^2$; $\\omega_D(3) = 39{,}27\\,\\text{rad/s}$', res: '$\\omega_A=100\\pi=314{,}16\\,\\text{rad/s}$; $\\Delta\\theta=400\\pi \\implies \\alpha_A = 39{,}27\\,\\text{rad/s}^2$. Em $3\\,\\text{s}$: $\\omega_A=117{,}8\\,\\text{rad/s} \\implies \\omega_D = 117{,}8/3 = 39{,}27\\,\\text{rad/s}$.' },
       { id: 'm6p2', origem: 'Correia Aberta (M6EP2)', enunciado: 'Um motor gira polia motora ($r_1 = 8\\,\\text{cm}$) a $1800\\,\\text{rpm}$ ligada por correia à polia movida ($r_2 = 24\\,\\text{cm}$). Determine $N_2$ (rpm), $\\omega_2$ e a velocidade da correia.', gab: '$600\\,\\text{rpm}$; $62{,}8\\,\\text{rad/s}$; $15{,}1\\,\\text{m/s}$', res: '$N_2 = 1800(8/24) = 600\\,\\text{rpm}$; $v = \\omega_1 r_1 = 188{,}5(0{,}08) = 15{,}08\\,\\text{m/s}$.' },
       { id: 'm6p3', origem: 'Eixo Coaxial + Engrenagem (M6EP3)', enunciado: 'A engrenagem A ($r_A=5\\,\\text{cm}$, $120\\,\\text{rad/s}$) aciona B ($r_B=20\\,\\text{cm}$). No mesmo eixo de B está C ($r_C=10\\,\\text{cm}$), que aciona D ($r_D=25\\,\\text{cm}$). Ache $\\omega_D$.', gab: '$\\omega_D = 12\\,\\text{rad/s}$ (mesmo sentido de A)', res: '$\\omega_B=120(5/20)=30$ (inv.); $\\omega_C=30$; $\\omega_D=30(10/25)=12\\,\\text{rad/s}$ (inverte novamente!).' },
       { id: 'm6p4', origem: 'Razão por Dentes (M6EP4)', enunciado: 'Um pinhão de $18$ dentes a $1200\\,\\text{rpm}$ aciona uma coroa de $54$ dentes. Determine a rotação e o sentido da coroa.', gab: '$400\\,\\text{rpm}$ (sentido oposto)', res: '$N_2 = 1200(18/54) = 400\\,\\text{rpm}$.' },
@@ -27,7 +27,7 @@
         parecer: 'Ambas garantem redução $3:1$ ($r_2/r_1 = 3$). <strong>Correia:</strong> maior distância entre eixos, absorve choques, baixo ruído, mantém sentido, sujeita a leve escorregamento. <strong>Engrenagens:</strong> sincronismo exato, compacta, alta capacidade de torque, inverte o sentido, exige lubrificação.'
       },
       {
-        id: 'm6sp2', tag: 'SP2 • Trem Composto (Lista Rot.2)', titulo: 'Redutor de Dois Estágios para Elevação', bloom: 'Projeto & Síntese',
+        id: 'm6sp2', tag: 'SP2 • Trem Composto', titulo: 'Redutor de Dois Estágios para Elevação', bloom: 'Projeto & Síntese',
         texto: 'Projete um redutor de dois estágios para reduzir $1800\\,\\text{rpm}$ até $150\\,\\text{rpm}$ (razão total $12:1$) mantendo cada estágio compacto ($\\le 4:1$).',
         parecer: 'Como $i_{\\text{total}} = i_1 \\times i_2 = 12$, escolha por exemplo $i_1 = 3:1$ (ex.: $20 \\to 60$ dentes) e $i_2 = 4:1$ (ex.: $18 \\to 72$ dentes), mantendo o mesmo sentido de entrada e saída com excelente compacidade!'
       }

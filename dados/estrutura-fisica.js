@@ -33,7 +33,7 @@
           labResumo: 'Frenagem & Encontro de AGVs',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 11'],
-          tbl: 'Lista: Revisão Cinemática'
+          tbl: 'Eixo: Revisão Cinemática'
         },
         {
           id: 'm1',
@@ -48,7 +48,7 @@
           labResumo: 's(t) ↔ v(t) ↔ a(t) Polinomial',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 11', 'ODS 12'],
-          tbl: 'Lista: Cinemática de Partículas'
+          tbl: 'Eixo: Cinemática de Partículas'
         },
         {
           id: 'm2',
@@ -63,7 +63,7 @@
           labResumo: 'Gráficos por Partes (Área & Inclinação)',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 11', 'ODS 12'],
-          tbl: 'Lista: Método Gráfico'
+          tbl: 'Eixo: Método Gráfico'
         },
         {
           id: 'm3',
@@ -78,7 +78,7 @@
           labResumo: 'Colisões 1D & Coef. de Restituição',
           presetLab: 'mru',
           ods: ['ODS 9', 'ODS 11'],
-          tbl: 'Lista: Colisões'
+          tbl: 'Eixo: Colisões'
         },
         {
           id: 'm4',
@@ -93,7 +93,7 @@
           labResumo: 'Pulso F(t) & Força de Impacto',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 11', 'ODS 12'],
-          tbl: 'Lista: Momento Linear'
+          tbl: 'Eixo: Momento Linear'
         }
       ]
     },
@@ -118,7 +118,7 @@
           labResumo: 'Centrífuga & Vetores Girantes',
           presetLab: 'mru',
           ods: ['ODS 3', 'ODS 9', 'ODS 12'],
-          tbl: 'Lista: Rotação – parte 1'
+          tbl: 'Eixo: Rotação – parte 1'
         },
         {
           id: 'm6',
@@ -133,7 +133,7 @@
           labResumo: 'Polias, Correias & Engrenagens',
           presetLab: 'mru',
           ods: ['ODS 9', 'ODS 12'],
-          tbl: 'Lista: Rotação – parte 2'
+          tbl: 'Eixo: Rotação – parte 2'
         },
         {
           id: 'm7',
@@ -148,7 +148,7 @@
           labResumo: 'Comparador de Geometrias & Raio k',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 12'],
-          tbl: 'Lista: Momento de Inércia'
+          tbl: 'Eixo: Momento de Inércia'
         },
         {
           id: 'm8',
@@ -163,7 +163,7 @@
           labResumo: 'Curva Parabólica de Steiner I(d)',
           presetLab: 'mruv',
           ods: ['ODS 9', 'ODS 11'],
-          tbl: 'Lista: Momento de Inércia (Steiner)'
+          tbl: 'Eixo: Momento de Inércia (Steiner)'
         }
       ]
     },
@@ -188,7 +188,7 @@
           labResumo: 'Polia Real & Braço de Torque',
           presetLab: 'mruv',
           ods: ['ODS 9'],
-          tbl: 'Lista: Torque'
+          tbl: 'Eixo: Torque'
         },
         {
           id: 'm10',
@@ -203,7 +203,7 @@
           labResumo: 'Volante / Plataforma Iᵢωᵢ = Ifωf',
           presetLab: 'mru',
           ods: ['ODS 9', 'ODS 12'],
-          tbl: 'Lista: Momento Angular'
+          tbl: 'Eixo: Momento Angular'
         },
         {
           id: 'm11',
@@ -218,7 +218,7 @@
           labResumo: 'Impulso Angular & Barra com Pino',
           presetLab: 'mruv',
           ods: ['ODS 7', 'ODS 9', 'ODS 12'],
-          tbl: 'Lista: Teor. do Impulso - Rotação'
+          tbl: 'Eixo: Teor. do Impulso - Rotação'
         }
       ]
     }

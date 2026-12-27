@@ -87,9 +87,9 @@ window.CFIS_BUSCA_TOPICOS = [
   {
     "tipo": "Tópico Saiba Mais",
     "titulo": "M3 • Momento Linear (p = m·v)",
-    "desc": "Um carro de $1{,}7\\,\\text{t}$ trafega a $120\\,\\text{km/h}$ (Lista Ex. 1). Qual seu momento?",
+    "desc": "Um carro de $1{,}7\\,\\text{t}$ trafega a $120\\,\\text{km/h}$. Qual seu momento?",
     "href": "saiba-mais.html?mod=m3&slide=1#t1",
-    "tags": "m3 M3 Momento Linear (p = m·v) Um carro de $1{,}7\\,\\text{t}$ trafega a $120\\,\\text{km/h}$ (Lista Ex. 1). Qual seu momento?"
+    "tags": "m3 M3 Momento Linear (p = m·v) Um carro de $1{,}7\\,\\text{t}$ trafega a $120\\,\\text{km/h}$. Qual seu momento?"
   },
   {
     "tipo": "Tópico Saiba Mais",
@@ -220,9 +220,9 @@ window.CFIS_BUSCA_TOPICOS = [
   {
     "tipo": "Tópico Saiba Mais",
     "titulo": "M7 • Raio de Giração (k)",
-    "desc": "Uma roda de $85\\,\\text{kg}$ tem $k_0 = 250\\,\\text{mm}$ (Lista Imp.Rot Ex. 5). Ache $I_0$.",
+    "desc": "Uma roda de $85\\,\\text{kg}$ tem $k_0 = 250\\,\\text{mm}$. Ache $I_0$.",
     "href": "saiba-mais.html?mod=m7&slide=4#t4",
-    "tags": "m7 M7 Raio de Giração (k) Uma roda de $85\\,\\text{kg}$ tem $k_0 = 250\\,\\text{mm}$ (Lista Imp.Rot Ex. 5). Ache $I_0$."
+    "tags": "m7 M7 Raio de Giração (k) Uma roda de $85\\,\\text{kg}$ tem $k_0 = 250\\,\\text{mm}$. Ache $I_0$."
   },
   {
     "tipo": "Tópico Saiba Mais",

@@ -34,8 +34,9 @@
     x1 = Math.max(50, Math.min(w - 110, x1)); x2 = Math.max(50, Math.min(w - 110, x2));
     L.drawBlock(ctx, x1, 174 - sz1 * 0.72, sz1, sz1 * 0.72, T.primary, 'A (' + b.m1 + 'kg)', T);
     L.drawBlock(ctx, x2, 174 - sz2 * 0.72, sz2, sz2 * 0.72, T.accent, 'B (' + b.m2 + 'kg)', T);
-    if (Math.abs(va) > 0.2) L.drawArrow(ctx, x1 + sz1 / 2, 112, x1 + sz1 / 2 + va * 10, 112, T.primary, 3, L.fmt(va, 1) + ' m/s', { offY: -16 });
-    if (Math.abs(vb) > 0.2) L.drawArrow(ctx, x2 + sz2 / 2, 112, x2 + sz2 / 2 + vb * 10, 112, T.accent, 3, L.fmt(vb, 1) + ' m/s', { offY: -16 });
+    var h1 = L.emDesafioOculto('cv-m3-b1');
+    if (Math.abs(va) > 0.2) L.drawArrow(ctx, x1 + sz1 / 2, 112, x1 + sz1 / 2 + va * 10, 112, T.primary, 3, (h1 && b.t > 1) ? '??? m/s' : L.fmt(va, 1) + ' m/s', { offY: -16 });
+    if (Math.abs(vb) > 0.2) L.drawArrow(ctx, x2 + sz2 / 2, 112, x2 + sz2 / 2 + vb * 10, 112, T.accent, 3, (h1 && b.t > 1) ? '??? m/s' : L.fmt(vb, 1) + ' m/s', { offY: -16 });
 
     // Barras de energia e momento
     var bw = 620, bx = 220, km = Math.max(c.kI, 1);
@@ -44,12 +45,12 @@
     ctx.fillStyle = T.gridMajor; ctx.fillRect(bx, 238, bw, 22);
     ctx.fillStyle = T.ok; ctx.fillRect(bx, 238, bw, 22);
 
-    ctx.fillStyle = T.text; ctx.fillText('K depois: ' + L.fmt(c.kF, 1) + ' J', bx - 16, 294);
+    ctx.fillStyle = T.text; ctx.fillText(h1 ? 'K depois: ??? J' : 'K depois: ' + L.fmt(c.kF, 1) + ' J', bx - 16, 294);
     ctx.fillStyle = T.gridMajor; ctx.fillRect(bx, 278, bw, 22);
-    ctx.fillStyle = c.perda > 1 ? T.danger : T.ok; ctx.fillRect(bx, 278, bw * (c.kF / km), 22);
+    ctx.fillStyle = h1 ? T.textSec : (c.perda > 1 ? T.danger : T.ok); ctx.fillRect(bx, 278, h1 ? bw * 0.5 : bw * (c.kF / km), 22);
 
     ctx.fillStyle = T.ok; ctx.textAlign = 'center'; ctx.font = '800 13px ui-monospace, monospace';
-    ctx.fillText('p(antes) = p(depois) = ' + L.fmt(c.p, 2) + ' kg·m/s (100% CONSERVADO)', w / 2, 342);
+    ctx.fillText(h1 ? 'p(antes) = p(depois) = ??? kg·m/s (100% CONSERVADO)' : 'p(antes) = p(depois) = ' + L.fmt(c.p, 2) + ' kg·m/s (100% CONSERVADO)', w / 2, 342);
 
     L.wm(ctx, w, h);
     L.setText('m3-b1-m1-v', b.m1 + ' kg'); L.setText('m3-b1-v1-v', L.fmt(b.v1, 1) + ' m/s');
@@ -77,7 +78,7 @@
       ctx.fillStyle = n === 0 ? T.primary : T.accent;
       ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = T.text; ctx.font = '800 11.5px ui-monospace, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('h' + n + '=' + L.fmt(hn, 2) + 'm', x, y - 24);
+      ctx.fillText((L.emDesafioOculto('cv-m3-b2') && n > 0) ? 'h' + n + '=???' : 'h' + n + '=' + L.fmt(hn, 2) + 'm', x, y - 24);
     }
     L.wm(ctx, w, h);
     L.setText('m3-b2-h0-v', L.fmt(b.h0, 1) + ' m'); L.setText('m3-b2-e-v', L.fmt(b.e, 2));
@@ -98,17 +99,18 @@
     ctx.fillStyle = T.textSec; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
     ctx.fillText('v(B) = 0', 456, 86);
     L.drawArrow(ctx, 540, 124, 604, 124, T.ok, 3.2, '', {});
+    var h3 = L.emDesafioOculto('cv-m3-b3');
     L.drawBlock(ctx, 640, 96, 152, 54, T.ok, 'A+B: ' + (b.mA + b.mB) + ' kg', T);
-    L.drawArrow(ctx, 796, 122, 876, 122, T.ok, 3, L.fmt(vf, 2) + ' m/s', { offY: -18 });
+    L.drawArrow(ctx, 796, 122, 876, 122, T.ok, 3, h3 ? '??? m/s' : L.fmt(vf, 2) + ' m/s', { offY: -18 });
 
     // Barra de fração dissipada
     ctx.fillStyle = T.text; ctx.font = '800 12.5px ui-monospace, monospace'; ctx.textAlign = 'left';
-    ctx.fillText('Balanço de Energia Cinética: Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ' + L.fmt(kf, 1) + ' J', 80, 244);
-    ctx.fillStyle = T.ok; ctx.fillRect(80, 264, 800 * (kf / Math.max(ki, 1)), 36);
-    ctx.fillStyle = T.danger; ctx.fillRect(80 + 800 * (kf / Math.max(ki, 1)), 264, 800 * ((ki - kf) / Math.max(ki, 1)), 36);
+    ctx.fillText(h3 ? 'Balanço de Energia Cinética: Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ??? J' : 'Balanço de Energia Cinética: Kᵢ = ' + L.fmt(ki, 1) + ' J  →  K(f) = ' + L.fmt(kf, 1) + ' J', 80, 244);
+    ctx.fillStyle = T.ok; ctx.fillRect(80, 264, 800 * (h3 ? 0.5 : kf / Math.max(ki, 1)), 36);
+    ctx.fillStyle = T.danger; ctx.fillRect(80 + 800 * (h3 ? 0.5 : kf / Math.max(ki, 1)), 264, 800 * (h3 ? 0.5 : (ki - kf) / Math.max(ki, 1)), 36);
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.font = '800 12px ui-monospace, monospace';
-    ctx.fillText('Útil: ' + L.fmt(100 - perc, 1) + '%', 80 + 400 * (kf / Math.max(ki, 1)), 286);
-    ctx.fillText('Dissipada: ' + L.fmt(perc, 1) + '%', 80 + 800 * (kf / Math.max(ki, 1)) + 400 * ((ki - kf) / Math.max(ki, 1)), 286);
+    ctx.fillText(h3 ? 'Útil: ???%' : 'Útil: ' + L.fmt(100 - perc, 1) + '%', 80 + 400 * (h3 ? 0.5 : kf / Math.max(ki, 1)), 286);
+    ctx.fillText(h3 ? 'Dissipada: ???%' : 'Dissipada: ' + L.fmt(perc, 1) + '%', 80 + 800 * (h3 ? 0.5 : kf / Math.max(ki, 1)) + 400 * (h3 ? 0.5 : (ki - kf) / Math.max(ki, 1)), 286);
 
     L.wm(ctx, w, h);
     L.setText('m3-b3-ma-v', b.mA + ' kg'); L.setText('m3-b3-va-v', L.fmt(b.vA, 1) + ' m/s'); L.setText('m3-b3-mb-v', b.mB + ' kg');

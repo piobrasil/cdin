@@ -43,7 +43,7 @@
   function drawB2() {
     var sc = L.setupCanvas('cv-m1-b2', 960, 400); if (!sc) return;
     var ctx = sc.ctx, w = sc.w, h = sc.h, T = sc.T, b = st.b2;
-    L.drawHeader(ctx, '2. Integração Sucessiva: a(t) = (t − 4)² → v(t) → s(t)', 'SP1 • Lista Cinemática de Partículas', T, w);
+    L.drawHeader(ctx, '2. Integração Sucessiva: a(t) = (t − 4)² → v(t) → s(t)', 'SP1 • Cinemática de Partículas', T, w);
     var N = 160, dt = b.tmax / N, aV = [], vV = [], sV = [];
     var v = b.v0, s = b.s0;
     for (var i = 0; i <= N; i++) {
@@ -71,8 +71,9 @@
       vs.push(Math.max(0, b.v0 - 0.5 * b.k * t * t));
       ss.push(b.v0 * t - (b.k * t * t * t) / 6);
     }
-    L.drawPlot(ctx, 64, 62, 410, 260, { T: T, vals: vs, min: 0, max: b.v0 * 1.1, color: T.accent, fill: 'rgba(217,119,6,0.16)', title: 'v(t) = v₀ − ½kt² [m/s]', xLabel: 't até parada (' + L.fmt(tp, 2) + ' s)' });
-    var gpS = L.drawPlot(ctx, 520, 62, 406, 260, { T: T, vals: ss, min: 0, max: Math.max(sp, 120) * 1.12, color: sp <= 100 ? T.ok : T.danger, title: 's(t) [m] vs. Barreira em 100 m', xLabel: 't até parada (' + L.fmt(tp, 2) + ' s)' });
+    var hide = L.emDesafioOculto('cv-m1-b3');
+    L.drawPlot(ctx, 64, 62, 410, 260, { T: T, vals: vs, min: 0, max: b.v0 * 1.1, color: T.accent, fill: 'rgba(217,119,6,0.16)', title: 'v(t) = v₀ − ½kt² [m/s]', xLabel: hide ? 't até parada (??? s)' : 't até parada (' + L.fmt(tp, 2) + ' s)' });
+    var gpS = L.drawPlot(ctx, 520, 62, 406, 260, { T: T, vals: ss, min: 0, max: Math.max(sp, 120) * 1.12, color: hide ? T.primary : (sp <= 100 ? T.ok : T.danger), title: 's(t) [m] vs. Barreira em 100 m', xLabel: hide ? 't até parada (??? s)' : 't até parada (' + L.fmt(tp, 2) + ' s)' });
     ctx.strokeStyle = T.danger; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(520, gpS.ty(100)); ctx.lineTo(926, gpS.ty(100)); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = T.danger; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'left';

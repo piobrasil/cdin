@@ -38,14 +38,15 @@
     // Quadro lateral
     ctx.fillStyle = T.dark ? '#1B2A47' : '#F8FAFC'; ctx.strokeStyle = T.border; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(548, 72, 370, 272, 12); ctx.fill(); ctx.stroke();
+    var h5 = L.emDesafioOculto('cv-m5-b1');
     var rows = [
-      ['Velocidade angular ω', L.fmt(om, 2) + ' rad/s', T.primary],
+      ['Velocidade angular ω', h5 ? '??? rad/s' : L.fmt(om, 2) + ' rad/s', T.primary],
       ['Frequência / Período', L.fmt(f, 2) + ' Hz / ' + L.fmt(1 / Math.max(0.01, f), 2) + ' s', T.text],
-      ['Velocidade linear v', L.fmt(v, 2) + ' m/s', T.primary],
-      ['Acel. centrípeta a_c', L.fmt(ac, 2) + ' m/s²', T.ok],
-      ['Força g equivalente', L.fmt(ac / 9.81, 1) + ' g', T.ok],
+      ['Velocidade linear v', h5 ? '??? m/s' : L.fmt(v, 2) + ' m/s', T.primary],
+      ['Acel. centrípeta a_c', h5 ? '??? m/s²' : L.fmt(ac, 2) + ' m/s²', T.ok],
+      ['Força g equivalente', h5 ? '??? g' : L.fmt(ac / 9.81, 1) + ' g', T.ok],
       ['Acel. tangencial a_t', L.fmt(at, 2) + ' m/s²', T.accent],
-      ['|a_res| = √(a_c²+a_t²)', L.fmt(Math.hypot(ac, at), 2) + ' m/s²', T.danger]
+      ['|a_res| = √(a_c²+a_t²)', h5 ? '??? m/s²' : L.fmt(Math.hypot(ac, at), 2) + ' m/s²', T.danger]
     ];
     ctx.font = '700 12.5px ui-monospace, monospace';
     rows.forEach(function (r, i) {
