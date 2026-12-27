@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aula Inaugural • CDIN — Central de Dinâmica — Dinâmica Aplicada à Engenharia" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <title>Aula Inaugural • CDIN — Central de Dinâmica</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body data-base="./" data-pagina="aula-inaugural.html">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" aria-label="Localização atual">
+          <span>Professor</span><span>›</span><strong>Aula Inaugural</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" class="topbar-link"><span class="topbar-link-lbl">Módulos</span></a>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="hero-inicio papel-milimetrado" style="margin-bottom:1.25rem;">
+        <div class="hero-esq">
+          <span class="kicker">Aula #1 • Abertura da Disciplina • 2027</span>
+          <h1 class="tela-titulo">Dinâmica Aplicada à Engenharia</h1>
+          <p class="text-sec" style="margin-top:0.3rem;max-width:72ch;">Bem-vindos à <strong>CDIN — Central de Dinâmica</strong>! Esta disciplina do Núcleo Comum das Engenharias conecta <em>Cinemática</em>, <em>Impulso e Colisões</em>, <em>Rotação de Corpos Rígidos</em>, <em>Momento de Inércia</em> e <em>Torque/Momento Angular</em> a decisões reais de projeto, segurança e eficiência.</p>
+          <div style="margin-top:0.65rem;display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="modulos/m0-revisao.html">Começar pelo M0 →</a>
+            <a class="btn btn-outline" href="formulas.html">Folha de Fórmulas</a>
+            <a class="btn btn-outline" href="listas.html">Gerador de Listas</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <article class="card">
+          <span class="kicker">Composição Bimestral</span>
+          <h2 class="card-title">Critérios de Avaliação</h2>
+          <ul style="margin-top:0.5rem;padding-left:1.2rem;line-height:1.9;">
+            <li><strong>Ma = 1,0 ponto</strong> — atividades de sala, listas e diagnósticos</li>
+            <li><strong>Mb = 2,0 pontos</strong> — situações-problema (SP1/SP2) e desafios</li>
+            <li><strong>Prova = 7,0 pontos</strong> — avaliação individual bimestral (P1 / P2 / SUB)</li>
+          </ul>
+          <div class="callout callout-primary" style="margin-top:0.6rem;">
+            <strong>Dica de estudo:</strong> use o <em>Simulado Cronometrado</em> e o <em>Guia Saiba Mais</em> antes das provas!
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Docentes &amp; Contato</span>
+          <h2 class="card-title">Equipe da Disciplina</h2>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-top:0.5rem;">
+            <img src="assets/img/prof-pedro-ivo.png" alt="Prof. Dr. Pedro Ivo Brasil" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid var(--primary-border);" />
+            <div>
+              <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+              <p class="text-sec" style="font-size:0.84rem;margin:0.15rem 0;">pedro.brasil@fho.edu.br</p>
+              <span class="badge badge-primary">Co-docente: Prof. Bruno Zaniboni Saggioro</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="kicker">Bibliografia Oficial</span>
+          <h2 class="card-title">Referências de Base</h2>
+          <ul style="margin-top:0.5rem;padding-left:1.1rem;font-size:0.9rem;line-height:1.65;">
+            <li><strong>AWANO, C. M.</strong> <em>Dinâmica Aplicada à Engenharia.</em> 1ª ed. FHO/CEMAD, 2019. (Base integral!)</li>
+            <li><strong>HIBBELER, R. C.</strong> <em>Dinâmica: Mecânica para Engenharia.</em> 14ª ed. Pearson.</li>
+            <li><strong>BEER, F. P. et al.</strong> <em>Mecânica Vetorial para Engenheiros: Dinâmica.</em> 9ª ed.</li>
+            <li><strong>MERIAM, J. L.; KRAIGE, L. G.</strong> <em>Mecânica para Engenharia.</em> LTC.</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="card">
+        <span class="kicker">Roteiro Integral • 12 Aulas × 200 min</span>
+        <h2 class="card-title">Percurso Curricular (M0–M11)</h2>
+        <div style="overflow-x:auto;margin-top:0.65rem;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--primary-border);text-align:left;color:var(--primary);">
+                <th style="padding:0.55rem 0.5rem;">Módulo</th>
+                <th style="padding:0.55rem 0.5rem;">Tema Principal</th>
+                <th style="padding:0.55rem 0.5rem;">Awano (2019)</th>
+                <th style="padding:0.55rem 0.5rem;">Laboratório Interativo</th>
+                <th style="padding:0.55rem 0.5rem;">Acesso</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-aulas-cdin"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-qrcode.js"></script>
+  <script src="assets/js/cfis-turmas.js"></script>
+  <script>
+    (function () {
+      var refs = {
+        m0: 'Cap. 1 (p. 9–13)', m1: 'Cap. 2.1–2.2 (p. 14–19)', m2: 'Cap. 2.3 (p. 20–30)',
+        m3: 'Cap. 3.1, 3.4 (p. 31–53)', m4: 'Cap. 3.2–3.3 (p. 33–42)', m5: 'Cap. 4.1.1–4.1.6 (p. 54–61)',
+        m6: 'Cap. 4.1.7 (p. 62–68)', m7: 'Cap. 5.1.1–5.1.2 (p. 69–71)', m8: 'Cap. 5.1.3 (p. 72–73)',
+        m9: 'Cap. 5.2–5.6 (p. 73–86)', m10: 'Cap. 6.1–6.2 (p. 87–92)', m11: 'Cap. 6.3 (p. 92–101)'
+      };
+      var tb = document.getElementById('tabela-aulas-cdin');
+      if (!tb || !window.CFIS_ESTRUTURA) return;
+      var html = '';
+      window.CFIS_ESTRUTURA.unidades.forEach(function (u) {
+        u.modulos.forEach(function (m) {
+          html += '<tr style="border-bottom:1px solid var(--border);">' +
+            '<td style="padding:0.5rem;"><span class="mod-cod">' + m.codigo + '</span></td>' +
+            '<td style="padding:0.5rem;"><strong>' + m.titulo + '</strong></td>' +
+            '<td style="padding:0.5rem;color:var(--text-sec);">' + (refs[m.id] || '') + '</td>' +
+            '<td style="padding:0.5rem;color:var(--text-sec);">' + (m.labResumo || '') + '</td>' +
+            '<td style="padding:0.5rem;"><a class="btn btn-outline btn-sm" href="' + m.arquivo + '">Abrir</a></td>' +
+          '</tr>';
+        });
+      });
+      tb.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

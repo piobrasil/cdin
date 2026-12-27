@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M10 — Momento Angular e Conservação • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M10 — Momento Angular e Conservação • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m10-momento-angular.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M10 • Definição L</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mru&amp;origem=modulos/m10-momento-angular.html&amp;origemNome=M10" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M10 — Momento Angular e Conservação</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Forma vetorial L = r×p e escalar L = Iω, relação τ = dL/dt e conservação em sistemas rotativos (Awano Cap. 6.1–6.2 • Aula #11).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Definição Escalar</span>
+              <h2 class="card-title">Momento Angular (L = I·ω)</h2>
+              <p class="text-sec">O momento angular é o análogo rotacional do momento linear: mede a 'quantidade de rotação' de um corpo rígido em torno de um eixo.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$L = I\,\omega \quad \Longleftrightarrow \quad p = m\,v$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Unidade: $\text{kg}\cdot\text{m}^2/\text{s} = \text{N}\cdot\text{m}\cdot\text{s}$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um volante ($I=3\,\text{kg}\cdot\text{m}^2$) gira a $8\,\text{rad/s}$. Ache $L$.</strong><br/>$L = 3 \times 8 = \mathbf{24\,\text{kg}\cdot\text{m}^2/\text{s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disco girando com vetor momento angular L perpendicular"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><ellipse cx="190" cy="126" rx="92" ry="30" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.6"/><line x1="190" y1="30" x2="190" y2="174" stroke="#334155" stroke-width="2" stroke-dasharray="5,3"/></g><g class="svg-step dim" data-step="1"><path d="M126,120 A68,20 0 0 0 254,120" fill="none" stroke="#D97706" stroke-width="2.8"/><polygon points="260,118 249,116 254,125" fill="#D97706"/><text x="274" y="122" font-size="11.5" font-style="italic" font-weight="800" fill="#B45309">ω</text></g><g class="svg-step dim" data-step="2"><line x1="190" y1="126" x2="190" y2="42" stroke="#15803D" stroke-width="3.6"/><polygon points="190,32 184,46 196,46" fill="#15803D"/><text x="228" y="48" font-size="12" font-style="italic" font-weight="900" fill="#15803D">L = I·ω</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-s1">Corpo rígido com inércia $I$ em torno do eixo</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m10-s1">Eixo (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Giroscópios e satélites usam L para manter estabilidade</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Forma Vetorial</span>
+              <h2 class="card-title">Partículas em 3D: L = r × p</h2>
+              <p class="text-sec">Mesmo uma partícula viajando em <strong>linha reta</strong> possui momento angular em relação a um ponto fora da sua trajetória!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\vec{L} = \vec{r} \times m\vec{v}, \qquad L_O = m v r \sin\theta = m v d_\perp$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Use o braço perpendicular: $L_O = m\,v\,d_\perp$ (ou determinante 3×3 para 3D).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Massa de $2\,\text{kg}$ a $5\,\text{m/s}$ passa a $d_\perp = 3\,\text{m}$ de O. Ache $L_O$.</strong><br/>$L_O = 2(5)(3) = \mathbf{30\,\text{kg}\cdot\text{m}^2/\text{s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partícula em linha reta com momento angular L_O"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="96" cy="144" r="7" fill="#334155"/><text x="80" y="148" font-size="11" font-weight="800" fill="#334155">O</text><line x1="48" y1="62" x2="340" y2="62" stroke="#CBD5E1" stroke-width="1.8" stroke-dasharray="5,4"/><g class="svg-step on" data-step="0"><circle cx="236" cy="62" r="8" fill="#9A3412"/><line x1="244" y1="62" x2="314" y2="62" stroke="#9A3412" stroke-width="3"/><polygon points="322,62 311,56 311,68" fill="#9A3412"/><text x="284" y="48" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#9A3412">p = mv</text></g><g class="svg-step dim" data-step="1"><line x1="96" y1="144" x2="228" y2="66" stroke="#D97706" stroke-width="2.4"/><text x="150" y="96" font-size="11" font-style="italic" font-weight="800" fill="#B45309">r</text></g><g class="svg-step dim" data-step="2"><line x1="96" y1="144" x2="96" y2="66" stroke="#15803D" stroke-width="2.4" stroke-dasharray="4,3"/><text x="72" y="106" font-size="10.5" font-style="italic" font-weight="800" fill="#15803D">d<tspan baseline-shift="sub" font-size="72%">⊥</tspan></text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-s2">Partícula em movimento retilíneo com $\vec{p} = m\vec{v}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m10-s2">Partícula (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Produto vetorial entre posição e momento linear</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Conservação</span>
+              <h2 class="card-title">Conservação do Momento Angular</h2>
+              <p class="text-sec">Como $\sum \vec{\tau}_{\text{ext}} = d\vec{L}/dt$, sempre que o <strong>torque externo resultante for nulo</strong>, o momento angular total conserva-se rigorosamente!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\sum \vec{\tau}_{\text{ext}} = 0 \;\Longrightarrow\; L_i = L_f \;\Longrightarrow\; I_i\omega_i = I_f\omega_f$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Se $I$ diminui, $\omega$ aumenta na mesma proporção para manter $I\omega$ constante!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Volante ($I_1=2, \omega_1=10$) acopla em disco parado ($I_2=3$). Ache $\omega_f$.</strong><br/>$\omega_f = \frac{20}{5} = \mathbf{4\,\text{rad/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plataforma giratória aproximando massas do eixo"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="96" cy="108" r="52" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.2"/><line x1="56" y1="108" x2="136" y2="108" stroke="#334155" stroke-width="3"/><circle cx="56" cy="108" r="8" fill="#D97706"/><circle cx="136" cy="108" r="8" fill="#D97706"/><text x="96" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#9A3412">Iᵢ alto, ωᵢ baixa</text></g><g class="svg-step dim" data-step="1"><line x1="164" y1="108" x2="210" y2="108" stroke="#15803D" stroke-width="3"/><polygon points="218,108 206,102 206,114" fill="#15803D"/><text x="190" y="94" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">τ<tspan baseline-shift="sub" font-size="72%">ext</tspan> = 0</text></g><g class="svg-step dim" data-step="2"><circle cx="284" cy="108" r="52" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/><line x1="266" y1="108" x2="302" y2="108" stroke="#334155" stroke-width="3"/><circle cx="266" cy="108" r="8" fill="#9A3412"/><circle cx="302" cy="108" r="8" fill="#9A3412"/><text x="284" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">I<tspan baseline-shift="sub" font-size="72%">f</tspan> baixo, ω<tspan baseline-shift="sub" font-size="72%">f</tspan> alta!</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-s3">Massas abertas: $I_i$ grande, rotação lenta $\omega_i$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m10-s3">Inicial (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Forças internas radiais não geram torque no eixo</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Energia</span>
+              <h2 class="card-title">Por que K<sub>rot</sub> Aumenta quando I Diminui?</h2>
+              <p class="text-sec">Embora $L$ permaneça constante, a energia cinética $K = L^2 / (2I)$ varia inversamente com $I$: puxar massas para dentro <strong>injeta trabalho interno</strong> e aumenta $K$!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$K_f = K_i \cdot \frac{I_i}{I_f}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">O inverso ocorre no acoplamento de embreagens: $I$ aumenta e $K$ diminui (vira calor!).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Se $L=10\,\text{kg}\cdot\text{m}^2/\text{s}$ e $I$ cai de $4$ para $2$, quanto muda $K$?</strong><br/>$K$ sobe de $12{,}5\,\text{J}$ para $\mathbf{25\,\text{J}}$ (+100%!).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m10-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m10-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Energia cinética aumenta quando I diminui sob L constante"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><text x="40" y="64" font-size="11" font-weight="800" fill="#334155">L = Iω</text><g class="svg-step on" data-step="0"><rect x="104" y="48" width="160" height="24" rx="5" fill="#15803D"/><text x="184" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFF">Constante</text></g><text x="40" y="114" font-size="11" font-weight="800" fill="#334155">K antes</text><g class="svg-step dim" data-step="1"><rect x="104" y="98" width="90" height="24" rx="5" fill="#9A3412"/></g><text x="40" y="158" font-size="11" font-weight="800" fill="#334155">K depois</text><g class="svg-step dim" data-step="2"><rect x="104" y="142" width="234" height="24" rx="5" fill="#DC2626"/><text x="221" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFF">+W interno (sobe!)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m10-s4">$L$ permanece rigorosamente constante</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m10-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m10-s4">L fixo (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Distinção vital em avaliações de Dinâmica</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual de Momento Angular &amp; Conservação (L)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Checklist para não confundir conservação de L com conservação de K:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m10&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Escalar (L = I·ω)</h3>
+              <p>Unidade SI: <code>kg·m²/s = N·m·s</code>. Converta RPM → <code>rad/s</code> e respeite sinal (inverter <code>+ω → −ω</code> gera <code>ΔL = −2Iω</code>!).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Partícula em Reta</h3>
+              <p><code>L = r × p</code> ⇒ no plano <code>L<sub>z</sub> = m(xv<sub>y</sub> − yv<sub>x</sub>)</code> ou <code>|L| = m·v·d<sub>⊥</sub></code>. Só é zero se a reta apontar direto para <code>O</code>!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Conservação (Στ<sub>ext</sub> = 0)</h3>
+              <p><code>I₁ω₁ = I₂ω₂</code> (patinador) ou <code>I₁ω₁ + I₂ω₂ = (I₁+I₂)ω<sub>f</sub></code> (embreagem). Forças passando pelo pivô têm <code>τ = 0</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Balanço K = L²/(2I)</h3>
+              <p>Puxar massas p/ dentro (<code>I↓</code>) realiza <code>W<sub>int</sub> &gt; 0</code> e <strong>aumenta K</strong>! Acoplar disco (<code>I↑</code>) dissipa calor e reduz K.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M10"><button type="button" class="lab-sel-btn ativo" data-lab-id="volante"><strong class="lab-sel-tit">1. Plataforma</strong><span class="lab-sel-sub">$I_i\omega_i = I_f\omega_f$</span></button><button type="button" class="lab-sel-btn" data-lab-id="embr"><strong class="lab-sel-tit">2. Embreagem</strong><span class="lab-sel-sub">2 discos</span></button><button type="button" class="lab-sel-btn" data-lab-id="partl"><strong class="lab-sel-tit">3. Partícula $L_O$</strong><span class="lab-sel-sub">Linha reta</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="volante"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m10-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m10-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Raio final $r_f$</span><input id="m10-b1-r" type="range" min="0.2" max="1.5" step="0.05" value="0.4" aria-label="Raio final $r_f$" /><span class="lab-slider-val" id="m10-b1-r-v">0,40 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Massas</span><input id="m10-b1-m" type="range" min="0.5" max="8" step="0.5" value="3" aria-label="Massas" /><span class="lab-slider-val" id="m10-b1-m-v">3 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_0$</span><input id="m10-b1-w0" type="range" min="0.5" max="8" step="0.5" value="2" aria-label="$\omega_0$" /><span class="lab-slider-val" id="m10-b1-w0-v">2,0 rad/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$L$ (cte)</span><span class="lab-kpi-val" id="k-m10-l">25,28</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_f$</span><span class="lab-kpi-val" id="k-m10-wf">5,10 rad/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$\Delta K_{\text{rot}}$</span><span class="lab-kpi-val" id="k-m10-dk">+39,2 J</span><span class="lab-kpi-sub">W interno!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="embr" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m10-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$I_1$</span><input id="m10-b2-i1" type="range" min="0.5" max="10" step="0.5" value="2" aria-label="$I_1$" /><span class="lab-slider-val" id="m10-b2-i1-v">2 kg·m²</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m10-b2-w1" type="range" min="2" max="20" step="1" value="10" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m10-b2-w1-v">10 rad/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$I_2$</span><input id="m10-b2-i2" type="range" min="0.5" max="10" step="0.5" value="3" aria-label="$I_2$" /><span class="lab-slider-val" id="m10-b2-i2-v">3 kg·m²</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_f$</span><span class="lab-kpi-val" id="k-m10-wf2">4,00 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta K$</span><span class="lab-kpi-val" id="k-m10-dk2">-60,0 J</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Calor</span><span class="lab-kpi-val" id="k-m10-p2">60,0%</span><span class="lab-kpi-sub">L conservado</span></div></div></div><div class="lab-hero-stage" data-lab-pane="partl" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m10-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m$</span><input id="m10-b3-m" type="range" min="0.5" max="10" step="0.5" value="2" aria-label="$m$" /><span class="lab-slider-val" id="m10-b3-m-v">2 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v$</span><input id="m10-b3-v" type="range" min="1" max="15" step="0.5" value="5" aria-label="$v$" /><span class="lab-slider-val" id="m10-b3-v-v">5 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$d_\perp$</span><input id="m10-b3-d" type="range" min="0.5" max="5" step="0.1" value="3" aria-label="$d_\perp$" /><span class="lab-slider-val" id="m10-b3-d-v">3,0 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$L_O$</span><span class="lab-kpi-val" id="k-m10-lo">30,0</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$p=mv$</span><span class="lab-kpi-val" id="k-m10-p3">10,0</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Braço $d_\perp$</span><span class="lab-kpi-val" id="k-m10-d3">3,0 m</span><span class="lab-kpi-sub">r × p</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Volante de Inércia & Embreagem</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Determine o raio mínimo seguro para o carro de inspeção da Aula #11 e explique o balanço energético no acoplamento de dois discos coaxiais.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M10", "titulo": "Momento Angular e Conservação", "resumo": "Forma vetorial L = r×p e escalar L = Iω, relação τ = dL/dt e conservação em sistemas rotativos (Awano Cap. 6.1–6.2 • Aula #11).", "equacoes": ["L = r × p", "L = I·ω", "τ_ext = dL/dt", "Iᵢωᵢ = I_fω_f"], "topicos": ["Definição L", "Forma Vetorial", "Conservação", "Efeito em K_rot"]};
+    window.CDIN_ANIMS_M10 = {"m10-s1": [{"latex": "Corpo rígido com inércia $I$ em torno do eixo", "ind": "Eixo"}, {"latex": "Rotação anti-horária (regra da mão direita)", "ind": "Giro"}, {"latex": "Vetor $\\vec{L} = I\\vec{\\omega}$ aponta ao longo do eixo", "ind": "Vetor L"}], "m10-s2": [{"latex": "Partícula em movimento retilíneo com $\\vec{p} = m\\vec{v}$", "ind": "Partícula"}, {"latex": "Vetor posição $\\vec{r}$ medido a partir do pivô O", "ind": "Posição"}, {"latex": "$L_O = |\\vec{r}\\times m\\vec{v}| = m v d_\\perp \\neq 0$!", "ind": "Produto"}], "m10-s3": [{"latex": "Massas abertas: $I_i$ grande, rotação lenta $\\omega_i$", "ind": "Inicial"}, {"latex": "Puxar radialmente não gera torque externo ($\\tau_{\\text{ext}}=0$)", "ind": "Isolado"}, {"latex": "$I_i\\omega_i = I_f\\omega_f \\implies \\omega_f$ dispara!", "ind": "Conservação"}], "m10-s4": [{"latex": "$L$ permanece rigorosamente constante", "ind": "L fixo"}, {"latex": "Energia inicial: $K_i = \\dfrac{L^2}{2I_i}$", "ind": "K antes"}, {"latex": "Ao reduzir $I$, $K_f = K_i (I_i/I_f)$ <strong>aumenta</strong>!", "ind": "K depois"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m10-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m10-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M10_QUESTOES, storageKey: 'cdin_m10_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M1 — Cinemática de Partículas (Cálculo) • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M1 — Cinemática de Partículas (Cálculo) • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m1-cinematica-particulas.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M1 • Derivadas</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m1-cinematica-particulas.html&amp;origemNome=M1" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M1 — Cinemática de Partículas (Cálculo)</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Derivadas e integrais aplicadas a movimentos retilíneos com aceleração variável: s(t) ↔ v(t) ↔ a(t) e a·ds = v·dv (Awano Cap. 2.1–2.2 • Aula #2).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Diferenciação</span>
+              <h2 class="card-title">Velocidade e Aceleração como Derivadas</h2>
+              <p class="text-sec">Quando a aceleração varia no tempo, as fórmulas do MRUV falham. Recorremos ao Cálculo: a velocidade é a derivada da posição e a aceleração é a derivada da velocidade.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$v(t) = \frac{ds}{dt}, \qquad a(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Regra da potência: $\frac{d}{dt}(c\,t^n) = c\cdot n\,t^{n-1}$ (desce o expoente e subtrai 1).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Dada $s(t) = t^3 - 4t^2 + 3t + 4$, calcule $v(6)$ e $a(6)$.</strong><br/>$v=3t^2-8t+3 \implies v(6)=\mathbf{63\,\text{m/s}}$; $a=6t-8 \implies a(6)=\mathbf{28\,\text{m/s}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secante convergindo para tangente em s(t)"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="26" stroke="#334155" stroke-width="1.8"/><polygon points="48,20 44,29 52,29" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="30" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">s</text><path d="M58 152 Q180 148 326 38" fill="none" stroke="#9A3412" stroke-width="3"/><g class="svg-step on" data-step="0"><line x1="126" y1="138" x2="306" y2="56" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/><circle cx="152" cy="126" r="5" fill="#64748B"/><circle cx="290" cy="64" r="5" fill="#64748B"/><text x="234" y="76" font-size="9.5" font-weight="700" fill="#64748B">secante (Δt)</text></g><g class="svg-step dim" data-step="1"><line x1="102" y1="150" x2="256" y2="78" stroke="#D97706" stroke-width="2.8"/><circle cx="176" cy="116" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/><text x="242" y="106" font-size="10" font-weight="800" fill="#B45309">tangente</text></g><g class="svg-step dim" data-step="2"><text x="190" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#9A3412">Δt → 0 ⇒ v(t) = ds/dt</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-s1">Velocidade média = secante: $v_m = \dfrac{\Delta s}{\Delta t}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m1-s1">Secante (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Derivando duas vezes saímos de s(t) e chegamos em a(t)</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Integração</span>
+              <h2 class="card-title">Recuperando v(t) e s(t) por Integrais</h2>
+              <p class="text-sec">O caminho inverso da derivada é a <strong>integral</strong>: conhecendo $a(t)$ e as condições iniciais $(s_0, v_0)$, integramos duas vezes para obter $v(t)$ e $s(t)$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$v(t) - v_0 = \int_0^t a(t)\,dt, \qquad s(t) - s_0 = \int_0^t v(t)\,dt$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Nunca esqueça as constantes de integração ($v_0$ e $s_0$) ou use integrais definidas!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Com $a(t)=2t$, $v_0=3$ e $s_0=2$, ache $v(t)$ e $s(t)$.</strong><br/>$v(t) = t^2 + 3$ e $s(t) = \frac{t^3}{3} + 3t + 2$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integração como área sombreada sob a(t)"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="26" stroke="#334155" stroke-width="1.8"/><polygon points="48,20 44,29 52,29" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="30" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">a</text><g class="svg-step on" data-step="0"><path d="M58 128 Q186 116 322 44" fill="none" stroke="#15803D" stroke-width="3"/><text x="290" y="42" font-size="10.5" font-style="italic" font-weight="800" fill="#15803D">a(t)</text></g><g class="svg-step dim" data-step="1"><path d="M98 162 L98 122 Q186 110 278 72 L278 162 Z" fill="rgba(21,128,61,0.22)" stroke="#15803D" stroke-width="1.4"/><text x="188" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803D">∫ a(t) dt</text></g><g class="svg-step dim" data-step="2"><line x1="98" y1="162" x2="98" y2="122" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/><line x1="278" y1="162" x2="278" y2="72" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/><text x="98" y="177" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">t₁</text><text x="278" y="177" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">t₂</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-s2">Curva de aceleração variável $a(t)$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m1-s2">Curva a(t) (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Integrais recuperam a história completa do movimento</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Regra da Cadeia</span>
+              <h2 class="card-title">Eliminando o Tempo: a·ds = v·dv</h2>
+              <p class="text-sec">Quando a aceleração é dada em função da <em>posição</em> $a(s)$ ou da <em>velocidade</em> $a(v)$, combinamos $v=ds/dt$ e $a=dv/dt$ para eliminar $dt$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$a\,ds = v\,dv \;\Longrightarrow\; \int_{s_0}^s a\,ds = \int_{v_0}^v v\,dv$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Esta é a forma generalizada da equação de Torricelli!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Se $a = 4s$ e $v_0=0$ em $s_0=0$, determine $v(s)$.</strong><br/>$\frac{v^2}{2} = 2s^2 \implies v = \mathbf{2s}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relação diferencial a ds = v dv"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><rect x="34" y="42" width="136" height="50" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="2"/><text x="102" y="72" text-anchor="middle" font-size="13" font-style="italic" font-weight="800" fill="#9A3412">v = ds / dt</text><rect x="210" y="42" width="136" height="50" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/><text x="278" y="72" text-anchor="middle" font-size="13" font-style="italic" font-weight="800" fill="#B45309">a = dv / dt</text></g><g class="svg-step dim" data-step="1"><path d="M102 92 L166 124 M278 92 L214 124" stroke="#334155" stroke-width="2" stroke-dasharray="4,3"/><text x="190" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">elimina dt</text></g><g class="svg-step dim" data-step="2"><rect x="92" y="130" width="196" height="50" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/><text x="190" y="160" text-anchor="middle" font-size="14" font-style="italic" font-weight="900" fill="#15803D">a · ds = v · dv</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-s3">Isolamos $dt = \dfrac{ds}{v}$ e $dt = \dfrac{dv}{a}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m1-s3">Definições (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Dedução da equação diferencial sem tempo (Notas p. 3)</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Inversão</span>
+              <h2 class="card-title">Distância Total vs. Deslocamento</h2>
+              <p class="text-sec">Sempre verifique se $v(t) = 0$ ocorre dentro do intervalo estudado! Se a partícula inverter o sentido, divida o trajeto nos instantes de parada e some os <strong>módulos</strong>.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$d_{\text{total}} = \int_{t_1}^{t_2} |v(t)|\,dt \;\ge\; |\Delta s| = |s(t_2)-s(t_1)|$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Um carro que vai $9\,\text{m}$ à frente e volta $9\,\text{m}$ tem $\Delta s = 0$, mas $d_{\text{total}} = 18\,\text{m}$!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Para $s(t)=t^2-6t$ entre $t=0$ e $t=6\,\text{s}$, ache $\Delta s$ e $d_{\text{total}}$.</strong><br/>$s(0)=0, s(3)=-9, s(6)=0 \implies \Delta s = 0$ e $d = |-9-0|+|0-(-9)| = \mathbf{18\,\text{m}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m1-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m1-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inversão de sentido no vértice de s(t)"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">s</text><g class="svg-step on" data-step="0"><path d="M58 148 Q190 22 324 148" fill="none" stroke="#9A3412" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><line x1="142" y1="85" x2="238" y2="85" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5,3"/><circle cx="190" cy="85" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/><text x="190" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">v = 0 (inversão!)</text></g><g class="svg-step dim" data-step="2"><line x1="68" y1="126" x2="178" y2="86" stroke="#15803D" stroke-width="2" stroke-dasharray="3,2"/><line x1="202" y1="86" x2="312" y2="126" stroke="#D97706" stroke-width="2" stroke-dasharray="3,2"/><text x="108" y="100" font-size="9.5" font-weight="800" fill="#15803D">+|Δs₁|</text><text x="252" y="100" font-size="9.5" font-weight="800" fill="#B45309">+|Δs₂|</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m1-s4">Partícula vai e volta ao ponto inicial: $\Delta s = 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m1-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m1-s4">Trajetória (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">No ponto de inversão a tangente é horizontal (v = 0)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual da Cinemática por Cálculo (s ⇄ v ⇄ a)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Quando a aceleração varia, escolha a ferramenta diferencial ou integral correta:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m1&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Descer (Derivar)</h3>
+              <p><code>v = ds/dt</code> e <code>a = dv/dt = d²s/dt²</code>. Cada derivada cai 1 grau. Picos de <code>s</code> têm <code>v = 0</code>, mas <code>a</code> pode ser ≠ 0!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Subir (Integrar)</h3>
+              <p>Se conhece <code>a(t)</code>, integre com <strong>limites definidos</strong> para não esquecer <code>v₀</code> e <code>s₀</code>. Prova real: derive de volta!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Sem Tempo (a·ds = v·dv)</h3>
+              <p>Para <code>a(s)</code> ou <code>a(v)</code>, elimine <code>dt</code>: <code>½(v² − v₀²) = ∫a(s)·ds</code>. Nunca integre <code>a(s)</code> em relação a <code>t</code>!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Deslocamento vs. Distância</h3>
+              <p>Zere <code>v(t) = 0</code> e filtre raízes dentro de <code>[t₀, t<sub>f</sub>]</code>. Deslocamento soma com sinal; <strong>distância total</strong> soma módulos <code>|Δs<sub>k</sub>|</code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M1"><button type="button" class="lab-sel-btn ativo" data-lab-id="deriv"><strong class="lab-sel-tit">1. Derivadas</strong><span class="lab-sel-sub">$s \to v \to a$</span></button><button type="button" class="lab-sel-btn" data-lab-id="integ"><strong class="lab-sel-tit">2. Integrais</strong><span class="lab-sel-sub">$a \to v \to s$</span></button><button type="button" class="lab-sel-btn" data-lab-id="freio"><strong class="lab-sel-tit">3. Freio $a=-kt$</strong><span class="lab-sel-sub">Variável</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="deriv"><div class="lab-canvas-interactive"><canvas id="cv-m1-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$c_3$</span><input id="m1-b1-c3" type="range" min="-2" max="2" step="0.2" value="1" aria-label="$c_3$" /><span class="lab-slider-val" id="m1-b1-c3-v">1,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$c_2$</span><input id="m1-b1-c2" type="range" min="-6" max="6" step="0.5" value="-4" aria-label="$c_2$" /><span class="lab-slider-val" id="m1-b1-c2-v">-4,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$c_1$</span><input id="m1-b1-c1" type="range" min="-10" max="12" step="1" value="3" aria-label="$c_1$" /><span class="lab-slider-val" id="m1-b1-c1-v">3,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$t_{\max}$</span><input id="m1-b1-t" type="range" min="2" max="10" step="0.5" value="5" aria-label="$t_{\max}$" /><span class="lab-slider-val" id="m1-b1-t-v">5,0 s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta s$</span><span class="lab-kpi-val" id="k-m1-ds">40,00 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$d_{\text{total}}$</span><span class="lab-kpi-val" id="k-m1-d">44,20 m</span><span class="lab-kpi-sub">c/ inversão</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v(t_{\max})$</span><span class="lab-kpi-val" id="k-m1-vf">38,0 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$a(t_{\max})$</span><span class="lab-kpi-val" id="k-m1-af">22,0 m/s²</span></div></div></div><div class="lab-hero-stage" data-lab-pane="integ" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m1-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$v_0$</span><input id="m1-b2-v0" type="range" min="0" max="15" step="0.5" value="3" aria-label="$v_0$" /><span class="lab-slider-val" id="m1-b2-v0-v">3,0 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$s_0$</span><input id="m1-b2-s0" type="range" min="0" max="20" step="0.5" value="7.5" aria-label="$s_0$" /><span class="lab-slider-val" id="m1-b2-s0-v">7,5 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Fator $c$</span><input id="m1-b2-c2" type="range" min="0.2" max="1.5" step="0.05" value="1" aria-label="Fator $c$" /><span class="lab-slider-val" id="m1-b2-c2-v">1,00</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v(4)$</span><span class="lab-kpi-val" id="k-m1-v4">24,33 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$s(4)$</span><span class="lab-kpi-val" id="k-m1-s4">40,83 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Status</span><span class="lab-kpi-val" id="k-m1-lim">EXCEDE 20 m/s!</span><span class="lab-kpi-sub">SP1 • Reator</span></div></div></div><div class="lab-hero-stage" data-lab-pane="freio" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m1-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$v_0$</span><input id="m1-b3-v0" type="range" min="20" max="100" step="2" value="70" aria-label="$v_0$" /><span class="lab-slider-val" id="m1-b3-v0-v">70 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$k$</span><input id="m1-b3-k" type="range" min="1" max="60" step="1" value="2" aria-label="$k$" /><span class="lab-slider-val" id="m1-b3-k-v">2,0 m/s³</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$t$ parada</span><span class="lab-kpi-val" id="k-m1-tp">8,37 s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Distância</span><span class="lab-kpi-val" id="k-m1-sp">390,4 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Barreira 100 m</span><span class="lab-kpi-val" id="k-m1-safe">COLIDE!</span><span class="lab-kpi-sub">SP2 • Lista</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Veículo de Inspeção & Freio Magnético</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Modele as funções horárias por integração sucessiva para o veículo de inspeção da Aula #2 e avalie o freio magnético $a(t) = -2t$ da Lista de Cinemática de Partículas.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M1", "titulo": "Cinemática de Partículas (Cálculo)", "resumo": "Derivadas e integrais aplicadas a movimentos retilíneos com aceleração variável: s(t) ↔ v(t) ↔ a(t) e a·ds = v·dv (Awano Cap. 2.1–2.2 • Aula #2).", "equacoes": ["v = ds/dt", "a = dv/dt", "Δs = ∫v dt", "a ds = v dv"], "topicos": ["Derivadas", "Integrais", "Regra da Cadeia", "Distância vs Δs"]};
+    window.CDIN_ANIMS_M1 = {"m1-s1": [{"latex": "Velocidade média = secante: $v_m = \\dfrac{\\Delta s}{\\Delta t}$", "ind": "Secante"}, {"latex": "Aproximando os pontos ($\\Delta t \\to 0$): surge a tangente", "ind": "Tangente"}, {"latex": "Derivada: $v(t) = \\dfrac{ds}{dt}$ e $a(t) = \\dfrac{dv}{dt} = \\dfrac{d^2s}{dt^2}$", "ind": "Limite"}], "m1-s2": [{"latex": "Curva de aceleração variável $a(t)$", "ind": "Curva a(t)"}, {"latex": "Área sob $a(t)$ = variação de velocidade $\\Delta v$", "ind": "Integral"}, {"latex": "$v(t_2) = v(t_1) + \\int_{t_1}^{t_2} a(t)\\,dt$ (some sempre $v_0$!)", "ind": "Condição inicial"}], "m1-s3": [{"latex": "Isolamos $dt = \\dfrac{ds}{v}$ e $dt = \\dfrac{dv}{a}$", "ind": "Definições"}, {"latex": "Igualando $dt$: eliminamos o tempo explícito!", "ind": "Regra da cadeia"}, {"latex": "$\\int_{s_0}^{s} a(s)\\,ds = \\int_{v_0}^{v} v\\,dv = \\dfrac{v^2 - v_0^2}{2}$", "ind": "Torricelli geral"}], "m1-s4": [{"latex": "Partícula vai e volta ao ponto inicial: $\\Delta s = 0$", "ind": "Trajetória"}, {"latex": "No vértice, a tangente é horizontal: $v(t^*) = 0$", "ind": "Parada"}, {"latex": "Distância total soma módulos: $d = |\\Delta s_1| + |\\Delta s_2|$", "ind": "Distância"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m1-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m1-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M1_QUESTOES, storageKey: 'cdin_m1_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

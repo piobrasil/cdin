@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M9 — Torque, 2ª Lei & Energia na Rotação • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M9 — Torque, 2ª Lei & Energia na Rotação • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m9-torque-rotacao.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M9 • Torque</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m9-torque-rotacao.html&amp;origemNome=M9" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M9 — Torque, 2ª Lei & Energia na Rotação</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Momento de uma força τ = r×F, Segunda Lei para rotação τ = Iα, trabalho W = τΔθ, potência P = τω e energia cinética rotacional (Awano Cap. 5.2–5.6 • Aula #10).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Torque</span>
+              <h2 class="card-title">Torque (τ = r·F·sen θ)</h2>
+              <p class="text-sec">Torque mede a eficiência de uma força em provocar rotação em torno de um pivô. Depende da força, da distância ao eixo e do ângulo de aplicação.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\vec{\tau} = \vec{r} \times \vec{F}, \qquad \tau = r F \sin\theta = F\,d_\perp \;[\text{N}\cdot\text{m}]$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Torque máximo em $\theta = 90^\circ$; torque <strong>nulo</strong> quando a linha de ação passa pelo pivô!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Força de $50\,\text{N}$ atua a $0{,}6\,\text{m}$ formando $30^\circ$ com a barra.</strong><br/>$\tau = 0{,}6(50)\sin 30^\circ = \mathbf{15\,\text{N}\cdot\text{m}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Braço de alavanca com força inclinada em ângulo θ"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="88" cy="128" r="9" fill="#334155"/><rect x="88" y="121" width="186" height="14" rx="4" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.2"/><g class="svg-step on" data-step="0"><text x="181" y="152" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#334155">r</text></g><g class="svg-step dim" data-step="1"><line x1="274" y1="128" x2="328" y2="54" stroke="#9A3412" stroke-width="3"/><polygon points="334,46 322,53 331,60" fill="#9A3412"/><text x="318" y="96" font-size="11" font-style="italic" font-weight="800" fill="#9A3412">F</text><path d="M294,128 A20,20 0 0 0 286,112" fill="none" stroke="#334155" stroke-width="1.6"/><text x="299" y="114" font-size="10.5" font-style="italic" font-weight="800" fill="#334155">θ</text></g><g class="svg-step dim" data-step="2"><line x1="274" y1="128" x2="274" y2="54" stroke="#15803D" stroke-width="3"/><polygon points="274,46 269,56 279,56" fill="#15803D"/><text x="242" y="66" font-size="10.5" font-weight="800" fill="#15803D">F<tspan baseline-shift="sub" font-size="72%">⊥</tspan> = F·senθ</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-s1">Distância $r$ do pivô ao ponto de aplicação</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m9-s1">Braço (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Convenção usual: anti-horário (+), horário (−)</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • 2ª Lei Angular</span>
+              <h2 class="card-title">2ª Lei de Newton para Rotação (Στ = Iα)</h2>
+              <p class="text-sec">O torque resultante em torno de um eixo fixo produz aceleração angular inversamente proporcional ao momento de inércia $I$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\sum \tau = I\,\alpha$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Em problemas acoplados, combine $\sum F = ma$ (bloco) + $\sum \tau = I\alpha$ (polia) + $a = \alpha R$!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Bloco $4\,\text{kg}$ pende de disco ($8\,\text{kg}, 0{,}3\,\text{m}$). Ache $a$ e $T$.</strong><br/>$a = 39{,}24 / (4+4) = \mathbf{4{,}91\,\text{m/s}^2}$; $T = \mathbf{19{,}6\,\text{N}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polia real com bloco suspenso e vetores P, T e α"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="152" cy="84" r="44" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/><circle cx="152" cy="84" r="5" fill="#334155"/><text x="116" y="42" font-size="10" font-weight="800" fill="#9A3412">I = ½MR²</text></g><g class="svg-step dim" data-step="1"><line x1="196" y1="84" x2="196" y2="146" stroke="#334155" stroke-width="2.4"/><rect x="178" y="146" width="36" height="32" rx="4" fill="#D97706"/><text x="196" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">m</text><line x1="224" y1="158" x2="224" y2="124" stroke="#15803D" stroke-width="2.4"/><polygon points="224,116 219,126 229,126" fill="#15803D"/><text x="236" y="130" font-size="10.5" font-weight="800" fill="#15803D">T</text></g><g class="svg-step dim" data-step="2"><path d="M126,56 A38,38 0 0 1 178,56" fill="none" stroke="#DC2626" stroke-width="2.6"/><polygon points="184,60 174,58 179,50" fill="#DC2626"/><text x="238" y="66" font-size="10.5" font-weight="800" fill="#DC2626">T·R = I·α</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-s2">Polia real possui inércia $I \neq 0$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m9-s2">Polia (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Polias com massa têm trações diferentes nos dois lados</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Energia Cinética</span>
+              <h2 class="card-title">Energia Cinética Rotacional & Trabalho</h2>
+              <p class="text-sec">Um corpo rígido girando armazena energia cinética proporcional ao quadrado de $\omega$, alterada pelo trabalho realizado pelos torques.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$K_{\text{rot}} = \tfrac{1}{2}I\omega^2, \qquad W = \int \tau\,d\theta = \Delta K_{\text{rot}}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Lembre-se: no trabalho $W = \tau\Delta\theta$, o ângulo $\Delta\theta$ deve estar em <strong>radianos</strong>!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um toca-discos tem $K=0{,}055\,\text{J}$ a $78\,\text{rpm}$ ($8{,}17\,\text{rad/s}$). Ache $I$.</strong><br/>$I = 2(0{,}055)/8{,}17^2 = \mathbf{1{,}65\times 10^{-3}\,\text{kg}\cdot\text{m}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Energia cinética rotacional crescendo quadraticamente com ω"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">ω</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">K</text><g class="svg-step on" data-step="0"><path d="M48 162 Q196 156 322 40" fill="none" stroke="#9A3412" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><circle cx="185" cy="130" r="5" fill="#D97706"/><circle cx="300" cy="64" r="6" fill="#DC2626"/><text x="190" y="118" font-size="9.5" font-weight="800" fill="#B45309">ω → K</text><text x="256" y="56" font-size="9.5" font-weight="800" fill="#DC2626">2ω → 4K!</text></g><g class="svg-step dim" data-step="2"><text x="196" y="186" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">W = τ·Δθ = Δ(½Iω²)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-s3">Energia rotacional: $K_{\text{rot}} = \frac{1}{2}I\omega^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m9-s3">Curva K(ω) (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Base do estudo de volantes armazenadores de energia</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Potência</span>
+              <h2 class="card-title">Potência Mecânica em Eixos (P = τ·ω)</h2>
+              <p class="text-sec">A taxa com que um motor realiza trabalho rotacional é simplesmente o produto do torque pela velocidade angular — a equação mais usada na seleção de motores!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$P = \frac{dW}{dt} = \tau\,\omega \qquad [\text{W} = \text{N}\cdot\text{m/s}]$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Em alta velocidade, um mesmo motor (potência fixa) entrega menor torque; em baixa, maior torque!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um motor entrega $45\,\text{N}\cdot\text{m}$ a $1800\,\text{rpm}$ ($188{,}5\,\text{rad/s}$).</strong><br/>$P = 45 \times 188{,}5 = \mathbf{8{,}48\,\text{kW}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m9-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m9-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva hipérbole torque vs velocidade angular para potência fixa"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">ω</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">τ</text><g class="svg-step on" data-step="0"><path d="M74 38 Q128 128 332 146" fill="none" stroke="#9A3412" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><circle cx="96" cy="70" r="6" fill="#15803D"/><text x="138" y="68" font-size="9.5" font-weight="800" fill="#15803D">baixa ω → alto τ</text></g><g class="svg-step dim" data-step="2"><circle cx="288" cy="142" r="6" fill="#D97706"/><text x="272" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">alta ω → baixo τ</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m9-s4">Potência constante: $P = \tau\,\omega \implies \tau = P/\omega$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m9-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m9-s4">P = τω (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Compromisso fundamental torque × velocidade</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual de Torque, 2ª Lei, Energia &amp; Potência</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Valide unidades e sinais antes de dimensionar qualquer eixo, polia ou motor:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m9&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Torque (N·m ≠ J)</h3>
+              <p><code>τ = r·F·sen θ = F·d<sub>⊥</sub></code> (CCW = <code>+</code>, CW = <code>−</code>). Força passando pelo pivô dá <code>τ = 0</code>. Nunca escreva torque em Joules!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. 2ª Lei Angular</h3>
+              <p><code>Στ<sub>O</sub> = I<sub>O</sub>·α</code> (mesmo eixo O!). Em polia com massa e bloco descendo, <code>T = m(g − a) &lt; mg</code> e <code>a = mg/(m + I/R²)</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Trabalho &amp; Energia</h3>
+              <p><code>W = ∫τ dθ = ½Iω<sub>f</sub>² − ½Iω<sub>i</sub>²</code>. Converta voltas para <strong>radianos</strong> (<code>2πN</code>) e lembre que <code>K ∝ ω²</code>!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Potência em Eixos</h3>
+              <p><code>P = τ·ω</code> (SI: W, N·m, rad/s). Atalho industrial: <strong><code>τ(N·m) = 9550·P(kW) / n(RPM)</code></strong>. Entrada = saída ÷ <code>η</code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M9"><button type="button" class="lab-sel-btn ativo" data-lab-id="polia"><strong class="lab-sel-tit">1. Polia Real</strong><span class="lab-sel-sub">$\Sigma\tau = I\alpha$</span></button><button type="button" class="lab-sel-btn" data-lab-id="alavanca"><strong class="lab-sel-tit">2. Alavanca</strong><span class="lab-sel-sub">$\tau = rF\operatorname{sen}\theta$</span></button><button type="button" class="lab-sel-btn" data-lab-id="motor"><strong class="lab-sel-tit">3. Motor $P=\tau\omega$</strong><span class="lab-sel-sub">Curva Torque</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="polia"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m9-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m9-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m$ bloco</span><input id="m9-b1-m" type="range" min="1" max="20" step="0.5" value="4" aria-label="$m$ bloco" /><span class="lab-slider-val" id="m9-b1-m-v">4 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$M_p$ polia</span><input id="m9-b1-mp" type="range" min="0" max="30" step="1" value="8" aria-label="$M_p$ polia" /><span class="lab-slider-val" id="m9-b1-mp-v">8 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$R$</span><input id="m9-b1-r" type="range" min="0.1" max="0.8" step="0.05" value="0.3" aria-label="$R$" /><span class="lab-slider-val" id="m9-b1-r-v">0,30 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$a$ linear</span><span class="lab-kpi-val" id="k-m9-a">4,91 m/s²</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\alpha$ polia</span><span class="lab-kpi-val" id="k-m9-al">16,35 rad/s²</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Tração $T$</span><span class="lab-kpi-val" id="k-m9-t">19,6 N</span><span class="lab-kpi-sub">Polia real</span></div></div></div><div class="lab-hero-stage" data-lab-pane="alavanca" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m9-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$r$</span><input id="m9-b2-r" type="range" min="0.1" max="1.0" step="0.05" value="0.6" aria-label="$r$" /><span class="lab-slider-val" id="m9-b2-r-v">0,60 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$F$</span><input id="m9-b2-f" type="range" min="10" max="200" step="5" value="80" aria-label="$F$" /><span class="lab-slider-val" id="m9-b2-f-v">80 N</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\theta$</span><input id="m9-b2-th" type="range" min="5" max="175" step="5" value="60" aria-label="$\theta$" /><span class="lab-slider-val" id="m9-b2-th-v">60°</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$F_\perp$</span><span class="lab-kpi-val" id="k-m9-fp">69,3 N</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Torque $\tau$</span><span class="lab-kpi-val" id="k-m9-tau">41,57 N·m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$\tau_{\max}$ (90°)</span><span class="lab-kpi-val" id="k-m9-tmax">48,00 N·m</span><span class="lab-kpi-sub">sen θ</span></div></div></div><div class="lab-hero-stage" data-lab-pane="motor" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m9-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Potência</span><input id="m9-b3-p" type="range" min="500" max="20000" step="500" value="5000" aria-label="Potência" /><span class="lab-slider-val" id="m9-b3-p-v">5,0 kW</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Rotação</span><input id="m9-b3-rpm" type="range" min="300" max="4000" step="100" value="1800" aria-label="Rotação" /><span class="lab-slider-val" id="m9-b3-rpm-v">1800 rpm</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega$</span><span class="lab-kpi-val" id="k-m9-w">188,5 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Torque $\tau$</span><span class="lab-kpi-val" id="k-m9-tm">26,53 N·m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Potência (cv)</span><span class="lab-kpi-val" id="k-m9-cv">6,80 cv</span><span class="lab-kpi-sub">Eixo</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Barra Articulada & Dimensionamento de Motor</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Resolva a barra rígida articulada da Aula #10 sob múltiplas forças e dimensione torque e potência para o acionamento de um tambor real.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M9", "titulo": "Torque, 2ª Lei & Energia na Rotação", "resumo": "Momento de uma força τ = r×F, Segunda Lei para rotação τ = Iα, trabalho W = τΔθ, potência P = τω e energia cinética rotacional (Awano Cap. 5.2–5.6 • Aula #10).", "equacoes": ["τ = rF sinθ", "Στ = I·α", "K_rot = ½Iω²", "P = τ·ω"], "topicos": ["Torque", "Στ = Iα", "Polias Reais", "Energia & Potência"]};
+    window.CDIN_ANIMS_M9 = {"m9-s1": [{"latex": "Distância $r$ do pivô ao ponto de aplicação", "ind": "Braço"}, {"latex": "Força $\\vec{F}$ inclinada de ângulo $\\theta$", "ind": "Força"}, {"latex": "Torque: $\\tau = r F \\sin\\theta$ (máx. em $90^\\circ$)", "ind": "Torque"}], "m9-s2": [{"latex": "Polia real possui inércia $I \\neq 0$", "ind": "Polia"}, {"latex": "DCL do bloco: $mg - T = ma$", "ind": "Bloco"}, {"latex": "DCL da polia: $TR = I\\alpha$ com $a = \\alpha R$", "ind": "2ª Lei"}], "m9-s3": [{"latex": "Energia rotacional: $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$", "ind": "Curva K(ω)"}, {"latex": "Dobrar $\\omega$ <strong>quadruplica</strong> a energia armazenada!", "ind": "Quadrático"}, {"latex": "Teorema trabalho–energia: $W = \\int \\tau\\,d\\theta = \\Delta K$", "ind": "Trabalho"}], "m9-s4": [{"latex": "Potência constante: $P = \\tau\\,\\omega \\implies \\tau = P/\\omega$", "ind": "P = τω"}, {"latex": "Marchas reduzidas: baixa $\\omega$ entrega alto torque!", "ind": "Subida"}, {"latex": "Velocidade de cruzeiro: alta $\\omega$ com menor torque", "ind": "Cruzeiro"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m9-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m9-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M9_QUESTOES, storageKey: 'cdin_m9_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

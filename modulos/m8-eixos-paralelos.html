@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M8 — Teorema dos Eixos Paralelos (Steiner) • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M8 — Teorema dos Eixos Paralelos (Steiner) • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m8-eixos-paralelos.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 2</span><span>›</span><strong>M8 • Teorema de Steiner</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m8-eixos-paralelos.html&amp;origemNome=M8" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M8 — Teorema dos Eixos Paralelos (Steiner)</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Translação de eixos I = Icm + Md², composição de corpos rígidos e impacto da excentricidade em máquinas (Awano Cap. 5.1.3 • Aula #9).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • O Teorema</span>
+              <h2 class="card-title">Teorema dos Eixos Paralelos (Steiner)</h2>
+              <p class="text-sec">Conhecendo $I_{\text{cm}}$ em relação a um eixo que passa pelo <strong>centro de massa</strong>, encontramos o momento em qualquer eixo <em>paralelo</em> distante $d$ sem integrar de novo!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$I = I_{\text{cm}} + M d^2$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Regra de ouro: um dos dois eixos tem de passar <strong>exatamente</strong> pelo CM!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Barra ($M, L$): de $I_{\text{cm}}=\frac{1}{12}ML^2$ até a ponta ($d=L/2$).</strong><br/>$I = \frac{1}{12}ML^2 + M(L/2)^2 = \mathbf{\frac{1}{3}ML^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translação paralela do eixo do CM por distância d"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><rect x="92" y="64" width="196" height="84" rx="10" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.4"/><g class="svg-step on" data-step="0"><line x1="190" y1="30" x2="190" y2="178" stroke="#15803D" stroke-width="2.6" stroke-dasharray="5,3"/><circle cx="190" cy="106" r="6" fill="#15803D"/><text x="190" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Eixo CM</text></g><g class="svg-step dim" data-step="1"><line x1="190" y1="106" x2="262" y2="106" stroke="#D97706" stroke-width="2.8"/><text x="226" y="98" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="900" fill="#B45309">d</text></g><g class="svg-step dim" data-step="2"><line x1="262" y1="30" x2="262" y2="178" stroke="#DC2626" stroke-width="2.8"/><circle cx="262" cy="106" r="6" fill="#DC2626"/><text x="262" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">Novo eixo</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-s1">Eixo de referência passando pelo Centro de Massa ($I_{\text{cm}}$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-s1">CM (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">d é sempre a distância perpendicular entre os dois eixos</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Curva Parabólica</span>
+              <h2 class="card-title">Por que I<sub>cm</sub> é o Mínimo Absoluto?</h2>
+              <p class="text-sec">Como $Md^2 \ge 0$ sempre, a função $I(d) = I_{\text{cm}} + Md^2$ forma uma <strong>parábola</strong> com vértice mínimo exatamente em $d = 0$ (o CM).</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$I(d) = I_{\text{cm}} + M d^2 \;\ge\; I_{\text{cm}}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Mesmo pequenos deslocamentos podem dobrar ou triplicar o torque necessário!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Na placa $8\,\text{kg}$ ($1{,}2\times 0{,}4\,\text{m}$), deslocar $d=0{,}5\,\text{m}$:</strong><br/>$I$ salta de $1{,}067$ para $\mathbf{3{,}067\,\text{kg}\cdot\text{m}^2}$ (+188%!).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parábola I(d) com mínimo absoluto em d = 0"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">d</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">I</text><g class="svg-step on" data-step="0"><path d="M72 48 Q196 196 320 48" fill="none" stroke="#9A3412" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><circle cx="196" cy="122" r="6.5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/><text x="196" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">mínimo: I<tspan baseline-shift="sub" font-size="72%">cm</tspan> (d=0)</text></g><g class="svg-step dim" data-step="2"><line x1="280" y1="88" x2="280" y2="162" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><circle cx="280" cy="88" r="5.5" fill="#DC2626"/><text x="294" y="84" font-size="9.5" font-weight="800" fill="#DC2626">+Md²</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-s2">Curva quadrática $I(d) = I_{\text{cm}} + M d^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-s2">Parábola (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Deslocar o eixo para a borda faz o termo Md² dominar</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Aplicações Clássicas</span>
+              <h2 class="card-title">Eixos na Borda: Disco, Anel e Esfera</h2>
+              <p class="text-sec">Memorize os três resultados imediatos de Steiner ($d = R$) para corpos simétricos girando pela borda ou tangente.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$I_{\text{disco}} = \tfrac{3}{2}MR^2, \quad I_{\text{anel}} = 2MR^2, \quad I_{\text{esfera}} = \tfrac{7}{5}MR^2$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Todos seguem $I_{\text{borda}} = I_{\text{cm}} + MR^2$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Esfera maciça ($5\,\text{kg}, R=0{,}2\,\text{m}$) girando por eixo tangente:</strong><br/>$I = \frac{7}{5}(5)(0{,}04) = \mathbf{0{,}28\,\text{kg}\cdot\text{m}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disco e barra girando pela borda ou extremidade"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="106" cy="106" r="42" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.5"/><circle cx="106" cy="106" r="4" fill="#15803D"/><circle cx="148" cy="106" r="6" fill="#DC2626"/><text x="106" y="170" text-anchor="middle" font-size="10" font-weight="800" fill="#9A3412">Disco: 3/2 MR²</text></g><g class="svg-step dim" data-step="1"><circle cx="222" cy="106" r="42" fill="none" stroke="#D97706" stroke-width="8"/><circle cx="222" cy="106" r="4" fill="#15803D"/><circle cx="264" cy="106" r="6" fill="#DC2626"/><text x="222" y="170" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">Anel: 2 MR²</text></g><g class="svg-step dim" data-step="2"><circle cx="326" cy="106" r="36" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/><circle cx="362" cy="106" r="6" fill="#DC2626"/><text x="326" y="170" text-anchor="middle" font-size="10" font-weight="800" fill="#15803D">Esfera: 7/5 MR²</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-s3">Disco pela borda: $\frac{1}{2}MR^2 + MR^2 = \frac{3}{2}MR^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-s3">Disco (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Atalhos diretos para pêndulos físicos e rolamento</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Superposição</span>
+              <h2 class="card-title">Corpos Compostos & Furos</h2>
+              <p class="text-sec">Para peças formadas por várias partes (barra + discos, placas com furos), calcule o $I$ de cada parte já transladado para o <strong>mesmo eixo final</strong> e some — furos entram subtraindo!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$I_{\text{total}} = \sum (I_{\text{cm},i} + m_i d_i^2) - \sum (I_{\text{furo},j} + m_j d_j^2)$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Nunca some $I_{\text{cm}}$ de peças cujos centros não coincidem com o eixo!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Pêndulo: barra ($3\,\text{kg}, 1\,\text{m}$) pela ponta + disco ($5\,\text{kg}, R=0{,}2\,\text{m}$) a $d=1\,\text{m}$.</strong><br/>$I = 1{,}0 + (0{,}1 + 5{,}0) = \mathbf{6{,}10\,\text{kg}\cdot\text{m}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m8-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m8-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disco composto com furo circular excêntrico"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="190" cy="108" r="66" fill="#FFEDD5" stroke="#9A3412" stroke-width="2.6"/><circle cx="190" cy="108" r="5" fill="#15803D"/></g><g class="svg-step dim" data-step="1"><circle cx="228" cy="108" r="20" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5,3"/><line x1="190" y1="108" x2="228" y2="108" stroke="#DC2626" stroke-width="2"/><text x="209" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">d</text></g><g class="svg-step dim" data-step="2"><text x="190" y="192" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">I<tspan baseline-shift="sub" font-size="72%">total</tspan> = I<tspan baseline-shift="sub" font-size="72%">disco</tspan> − (I<tspan baseline-shift="sub" font-size="72%">furo,cm</tspan> + m<tspan baseline-shift="sub" font-size="72%">furo</tspan> · d²)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m8-s4">Base sólida: $I_1 = \frac{1}{2}M_1 R^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m8-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m8-s4">Base (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Método padrão para rotores, pêndulos e volantes usinados</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual do Teorema de Steiner &amp; Superposição</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Checklist indispensável ao transladar eixos ou somar/subtrair geometrias compostas:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m8&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Duas Exigências</h3>
+              <p><code>I<sub>O</sub> = I<sub>cm</sub> + M·d²</code> exige: (a) eixos <strong>paralelos</strong> e (b) um deles <strong>passar pelo CM</strong>. Para ir de <code>A → B</code>, faça <code>A → CM → B</code>!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. I<sub>cm</sub> é o Mínimo</h3>
+              <p><code>I(d)</code> é uma parábola simétrica com vértice mínimo em <code>d = 0</code>. Se você achar <code>I<sub>O</sub> &lt; I<sub>cm</sub></code>, inverteu algum sinal!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Atalho da Borda (d = R)</h3>
+              <p>Some <code>+1</code> ao fator <code>c</code>: esfera <code>7/5</code>, disco <code>3/2</code>, casca <code>5/3</code>, anel <code>2</code>. Na barra (<code>d = L/2</code>): <code>1/12 + 1/4 = 1/3 ML²</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Compostos &amp; Furos</h3>
+              <p>Translação individual para o <strong>mesmo eixo O</strong> antes de somar sólidas e subtrair furos. Em chapas 2D: <code>M<sub>furo</sub> = M<sub>cheio</sub>·(R<sub>f</sub>/R)²</code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M8"><button type="button" class="lab-sel-btn ativo" data-lab-id="placa"><strong class="lab-sel-tit">1. Placa Exc.</strong><span class="lab-sel-sub">Parábola $I(d)$</span></button><button type="button" class="lab-sel-btn" data-lab-id="barra"><strong class="lab-sel-tit">2. Barra Móvel</strong><span class="lab-sel-sub">CM → Ponta</span></button><button type="button" class="lab-sel-btn" data-lab-id="furo"><strong class="lab-sel-tit">3. Furo Exc.</strong><span class="lab-sel-sub">Superposição</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="placa"><div class="lab-canvas-interactive"><canvas id="cv-m8-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$M$</span><input id="m8-b1-m" type="range" min="1" max="30" step="1" value="8" aria-label="$M$" /><span class="lab-slider-val" id="m8-b1-m-v">8 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Largura $a$</span><input id="m8-b1-a" type="range" min="0.4" max="1.8" step="0.05" value="1.2" aria-label="Largura $a$" /><span class="lab-slider-val" id="m8-b1-a-v">1,20 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Desloc. $d$</span><input id="m8-b1-d" type="range" min="0" max="1.0" step="0.02" value="0.5" aria-label="Desloc. $d$" /><span class="lab-slider-val" id="m8-b1-d-v">0,50 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$I_{\text{cm}}$</span><span class="lab-kpi-val" id="k-m8-icm">1,067 kg·m²</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$I(d)$</span><span class="lab-kpi-val" id="k-m8-itot">3,067 kg·m²</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Aumento</span><span class="lab-kpi-val" id="k-m8-fat">2,88×</span><span class="lab-kpi-sub">Aula #9</span></div></div></div><div class="lab-hero-stage" data-lab-pane="barra" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m8-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$M$</span><input id="m8-b2-m" type="range" min="1" max="20" step="1" value="6" aria-label="$M$" /><span class="lab-slider-val" id="m8-b2-m-v">6 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$L$</span><input id="m8-b2-l" type="range" min="0.6" max="2.4" step="0.1" value="1.6" aria-label="$L$" /><span class="lab-slider-val" id="m8-b2-l-v">1,60 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$d$</span><input id="m8-b2-d" type="range" min="0" max="1.2" step="0.05" value="0.8" aria-label="$d$" /><span class="lab-slider-val" id="m8-b2-d-v">0,80 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$I_{\text{cm}}$</span><span class="lab-kpi-val" id="k-m8-b2cm">1,280</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$I$ eixo</span><span class="lab-kpi-val" id="k-m8-b2tot">5,120</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Fator</span><span class="lab-kpi-val" id="k-m8-b2f">4,00×</span><span class="lab-kpi-sub">⅓ML² na ponta!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="furo" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m8-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Raio furo</span><input id="m8-b3-r" type="range" min="0.05" max="0.18" step="0.01" value="0.12" aria-label="Raio furo" /><span class="lab-slider-val" id="m8-b3-r-v">0,12 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Dist. $d$</span><input id="m8-b3-d" type="range" min="0" max="0.25" step="0.01" value="0.2" aria-label="Dist. $d$" /><span class="lab-slider-val" id="m8-b3-d-v">0,20 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$I_1$ cheio</span><span class="lab-kpi-val" id="k-m8-i1">0,402</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$I_2$ furo</span><span class="lab-kpi-val" id="k-m8-i2">0,021</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$I$ líquido</span><span class="lab-kpi-val" id="k-m8-il">0,381</span><span class="lab-kpi-sub">kg·m²</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Placa Rotativa Excêntrica & Corpo Composto</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Reproduza o módulo de inspeção da Aula #9 ($1{,}20\times 0{,}40\,\text{m}$, $d=0{,}50\,\text{m}$) e analise o impacto da excentricidade no torque e nos mancais.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M8", "titulo": "Teorema dos Eixos Paralelos (Steiner)", "resumo": "Translação de eixos I = Icm + Md², composição de corpos rígidos e impacto da excentricidade em máquinas (Awano Cap. 5.1.3 • Aula #9).", "equacoes": ["I = I_cm + M·d²", "I_total = Σ I_i − Σ I_furos", "I_borda(disco) = 3/2 MR²", "I_ponta(barra) = 1/3 ML²"], "topicos": ["Teorema de Steiner", "Mínimo no CM", "Corpos Compostos", "Furos & Vazios"]};
+    window.CDIN_ANIMS_M8 = {"m8-s1": [{"latex": "Eixo de referência passando pelo Centro de Massa ($I_{\\text{cm}}$)", "ind": "CM"}, {"latex": "Distância perpendicular $d$ entre os eixos paralelos", "ind": "Braço d"}, {"latex": "Teorema de Steiner: $I = I_{\\text{cm}} + M d^2$", "ind": "Steiner"}], "m8-s2": [{"latex": "Curva quadrática $I(d) = I_{\\text{cm}} + M d^2$", "ind": "Parábola"}, {"latex": "Menor inércia possível ocorre sempre no CM ($d=0$)", "ind": "Mínimo"}, {"latex": "Excentricidade eleva $I$ e gera vibração $F = M\\omega^2 d$", "ind": "Excentricidade"}], "m8-s3": [{"latex": "Disco pela borda: $\\frac{1}{2}MR^2 + MR^2 = \\frac{3}{2}MR^2$", "ind": "Disco"}, {"latex": "Anel pela borda: $MR^2 + MR^2 = 2MR^2$", "ind": "Anel"}, {"latex": "Esfera tangente: $\\frac{2}{5}MR^2 + MR^2 = \\frac{7}{5}MR^2$", "ind": "Esfera"}], "m8-s4": [{"latex": "Base sólida: $I_1 = \\frac{1}{2}M_1 R^2$", "ind": "Base"}, {"latex": "Furo excêntrico tratado como massa negativa!", "ind": "Furo"}, {"latex": "Subtrair <strong>com</strong> Steiner: $-(I_{f,\\text{cm}} + m_f d^2)$", "ind": "Superposição"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m8-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m8-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M8_QUESTOES, storageKey: 'cdin_m8_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

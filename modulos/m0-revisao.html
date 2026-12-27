@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M0 — Introdução e Revisão: MRU, MRUV & Leis de Newton • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M0 — Introdução e Revisão: MRU, MRUV & Leis de Newton • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m0-revisao.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M0 • Escopo & ODS</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m0-revisao.html&amp;origemNome=M0" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M0 — Introdução e Revisão: MRU, MRUV & Leis de Newton</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Escopo da Dinâmica Aplicada, equações fundamentais do movimento retilíneo, vetores e Diagrama de Corpo Livre (Awano Cap. 1 • Aula #1).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Escopo</span>
+              <h2 class="card-title">O que é Dinâmica Aplicada à Engenharia?</h2>
+              <p class="text-sec">A <strong>Dinâmica</strong> conecta a descrição do movimento (<em>cinemática</em>) às suas causas físicas (<em>cinética</em>). É a base para projetar veículos, máquinas rotativas, robôs, transportadores e sistemas seguros.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\text{Cinemática } (s,v,a) \;\longleftrightarrow\; \text{Cinética } (\vec{F}, m, I, \vec{\tau})$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Conexão prática: eficiência em máquinas e transporte sustentável dialoga diretamente com projetos seguros, confiáveis e de baixo consumo energético.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um carro de $1200\,\text{kg}$ precisa parar de $72\,\text{km/h}$ em $50\,\text{m}$. Qual força média é exigida?</strong><br/>$v_0 = 20\,\text{m/s} \implies a = -\frac{400}{100} = -4\,\text{m/s}^2 \implies F = 1200(-4) = \mathbf{-4800\,\text{N}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m0-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m0-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carrinho sob força resultante com vetores"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="26" y1="146" x2="354" y2="146" stroke="#334155" stroke-width="2.2"/><path d="M26 146 L42 158 M66 146 L82 158 M106 146 L122 158 M146 146 L162 158 M186 146 L202 158 M226 146 L242 158 M266 146 L282 158 M306 146 L322 158" stroke="#CBD5E1" stroke-width="1.5"/><g class="svg-step on" data-step="0"><rect x="112" y="92" width="76" height="44" rx="7" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.4"/><circle cx="128" cy="140" r="6" fill="#334155"/><circle cx="172" cy="140" r="6" fill="#334155"/><text x="150" y="118" text-anchor="middle" font-size="12" font-style="italic" font-weight="800" fill="#9A3412">m</text></g><g class="svg-step dim" data-step="1"><line x1="188" y1="112" x2="264" y2="112" stroke="#9A3412" stroke-width="3"/><polygon points="274,112 261,106 261,118" fill="#9A3412"/><text x="232" y="102" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="800" fill="#9A3412">F</text><line x1="112" y1="126" x2="66" y2="126" stroke="#DC2626" stroke-width="2.4"/><polygon points="58,126 69,121 69,131" fill="#DC2626"/><text x="86" y="118" text-anchor="middle" font-size="10.5" font-style="italic" font-weight="800" fill="#DC2626">f</text></g><g class="svg-step dim" data-step="2"><line x1="150" y1="62" x2="234" y2="62" stroke="#15803D" stroke-width="2.8" stroke-dasharray="6,3"/><polygon points="244,62 231,56 231,68" fill="#15803D"/><text x="192" y="51" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#15803D">a = F<tspan baseline-shift="sub" font-size="72%">R</tspan> / m</text><text x="190" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Causa (forças) → Efeito (aceleração)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m0-s1">Corpo de massa $m$ sobre apoio horizontal</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m0-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m0-s1">Sistema (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Arquitetura conceitual da disciplina (Aula #1)</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Revisão MRU/MRUV</span>
+              <h2 class="card-title">Equações do Movimento Retilíneo</h2>
+              <p class="text-sec">No <strong>MRU</strong> ($a=0$), a velocidade é constante. No <strong>MRUV</strong> ($a=\text{cte}$), valem as funções horárias clássicas e a equação de Torricelli — lembre-se sempre de converter $\text{km/h} \div 3{,}6 \to \text{m/s}$!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$v = v_0 + at, \quad s = s_0 + v_0t + \tfrac{1}{2}at^2, \quad v^2 = v_0^2 + 2a\Delta s$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Atenção: $\Delta s = s_f - s_i$ carrega sinal; a distância percorrida é sempre $\ge 0$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>A $96\,\text{km/h}$ ($26{,}67\,\text{m/s}$), qual a distância para parar em $a = -2{,}37\,\text{m/s}^2$ sem atraso?</strong><br/>$\Delta s = \frac{26{,}67^2}{2(2{,}37)} = \mathbf{150\,\text{m}}$! Com $0{,}8\,\text{s}$ de atraso, some $21{,}3\,\text{m}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m0-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m0-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curva parabólica MRUV com reta tangente e semáforo"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">s</text><g class="svg-step on" data-step="0"><line x1="48" y1="150" x2="290" y2="54" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/><text x="298" y="56" font-size="9.5" font-weight="700" fill="#64748B">MRU</text></g><g class="svg-step dim" data-step="1"><path d="M48 150 Q168 148 318 38" fill="none" stroke="#9A3412" stroke-width="3"/><text x="320" y="36" font-size="10" font-weight="800" fill="#9A3412">a &gt; 0</text></g><g class="svg-step dim" data-step="2"><path d="M48 150 Q158 56 322 52" fill="none" stroke="#D97706" stroke-width="2.8"/><circle cx="290" cy="54" r="4.5" fill="#D97706"/><text x="234" y="42" font-size="10" font-weight="800" fill="#B45309">a &lt; 0 (frenagem)</text><text x="196" y="186" text-anchor="middle" font-size="9.8" font-weight="700" fill="#475569">Parábola voltada p/ cima vs. p/ baixo</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m0-s2">MRU ($a=0$): reta $s(t) = s_0 + v_0 t$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m0-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m0-s2">MRU (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Evolução quadrática da posição sob aceleração constante</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Vetores & Referencial</span>
+              <h2 class="card-title">Decomposição Vetorial e Referenciais</h2>
+              <p class="text-sec">Em problemas 2D (rampas, cabos inclinados, veículos), decompomos vetores nos eixos convenientes ($x$ paralelo à trajetória, $y$ perpendicular) usando seno e cosseno.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$F_x = F\cos\theta, \qquad F_y = F\sin\theta, \qquad |\vec{F}| = \sqrt{F_x^2 + F_y^2}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Escolha um sentido positivo fixo antes de escrever qualquer equação escalar.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Em uma rampa de $30^\circ$, qual a componente do peso de um bloco de $10\,\text{kg}$ ao longo da pista ($g=10$)?</strong><br/>$P_x = 10(10)\sin 30^\circ = \mathbf{50\,\text{N}}$ e $N = P_y = 86{,}6\,\text{N}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m0-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m0-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decomposição vetorial no plano inclinado"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><polygon points="62,164 316,164 316,66" fill="#FFF7ED" stroke="#9A3412" stroke-width="2"/><path d="M108,164 A46,46 0 0 0 104,148" fill="none" stroke="#334155" stroke-width="1.6"/><text x="118" y="156" font-size="11" font-style="italic" font-weight="800" fill="#334155">θ</text><g transform="translate(210,107) rotate(-21)"><rect x="-24" y="-28" width="48" height="28" rx="4" fill="#9A3412"/><text x="0" y="-10" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">m</text><g class="svg-step dim" data-step="1"><line x1="0" y1="-14" x2="0" y2="-66" stroke="#15803D" stroke-width="2.6"/><polygon points="0,-73 -5,-63 5,-63" fill="#15803D"/><text x="12" y="-62" font-size="11" font-style="italic" font-weight="800" fill="#15803D">N</text></g><g class="svg-step dim" data-step="2"><line x1="0" y1="-14" x2="-58" y2="-14" stroke="#D97706" stroke-width="2.5"/><polygon points="-66,-14 -56,-19 -56,-9" fill="#D97706"/><text x="-52" y="-24" font-size="10.5" font-style="italic" font-weight="800" fill="#B45309">Pₓ</text><line x1="0" y1="-14" x2="0" y2="38" stroke="#D97706" stroke-width="2.2" stroke-dasharray="4,3"/><text x="16" y="34" font-size="10" font-style="italic" font-weight="800" fill="#B45309">Pᵧ</text></g></g><g class="svg-step on" data-step="0"><line x1="205" y1="95" x2="205" y2="154" stroke="#DC2626" stroke-width="2.8"/><polygon points="205,161 200,150 210,150" fill="#DC2626"/><text x="193" y="150" font-size="11" font-style="italic" font-weight="800" fill="#DC2626">P</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m0-s3">Peso vertical sempre para baixo: $\vec{P} = m\vec{g}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m0-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m0-s3">Peso (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Eixos orientados evitam erros de sinal</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Leis de Newton</span>
+              <h2 class="card-title">Diagrama de Corpo Livre & 2ª Lei</h2>
+              <p class="text-sec">O <strong>DCL</strong> isola o corpo e exibe <em>todas</em> as forças externas: peso, normal, tração, atrito e forças aplicadas. Só depois aplicamos $\sum \vec{F} = m\vec{a}$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\sum F_x = m a_x, \qquad \sum F_y = m a_y$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Nunca misture forças de corpos diferentes no mesmo DCL nem inclua 'força $ma$' como se fosse força aplicada!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um carrinho de $250\,\text{kg}$ recebe tração de $600\,\text{N}$ e atrito de $100\,\text{N}$. Qual a aceleração?</strong><br/>$a = \frac{600-100}{250} = \mathbf{2{,}0\,\text{m/s}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m0-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m0-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de Corpo Livre completo de bloco"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="142" x2="332" y2="142" stroke="#334155" stroke-width="2" stroke-dasharray="4,3"/><rect x="148" y="82" width="84" height="58" rx="6" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.4"/><text x="190" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#9A3412">Bloco</text><g class="svg-step on" data-step="0"><line x1="190" y1="82" x2="190" y2="32" stroke="#15803D" stroke-width="2.8"/><polygon points="190,24 185,35 195,35" fill="#15803D"/><text x="206" y="38" font-size="11.5" font-style="italic" font-weight="800" fill="#15803D">N</text><line x1="190" y1="140" x2="190" y2="184" stroke="#DC2626" stroke-width="2.8"/><polygon points="190,192 185,181 195,181" fill="#DC2626"/><text x="206" y="184" font-size="11.5" font-style="italic" font-weight="800" fill="#DC2626">P</text></g><g class="svg-step dim" data-step="1"><line x1="232" y1="111" x2="314" y2="111" stroke="#9A3412" stroke-width="3"/><polygon points="324,111 311,105 311,117" fill="#9A3412"/><text x="280" y="99" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="800" fill="#9A3412">T</text><line x1="148" y1="126" x2="80" y2="126" stroke="#D97706" stroke-width="2.8"/><polygon points="71,126 83,121 83,131" fill="#D97706"/><text x="108" y="114" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#B45309">f<tspan baseline-shift="sub" font-size="72%">at</tspan></text></g><g class="svg-step dim" data-step="2"><line x1="274" y1="54" x2="328" y2="54" stroke="#334155" stroke-width="2"/><polygon points="334,54 326,50 326,58" fill="#334155"/><text x="336" y="58" font-size="10.5" font-style="italic" font-weight="800" fill="#334155">+x</text><line x1="274" y1="54" x2="274" y2="26" stroke="#334155" stroke-width="2"/><polygon points="274,20 270,28 278,28" fill="#334155"/><text x="262" y="29" font-size="10.5" font-style="italic" font-weight="800" fill="#334155">+y</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m0-s4">Eixo vertical em equilíbrio: $\sum F_y = 0 \implies N = P = mg$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m0-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m0-s4">Vertical (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Construção progressiva do DCL (Aula #1)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual da Revisão (MRU, MRUV, Vetores &amp; Newton)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Antes de iniciar os cálculos de qualquer problema de Dinâmica, faça este checklist em 15 segundos:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m0&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Unidades &amp; Referencial</h3>
+              <p>Converta <code>km/h ÷ 3,6 → m/s</code>, <code>g → kg</code> e <code>cm → m</code>. Adote e fixe o sentido positivo <code>(+)</code> no desenho antes de escrever sinais.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. MRU vs. MRUV</h3>
+              <p>Reação/atraso é <strong>MRU</strong> (<code>a = 0</code>, <code>d = v₀·t<sub>r</sub></code>). Frenagem constante é <strong>MRUV</strong> (Torricelli sem tempo). Nunca misture com <code>a(t)</code> variável!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Decomposição 2D</h3>
+              <p>Alinhe o eixo <code>x</code> à rampa ou trajetória (<code>a<sub>y</sub> = 0</code>). Na rampa, <code>P<sub>x</sub> = mg·sen θ</code> e <code>N = mg·cos θ</code> — teste em <code>θ = 0°</code> para nunca trocar.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. DCL &amp; 2ª Lei</h3>
+              <p>Desenhe <strong>só forças externas reais</strong> (P, N, T, f<sub>at</sub>) — nunca coloque <code>m·a</code> como força. Depois aplique <code>ΣF<sub>x</sub> = ma<sub>x</sub></code> e <code>ΣF<sub>y</sub> = ma<sub>y</sub></code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M0"><button type="button" class="lab-sel-btn ativo" data-lab-id="frenagem"><strong class="lab-sel-tit">1. Frenagem</strong><span class="lab-sel-sub">Tempo de reação</span></button><button type="button" class="lab-sel-btn" data-lab-id="agv"><strong class="lab-sel-tit">2. Encontro AGVs</strong><span class="lab-sel-sub">MRU + MRUV</span></button><button type="button" class="lab-sel-btn" data-lab-id="dcl"><strong class="lab-sel-tit">3. DCL Rampa</strong><span class="lab-sel-sub">Plano inclinado</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="frenagem"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m0-b1-play" class="btn btn-primary btn-sm">▶ Simular</button><button type="button" id="m0-b1-reset" class="btn btn-outline btn-sm">↺ Reset</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m0-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$v_0$</span><input id="m0-b1-v0" type="range" min="30" max="140" step="2" value="96" aria-label="$v_0$" /><span class="lab-slider-val" id="m0-b1-v0-v">96 km/h</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$|a|$</span><input id="m0-b1-a" type="range" min="0.8" max="6.0" step="0.05" value="2.37" aria-label="$|a|$" /><span class="lab-slider-val" id="m0-b1-a-v">-2,37 m/s²</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$t_r$</span><input id="m0-b1-tr" type="range" min="0" max="2.0" step="0.05" value="0.8" aria-label="$t_r$" /><span class="lab-slider-val" id="m0-b1-tr-v">0,80 s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Semáf.</span><input id="m0-b1-d" type="range" min="50" max="250" step="5" value="150" aria-label="Semáf." /><span class="lab-slider-val" id="m0-b1-d-v">150 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v_0$ (SI)</span><span class="lab-kpi-val" id="k-m0-v0">26,67 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta s$ reação</span><span class="lab-kpi-val" id="k-m0-sr">21,3 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$\Delta s$ total</span><span class="lab-kpi-val" id="k-m0-st">171,4 m</span><span class="lab-kpi-sub"><span id='k-m0-st-sub'></span></span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$a_{\text{nec}}$</span><span class="lab-kpi-val" id="k-m0-anec">-2,76 m/s²</span></div></div></div><div class="lab-hero-stage" data-lab-pane="agv" style="display:none;"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m0-b2-play" class="btn btn-primary btn-sm">▶ Simular</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m0-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$a_A$</span><input id="m0-b2-a" type="range" min="0.5" max="5.0" step="0.1" value="2.5" aria-label="$a_A$" /><span class="lab-slider-val" id="m0-b2-a-v">2,5 m/s²</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_{A,\max}$</span><input id="m0-b2-va" type="range" min="15" max="45" step="1" value="32" aria-label="$v_{A,\max}$" /><span class="lab-slider-val" id="m0-b2-va-v">32 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_B$</span><input id="m0-b2-vb" type="range" min="5" max="35" step="1" value="18" aria-label="$v_B$" /><span class="lab-slider-val" id="m0-b2-vb-v">18 m/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$t_1$ acel.</span><span class="lab-kpi-val" id="k-m0-t1">12,8 s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$t$ encontro</span><span class="lab-kpi-val" id="k-m0-tenc">54,1 s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$s_A$ encontro</span><span class="lab-kpi-val" id="k-m0-senc">1526,4 m</span><span class="lab-kpi-sub">SP2 • Lista</span></div></div></div><div class="lab-hero-stage" data-lab-pane="dcl" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m0-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m$</span><input id="m0-b3-m" type="range" min="1" max="50" step="1" value="10" aria-label="$m$" /><span class="lab-slider-val" id="m0-b3-m-v">10 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\theta$</span><input id="m0-b3-ang" type="range" min="5" max="60" step="1" value="30" aria-label="$\theta$" /><span class="lab-slider-val" id="m0-b3-ang-v">30°</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\mu$</span><input id="m0-b3-mu" type="range" min="0" max="0.8" step="0.02" value="0.2" aria-label="$\mu$" /><span class="lab-slider-val" id="m0-b3-mu-v">0,20</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$P_x$</span><span class="lab-kpi-val" id="k-m0-px">49,1 N</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Normal $N$</span><span class="lab-kpi-val" id="k-m0-n">85,0 N</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Aceleração $a$</span><span class="lab-kpi-val" id="k-m0-a3">3,21 m/s²</span><span class="lab-kpi-sub">2ª Lei Newton</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Carrinho Industrial & Frenagem Autônoma</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">A partir dos dados da Lista de Revisão e da Aula #1, modele o Diagrama de Corpo Livre em cada fase (aceleração, cruzeiro e frenagem), determine a distância consumida durante o atraso eletrônico e verifique o critério de conforto de $-3{,}0\,\text{m/s}^2$.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M0", "titulo": "Introdução e Revisão: MRU, MRUV & Leis de Newton", "resumo": "Escopo da Dinâmica Aplicada, equações fundamentais do movimento retilíneo, vetores e Diagrama de Corpo Livre (Awano Cap. 1 • Aula #1).", "equacoes": ["v = v_0 + at", "s = s_0 + v_0 t + ½at²", "v² = v_0² + 2aΔs", "F_R = m·a"], "topicos": ["Escopo & ODS", "MRU & MRUV", "Vetores & DCL", "2ª Lei de Newton"]};
+    window.CDIN_ANIMS_M0 = {"m0-s1": [{"latex": "Corpo de massa $m$ sobre apoio horizontal", "ind": "Sistema"}, {"latex": "Forças externas: tração $\\vec{F}$ e atrito $\\vec{f}$", "ind": "Forças"}, {"latex": "2ª Lei: $\\sum \\vec{F} = m\\vec{a} \\implies \\vec{a}$ na direção da resultante", "ind": "Resultado"}], "m0-s2": [{"latex": "MRU ($a=0$): reta $s(t) = s_0 + v_0 t$", "ind": "MRU"}, {"latex": "Acelerado ($a>0$): $s(t) = s_0 + v_0 t + \\frac{1}{2}at^2$", "ind": "a > 0"}, {"latex": "Frenagem ($a<0$): $v^2 = v_0^2 + 2a\\Delta s$ até parar ($v=0$)", "ind": "a < 0"}], "m0-s3": [{"latex": "Peso vertical sempre para baixo: $\\vec{P} = m\\vec{g}$", "ind": "Peso"}, {"latex": "Normal perpendicular à superfície: $N = mg\\cos\\theta$", "ind": "Normal"}, {"latex": "Componentes nos eixos: $P_x = mg\\sin\\theta$ e $P_y = mg\\cos\\theta$", "ind": "Decomposição"}], "m0-s4": [{"latex": "Eixo vertical em equilíbrio: $\\sum F_y = 0 \\implies N = P = mg$", "ind": "Vertical"}, {"latex": "Eixo horizontal: $T - f_{\\text{at}} = m\\,a_x$", "ind": "Horizontal"}, {"latex": "Eixos fixos + sentido positivo garantem sinais corretos!", "ind": "Referencial"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m0-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m0-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M0_QUESTOES, storageKey: 'cdin_m0_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

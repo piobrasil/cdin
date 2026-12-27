@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M6 — Rotação de Corpos Rígidos & Transmissões • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M6 — Rotação de Corpos Rígidos & Transmissões • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m6-rotacao-corpos.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 2</span><span>›</span><strong>M6 • MCUV</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mru&amp;origem=modulos/m6-rotacao-corpos.html&amp;origemNome=M6" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M6 — Rotação de Corpos Rígidos & Transmissões</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Equações do MCUV e acoplamentos por correias, correntes, engrenagens externas e eixos coaxiais (Awano Cap. 4.1.7 • Aula #7).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Corpo Rígido</span>
+              <h2 class="card-title">Equações do MCUV (α constante)</h2>
+              <p class="text-sec">Em um corpo rígido girando em torno de eixo fixo, <strong>todos os pontos</strong> compartilham a mesma posição angular $\theta$, velocidade angular $\omega$ e aceleração angular $\alpha$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\omega = \omega_0 + \alpha t, \quad \Delta\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2, \quad \omega^2 = \omega_0^2 + 2\alpha\Delta\theta$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">As equações do MCUV são cópias exatas das do MRUV!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um disco acelera de $10$ a $50\,\text{rad/s}$ em $8\,\text{s}$. Ache $\alpha$ e $\Delta\theta$.</strong><br/>$\alpha = 5\,\text{rad/s}^2$; $\Delta\theta = \frac{10+50}{2}(8) = \mathbf{240\,\text{rad}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corpo rígido em rotação com ω e α iguais em todos os pontos"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><ellipse cx="190" cy="110" rx="116" ry="52" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.4"/><circle cx="190" cy="110" r="6" fill="#334155"/><g class="svg-step on" data-step="0"><line x1="190" y1="110" x2="294" y2="110" stroke="#9A3412" stroke-width="2.4"/><circle cx="242" cy="110" r="5" fill="#D97706"/><circle cx="294" cy="110" r="5" fill="#9A3412"/></g><g class="svg-step dim" data-step="1"><path d="M150,72 A52,32 0 0 1 232,72" fill="none" stroke="#15803D" stroke-width="2.6"/><polygon points="238,76 228,74 233,66" fill="#15803D"/><text x="190" y="54" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="800" fill="#15803D">ω, α comuns</text></g><g class="svg-step dim" data-step="2"><text x="190" y="186" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">MCUV: análogo exato do MRUV em radianos!</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-s1">Todos os pontos do corpo rígido giram solidários</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-s1">Rígido (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Analogia completa entre translação e rotação</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Correias & Correntes</span>
+              <h2 class="card-title">Transmissão por Correia ou Corrente</h2>
+              <p class="text-sec">Sem escorregamento, todos os pontos da correia (e das bordas das polias) movem-se com a <strong>mesma velocidade linear tangencial $v$</strong>.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$v_1 = v_2 \;\Longrightarrow\; \omega_1 r_1 = \omega_2 r_2, \qquad \alpha_1 r_1 = \alpha_2 r_2$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Correia aberta mantém o sentido; correia cruzada inverte o sentido!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Motor a $1800\,\text{rpm}$ ($r_1=8\,\text{cm}$) aciona polia ($r_2=24\,\text{cm}$). Qual $N_2$?</strong><br/>$N_2 = 1800 \times (8/24) = \mathbf{600\,\text{rpm}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duas polias conectadas por correia aberta"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="110" cy="112" r="34" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/><circle cx="272" cy="112" r="54" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/><circle cx="110" cy="112" r="5" fill="#334155"/><circle cx="272" cy="112" r="5" fill="#334155"/></g><g class="svg-step dim" data-step="1"><line x1="110" y1="78" x2="272" y2="58" stroke="#334155" stroke-width="3"/><line x1="110" y1="146" x2="272" y2="166" stroke="#334155" stroke-width="3"/><text x="190" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v₁ = v₂ (correia)</text></g><g class="svg-step dim" data-step="2"><text x="110" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9A3412">ω₁ maior</text><text x="272" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">ω₂ menor</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-s2">Polia motora ($r_1$) ligada à movida ($r_2$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-s2">Polias (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Base de bicicletas, compressores e máquinas agrícolas</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Engrenagens</span>
+              <h2 class="card-title">Engrenagens Externas & Nº de Dentes</h2>
+              <p class="text-sec">No ponto de contato de duas engrenagens externas, as velocidades tangenciais são iguais, mas os <strong>sentidos de rotação se invertem</strong>!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\frac{\omega_1}{\omega_2} = -\frac{r_2}{r_1} = -\frac{N_2}{N_1}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Pode usar raio $r$ OU número de dentes $N$ (pois $r \propto N$ para mesmo módulo!).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Pinhão de $18$ dentes ($1200\,\text{rpm}$) toca coroa de $54$ dentes. Ache $N_2$.</strong><br/>$N_2 = 1200(18/54) = \mathbf{400\,\text{rpm}}$ (sentido oposto!).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engrenagens externas com inversão de sentido"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="128" cy="108" r="36" fill="#FFF7ED" stroke="#9A3412" stroke-width="3" stroke-dasharray="9,5"/><circle cx="128" cy="108" r="28" fill="none" stroke="#9A3412" stroke-width="1.6"/><text x="128" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">N₁</text></g><g class="svg-step dim" data-step="1"><circle cx="222" cy="108" r="56" fill="#FFFBEB" stroke="#D97706" stroke-width="3" stroke-dasharray="9,5"/><circle cx="222" cy="108" r="46" fill="none" stroke="#D97706" stroke-width="1.6"/><text x="222" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">N₂</text></g><g class="svg-step dim" data-step="2"><path d="M98,64 A48,48 0 0 1 154,64" fill="none" stroke="#15803D" stroke-width="2.4"/><polygon points="159,68 149,66 155,58" fill="#15803D"/><path d="M262,48 A66,66 0 0 0 190,48" fill="none" stroke="#DC2626" stroke-width="2.4"/><polygon points="184,52 195,51 189,43" fill="#DC2626"/><text x="190" y="186" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">Sentidos OPOSTOS: ω₂ = −ω₁·(N₁/N₂)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-s3">Pinhão motor com $N_1$ dentes</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-s3">Pinhão (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Engrenagens multiplicam torque reduzindo velocidade</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Eixo Coaxial</span>
+              <h2 class="card-title">Eixo Comum & Trens Compostos</h2>
+              <p class="text-sec">Polias ou engrenagens fixadas no <strong>mesmo eixo rígido</strong> giram em bloco: têm a <strong>mesma $\omega$ e $\alpha$</strong>, enquanto $v$ cresce com o raio.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\omega_B = \omega_C \implies v_C = \omega_B r_C, \qquad i_{\text{total}} = i_1 \cdot i_2$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Em trens de vários estágios, a razão total é o <strong>produto</strong> das razões de cada par!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Redutor de dois estágios $3:1$ e $4:1$ acoplado a motor de $1800\,\text{rpm}$.</strong><br/>$N_{\text{saída}} = 1800 / (3\times 4) = \mathbf{150\,\text{rpm}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m6-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m6-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duas polias concêntricas no mesmo eixo rígido"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="190" cy="108" r="66" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/><circle cx="190" cy="108" r="34" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/><circle cx="190" cy="108" r="6" fill="#334155"/></g><g class="svg-step dim" data-step="1"><line x1="190" y1="108" x2="256" y2="108" stroke="#334155" stroke-width="2"/><text x="224" y="102" font-size="10" font-weight="800" fill="#9A3412">r₁</text><text x="242" y="124" font-size="10" font-weight="800" fill="#B45309">r₂</text></g><g class="svg-step dim" data-step="2"><text x="190" y="192" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Eixo coaxial: ω₁ = ω₂ (v₂/v₁ = r₂/r₁)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m6-s4">Duas rodas soldadas no mesmo eixo</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m6-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m6-s4">Coaxial (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Intercale igualdade de v (contato) e igualdade de ω (eixo)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual de MCUV &amp; Transmissões Mecânicas</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Separe em 1 segundo se os elementos compartilham o mesmo eixo ou o mesmo contato de borda:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m6&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. MCUV (α constante)</h3>
+              <p>Espelho exato do MRUV: <code>ω = ω₀ + αt</code>, <code>Δθ = ω₀t + ½αt²</code>, <code>ω² = ω₀² + 2αΔθ</code>. Voltas: <code>N = Δθ / (2π)</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Correia / Corrente</h3>
+              <p>Sem escorregar, iguala a borda: <strong><code>v₁ = v₂</code></strong> ⇒ <code>ω₁r₁ = ω₂r₂</code> e <code>α₁r₁ = α₂r₂</code>. Mesmo sentido em correia aberta!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Engrenagens Externas</h3>
+              <p>Contato primitivo: <code>ω₁Z₁ = −ω₂Z₂</code> (<strong>inverte o sentido</strong> a cada par externo!). Roda louca cancela na razão simples.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Eixo Coaxial &amp; Composto</h3>
+              <p>Mesmo eixo ⇒ <strong><code>ω<sub>B</sub> = ω<sub>C</sub></code></strong> (e <code>v</code> muda com <code>r</code>). Em trens compostos, <strong>multiplique</strong> as razões (<code>i = i₁·i₂</code>) e os rendimentos!</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M6"><button type="button" class="lab-sel-btn ativo" data-lab-id="correia"><strong class="lab-sel-tit">1. Correias</strong><span class="lab-sel-sub">Aberta / Cruzada</span></button><button type="button" class="lab-sel-btn" data-lab-id="eng"><strong class="lab-sel-tit">2. Engrenagens</strong><span class="lab-sel-sub">Dentes & giro</span></button><button type="button" class="lab-sel-btn" data-lab-id="redutor"><strong class="lab-sel-tit">3. Redutor 2 Est.</strong><span class="lab-sel-sub">Eixo coaxial</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="correia"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m6-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button><label class="lab-chip"><input type="checkbox" id="m6-b1-cruz" style="margin-right:6px;" />Cruzada</label></div></div><div class="lab-canvas-interactive"><canvas id="cv-m6-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$r_1$</span><input id="m6-b1-r1" type="range" min="0.05" max="0.25" step="0.01" value="0.1" aria-label="$r_1$" /><span class="lab-slider-val" id="m6-b1-r1-v">10 cm</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$r_2$</span><input id="m6-b1-r2" type="range" min="0.05" max="0.35" step="0.01" value="0.25" aria-label="$r_2$" /><span class="lab-slider-val" id="m6-b1-r2-v">25 cm</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b1-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b1-w1-v">12 rad/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-w2">4,80 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v_1 = v_2$</span><span class="lab-kpi-val" id="k-m6-v">1,20 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Razão $i$</span><span class="lab-kpi-val" id="k-m6-i">2,50 : 1</span><span class="lab-kpi-sub">Mesma v!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="eng" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m6-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$N_1$</span><input id="m6-b2-n1" type="range" min="10" max="40" step="2" value="20" aria-label="$N_1$" /><span class="lab-slider-val" id="m6-b2-n1-v">20 d</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$N_2$</span><input id="m6-b2-n2" type="range" min="20" max="80" step="2" value="60" aria-label="$N_2$" /><span class="lab-slider-val" id="m6-b2-n2-v">60 d</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_1$</span><input id="m6-b2-w1" type="range" min="2" max="30" step="1" value="12" aria-label="$\omega_1$" /><span class="lab-slider-val" id="m6-b2-w1-v">12 rad/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega_2$</span><span class="lab-kpi-val" id="k-m6-g2">-4,00 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Redução</span><span class="lab-kpi-val" id="k-m6-raz">3,00 : 1</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Ganho torque</span><span class="lab-kpi-val" id="k-m6-tmult">3,00×</span><span class="lab-kpi-sub">Inverte!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="redutor" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m6-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$i_1$</span><input id="m6-b3-i1" type="range" min="1" max="5" step="0.5" value="3" aria-label="$i_1$" /><span class="lab-slider-val" id="m6-b3-i1-v">3:1</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$i_2$</span><input id="m6-b3-i2" type="range" min="1" max="5" step="0.5" value="4" aria-label="$i_2$" /><span class="lab-slider-val" id="m6-b3-i2-v">4:1</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$N_{\text{in}}$</span><input id="m6-b3-n" type="range" min="600" max="3600" step="100" value="1800" aria-label="$N_{\text{in}}$" /><span class="lab-slider-val" id="m6-b3-n-v">1800 rpm</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$i_{\text{total}}$</span><span class="lab-kpi-val" id="k-m6-itot">12,0 : 1</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Eixo interm.</span><span class="lab-kpi-val" id="k-m6-nmid">600 rpm</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Saída</span><span class="lab-kpi-val" id="k-m6-nout">150 rpm</span><span class="lab-kpi-sub">i₁ × i₂</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Caixa Redutora (3:1) & Trem Composto</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Compare correia aberta vs. engrenagens para reduzir $1800\,\text{rpm}$ para $600\,\text{rpm}$ (Aula #7) e projete um redutor de dois estágios.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M6", "titulo": "Rotação de Corpos Rígidos & Transmissões", "resumo": "Equações do MCUV e acoplamentos por correias, correntes, engrenagens externas e eixos coaxiais (Awano Cap. 4.1.7 • Aula #7).", "equacoes": ["ω = ω₀ + αt", "ω² = ω₀² + 2αΔθ", "Correia/Engr.: ω₁r₁ = ω₂r₂", "Eixo: ω₁ = ω₂"], "topicos": ["MCUV", "Correias/Correntes", "Engrenagens", "Eixo Comum"]};
+    window.CDIN_ANIMS_M6 = {"m6-s1": [{"latex": "Todos os pontos do corpo rígido giram solidários", "ind": "Rígido"}, {"latex": "Mesma posição angular $\\theta$, mesma $\\omega$ e mesma $\\alpha$", "ind": "Comum"}, {"latex": "$\\omega = \\omega_0 + \\alpha t$, $\\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$", "ind": "MCUV"}], "m6-s2": [{"latex": "Polia motora ($r_1$) ligada à movida ($r_2$)", "ind": "Polias"}, {"latex": "Sem escorregamento: $v_1 = v_2$ na correia", "ind": "Vínculo"}, {"latex": "$\\omega_1 r_1 = \\omega_2 r_2$ (mesmo sentido na correia aberta)", "ind": "Razão"}], "m6-s3": [{"latex": "Pinhão motor com $N_1$ dentes", "ind": "Pinhão"}, {"latex": "Coroa acoplada com $N_2$ dentes (sincronismo exato)", "ind": "Coroa"}, {"latex": "Contato externo inverte o giro: $\\dfrac{\\omega_1}{\\omega_2} = -\\dfrac{N_2}{N_1}$", "ind": "Inversão"}], "m6-s4": [{"latex": "Duas rodas soldadas no mesmo eixo", "ind": "Coaxial"}, {"latex": "Mesma rotação $\\omega_1 = \\omega_2$ e mesma $\\alpha$", "ind": "Vínculo"}, {"latex": "Em trens compostos: $i_{\\text{total}} = i_1 \\cdot i_2$", "ind": "Composto"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m6-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m6-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M6_QUESTOES, storageKey: 'cdin_m6_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M11 — Teorema do Impulso na Rotação • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M11 — Teorema do Impulso na Rotação • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m11-impulso-rotacao.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 3</span><span>›</span><strong>M11 • Impulso Angular</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m11-impulso-rotacao.html&amp;origemNome=M11" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M11 — Teorema do Impulso na Rotação</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Impulso angular ∫τ(t)dt = ΔL, torque variável no tempo, polias duplas e impacto excêntrico em barra articulada (Awano Cap. 6.3 • Aula #12).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Teorema</span>
+              <h2 class="card-title">Impulso Angular = ΔL</h2>
+              <p class="text-sec">Integrando $\tau = dL/dt$ no tempo, obtemos a ferramenta definitiva para torques variáveis e frenagens controladas em máquinas rotativas.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\mathcal{J}_\theta = \int_{t_1}^{t_2} \tau(t)\,dt = \Delta L = I\omega_f - I\omega_i$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">É a cópia angular exata do Teorema do Impulso Linear ($\int F\,dt = \Delta p$)!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Duas bolas ($8\,\text{kg}, r=0{,}5\,\text{m}, v_i=2{,}5\,\text{m/s}$) sob $\tau=t^2+2$ por $5\,\text{s}$.</strong><br/>$\Delta L = 51{,}67 \implies v_f = \mathbf{8{,}96\,\text{m/s}}$ (Lista Ex. 1!).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carretilha recebendo torque variável τ(t)"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">τ</text><g class="svg-step on" data-step="0"><path d="M58 148 Q190 140 326 42" fill="none" stroke="#9A3412" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><path d="M58 162 L58 148 Q190 140 326 42 L326 162 Z" fill="rgba(154,52,18,0.18)"/><text x="234" y="132" text-anchor="middle" font-size="11.5" font-weight="900" fill="#9A3412">∫ τ(t) dt</text></g><g class="svg-step dim" data-step="2"><text x="196" y="186" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Área = ΔL = I·ω<tspan baseline-shift="sub" font-size="72%">f</tspan> − I·ω<tspan baseline-shift="sub" font-size="72%">i</tspan></text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-s1">Torque variável aplicado ao eixo: $\tau(t) = at^2 + b$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m11-s1">Torque (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Mesma unidade de momento angular: N·m·s</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Gráfico τ–t</span>
+              <h2 class="card-title">Torque Variável e Área sob a Curva</h2>
+              <p class="text-sec">A área com sinal sob o gráfico $\tau\text{–}t$ fornece exatamente o impulso angular. Em frenagem, o torque resistente negativo reduz $L$ até zero.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$L(t) = L_0 + \int_0^t \tau(t')\,dt'$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Para parar o disco completamente, iguale $L_f = 0 \implies \int \tau\,dt = -I\omega_0$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Disco ($I=5, \omega_0=18\,\text{rad/s}$) sofre $M(t)=-1200+200t$. Ache $t_{\text{parada}}$.</strong><br/>$L_0=90 \implies 100t^2-1200t+90=0 \implies t \approx \mathbf{0{,}0755\,\text{s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torque resistente freando disco até parada"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="72" x2="344" y2="72" stroke="#334155" stroke-width="1.8"/><polygon points="350,72 341,68 341,76" fill="#334155"/><line x1="48" y1="72" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="87" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">τ</text><line x1="48" y1="72" x2="48" y2="174" stroke="#334155" stroke-width="1.8"/><g class="svg-step on" data-step="0"><line x1="58" y1="158" x2="328" y2="96" stroke="#DC2626" stroke-width="3"/></g><g class="svg-step dim" data-step="1"><polygon points="58,72 58,158 328,96 328,72" fill="rgba(220,38,38,0.18)"/><text x="172" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">Área negativa = −L₀</text></g><g class="svg-step dim" data-step="2"><text x="196" y="188" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">Parada completa quando ∫M(t)dt = −I·ω₀</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-s2">Torque de frenagem negativo: $M(t) = -1200 + 200t$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m11-s2">Frenagem (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">A área abaixo da curva determina diretamente ω<sub>f</sub></figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Polias Duplas</span>
+              <h2 class="card-title">Aplicação em Polias Duplas & Cabos</h2>
+              <p class="text-sec">Em uma polia dupla acoplada a um bloco ou força externa, escreva a equação de impulso angular em torno do <strong>eixo fixo O</strong>, incluindo todas as forças externas que geram torque!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\big[F r_{\text{int}} - m_A g r_{\text{ext}}\big]\Delta t = (I_0 + m_A r_{\text{ext}}^2)\omega_f$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">As forças de reação do eixo central não entram porque seu braço é zero.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Roda ($85\,\text{kg}, k=0{,}25\,\text{m}, R=0{,}4\,\text{m}$) sob $350\,\text{N}$ por $8\,\text{s}$.</strong><br/>$\omega = \frac{350(0{,}4)(8)}{5{,}3125} = \mathbf{210{,}8\,\text{rad/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polia dupla com força F e bloco suspenso A"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><g class="svg-step on" data-step="0"><circle cx="190" cy="86" r="52" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/><circle cx="190" cy="86" r="28" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/><circle cx="190" cy="86" r="5" fill="#334155"/></g><g class="svg-step dim" data-step="1"><line x1="162" y1="86" x2="162" y2="152" stroke="#9A3412" stroke-width="2.6"/><polygon points="162,160 157,149 167,149" fill="#9A3412"/><text x="148" y="142" font-size="11" font-style="italic" font-weight="800" fill="#9A3412">F</text></g><g class="svg-step dim" data-step="2"><line x1="242" y1="86" x2="242" y2="146" stroke="#334155" stroke-width="2.2"/><rect x="226" y="146" width="32" height="28" rx="4" fill="#15803D"/><text x="242" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFF">A</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-s3">Polia dupla rígida: mesmos $\omega$ e $\alpha$ nos dois discos</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m11-s3">Polia (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Economiza várias linhas eliminando a tração interna!</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Impacto Excêntrico</span>
+              <h2 class="card-title">Choque Excêntrico em Barra com Pino</h2>
+              <p class="text-sec">Quando um projétil atinge uma barra suspensa por um pino liso, o pino exerce uma reação impulsiva (então $p$ <strong>não</strong> se conserva!). Porém o momento angular em torno do pino A <strong>conserva-se</strong>!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$m v d = I_A\omega + m v' d, \qquad e = \frac{\omega d - v'}{v}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Junte a conservação de $L_A$ com a equação do coeficiente de restituição $e$ no ponto de impacto C!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Barra ($3\,\text{kg}, 0{,}9\,\text{m}$) + bola ($0{,}5\,\text{kg}, 15\,\text{m/s}, d=0{,}6\,\text{m}, e=0{,}7$).</strong><br/>$\omega = \frac{0{,}5(15)(0{,}6)(1{,}7)}{0{,}81 + 0{,}18} = \mathbf{7{,}73\,\text{rad/s}}$!</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m11-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m11-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projétil atingindo barra fina suspensa por pino liso em A"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="190" cy="36" r="8" fill="#334155"/><text x="172" y="40" font-size="11" font-weight="800" fill="#334155">A</text><g class="svg-step on" data-step="0"><rect x="182" y="36" width="16" height="126" rx="3" fill="#FFF7ED" stroke="#9A3412" stroke-width="2.4"/><text x="210" y="156" font-size="10.5" font-weight="800" fill="#9A3412">B</text></g><g class="svg-step dim" data-step="1"><circle cx="102" cy="116" r="9" fill="#D97706"/><line x1="114" y1="116" x2="170" y2="116" stroke="#D97706" stroke-width="2.8"/><polygon points="180,116 168,110 168,122" fill="#D97706"/><text x="142" y="104" text-anchor="middle" font-size="10.5" font-style="italic" font-weight="800" fill="#B45309">m, v</text><line x1="214" y1="36" x2="214" y2="116" stroke="#15803D" stroke-width="1.8" stroke-dasharray="3,2"/><text x="226" y="80" font-size="10.5" font-style="italic" font-weight="800" fill="#15803D">d</text></g><g class="svg-step dim" data-step="2"><path d="M188,162 Q232,158 258,132" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="4,3"/><text x="272" y="128" font-size="10.5" font-weight="800" fill="#DC2626">ω</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m11-s4">Barra uniforme ($I_A = \frac{1}{3}ML^2$) articulada em A</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m11-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m11-s4">Barra (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O ponto d = 2L/3 zera a reação no pino (centro de percussão!)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual do Impulso Angular &amp; Choque Excêntrico</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Escolha o método exato para problemas com torque, tempo, polias e impacto em barras:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m11&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Impulso Angular = ΔL</h3>
+              <p><code>Iω₁ + ∫τ(t)dt = Iω₂</code>. Use quando ligar torque, <strong>tempo</strong> e <code>ω</code> (com voltas/ângulo, prefira Trabalho–Energia de M9!).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Gráfico τ–t</h3>
+              <p>Área acima soma (+); abaixo subtrai (−). Freio passivo <strong>para em ω = 0</strong> quando a área acumulada iguala <code>−L₀</code> (não inverte giro!).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Polias Duplas</h3>
+              <p>Trate polia + bloco como sistema único em <code>O</code>: a tração <code>T</code> cancela! <code>(F·r<sub>e</sub> − mg·r<sub>i</sub>)Δt = (I<sub>O</sub> + m·r<sub>i</sub>²)Δω</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Choque Excêntrico</h3>
+              <p>Separe em 2 etapas: <strong>(1) Impacto</strong> conserva <code>L<sub>O</sub></code> (<code>mv₀d = (⅓ML²+md²)ω<sub>f</sub></code> — pino impede conservar <code>p</code>!); <strong>(2) Subida</strong> conserva Energia!</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M11"><button type="button" class="lab-sel-btn ativo" data-lab-id="tauvar"><strong class="lab-sel-tit">1. Torque $\tau(t)$</strong><span class="lab-sel-sub">Área = $\Delta L$</span></button><button type="button" class="lab-sel-btn" data-lab-id="frenagem"><strong class="lab-sel-tit">2. Frenagem $M(t)$</strong><span class="lab-sel-sub">Aula #12</span></button><button type="button" class="lab-sel-btn" data-lab-id="impacto"><strong class="lab-sel-tit">3. Barra c/ Pino</strong><span class="lab-sel-sub">Impacto $e$</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="tauvar"><div class="lab-canvas-interactive"><canvas id="cv-m11-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$I$</span><input id="m11-b1-i" type="range" min="0.5" max="15" step="0.5" value="4" aria-label="$I$" /><span class="lab-slider-val" id="m11-b1-i-v">4,0 kg·m²</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Coef. $a$</span><input id="m11-b1-a" type="range" min="-4" max="4" step="0.5" value="1" aria-label="Coef. $a$" /><span class="lab-slider-val" id="m11-b1-a-v">1,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Coef. $b$</span><input id="m11-b1-b" type="range" min="-10" max="20" step="1" value="2" aria-label="Coef. $b$" /><span class="lab-slider-val" id="m11-b1-b-v">2,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$t_f$</span><input id="m11-b1-t" type="range" min="1" max="10" step="0.5" value="5" aria-label="$t_f$" /><span class="lab-slider-val" id="m11-b1-t-v">5,0 s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\int\tau dt$</span><span class="lab-kpi-val" id="k-m11-j">51,67 N·m·s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$L_0$</span><span class="lab-kpi-val" id="k-m11-l0">10,00</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$\omega_f$</span><span class="lab-kpi-val" id="k-m11-wf">15,42 rad/s</span><span class="lab-kpi-sub">SP1 • M11</span></div></div></div><div class="lab-hero-stage" data-lab-pane="frenagem" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m11-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega_0$</span><input id="m11-b2-w0" type="range" min="5" max="40" step="1" value="18" aria-label="$\omega_0$" /><span class="lab-slider-val" id="m11-b2-w0-v">18 rad/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$M_0$</span><input id="m11-b2-m0" type="range" min="400" max="2000" step="100" value="1200" aria-label="$M_0$" /><span class="lab-slider-val" id="m11-b2-m0-v">1200 N·m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$I$ disco</span><span class="lab-kpi-val" id="k-m11-id">5,00 kg·m²</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$L_0$</span><span class="lab-kpi-val" id="k-m11-ld">90,0 N·m·s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$t$ parada</span><span class="lab-kpi-val" id="k-m11-tp">0,0755 s</span><span class="lab-kpi-sub">Parada total</span></div></div></div><div class="lab-hero-stage" data-lab-pane="impacto" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m11-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Impacto $d$</span><input id="m11-b3-d" type="range" min="0.1" max="0.9" step="0.02" value="0.6" aria-label="Impacto $d$" /><span class="lab-slider-val" id="m11-b3-d-v">0,60 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$e$</span><input id="m11-b3-e" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="$e$" /><span class="lab-slider-val" id="m11-b3-e-v">0,70</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v$ proj.</span><input id="m11-b3-v" type="range" min="5" max="30" step="1" value="15" aria-label="$v$ proj." /><span class="lab-slider-val" id="m11-b3-v-v">15 m/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega$ barra</span><span class="lab-kpi-val" id="k-m11-om">7,73 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v'$ projétil</span><span class="lab-kpi-val" id="k-m11-vp">-5,86 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Percussão</span><span class="lab-kpi-val" id="k-m11-dperc">0,60 m</span><span class="lab-kpi-sub">SP2 • M11</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Frenagem de Disco & Barra de Proteção (e=0,7)</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Resolva a frenagem sob $M(t)=-1200+200t$ (Aula #12) e reprojete a posição de impacto $d$ na barra suspensa da Lista de Impulso na Rotação.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M11", "titulo": "Teorema do Impulso na Rotação", "resumo": "Impulso angular ∫τ(t)dt = ΔL, torque variável no tempo, polias duplas e impacto excêntrico em barra articulada (Awano Cap. 6.3 • Aula #12).", "equacoes": ["∫τ(t) dt = ΔL", "L_f = Iω_f", "τ_m = ΔL / Δt", "L_A antes = L_A depois"], "topicos": ["Impulso Angular", "Torque Variável", "Polia Dupla", "Impacto Excêntrico"]};
+    window.CDIN_ANIMS_M11 = {"m11-s1": [{"latex": "Torque variável aplicado ao eixo: $\\tau(t) = at^2 + b$", "ind": "Torque"}, {"latex": "Área sob o gráfico = impulso angular $\\mathcal{J}_\\theta$", "ind": "Integral"}, {"latex": "$\\int \\tau(t)\\,dt = I\\omega_f - I\\omega_i$", "ind": "Teorema"}], "m11-s2": [{"latex": "Torque de frenagem negativo: $M(t) = -1200 + 200t$", "ind": "Frenagem"}, {"latex": "Área negativa consome o momento angular $L_0$", "ind": "Área"}, {"latex": "Disco para quando $L_f = 0$", "ind": "Parada"}], "m11-s3": [{"latex": "Polia dupla rígida: mesmos $\\omega$ e $\\alpha$ nos dois discos", "ind": "Polia"}, {"latex": "Força externa $F$ no raio interno $r_{\\text{int}}$", "ind": "Torque F"}, {"latex": "$(F r_{\\text{int}} - m_A g r_{\\text{ext}})\\Delta t = (I_0 + m_A r_{\\text{ext}}^2)\\omega_f$", "ind": "Equação"}], "m11-s4": [{"latex": "Barra uniforme ($I_A = \\frac{1}{3}ML^2$) articulada em A", "ind": "Barra"}, {"latex": "Impacto excêntrico em $d$: reação do pino gera torque nulo em A!", "ind": "Choque"}, {"latex": "$mvd = I_A\\omega + mv'd$ &nbsp;e&nbsp; $e = \\dfrac{\\omega d - v'}{v}$", "ind": "Sistema"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m11-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m11-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M11_QUESTOES, storageKey: 'cdin_m11_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

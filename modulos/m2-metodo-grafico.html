@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M2 — Cinemática de Partículas: Método Gráfico • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M2 — Cinemática de Partículas: Método Gráfico • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m2-metodo-grafico.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M2 • Inclinação</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m2-metodo-grafico.html&amp;origemNome=M2" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M2 — Cinemática de Partículas: Método Gráfico</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Movimento irregular e funções por partes (piecewise): diferenciação por inclinação e integração por área em s–t, v–t e a–t (Awano Cap. 2.3).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+                  <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES + QUADRO-SÍNTESE INTEGRADO) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid conceito-grid--grafico">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Diferenciação Gráfica</span>
+              <h2 class="card-title">Inclinação: s–t → v–t → a–t</h2>
+              <p class="text-sec">Descendo na hierarquia cinemática, derivamos graficamente pela <strong>inclinação da reta tangente</strong> (<code>Δy/Δx</code>) — sem precisar da expressão algébrica completa.</p>
+              <div class="latex-block" style="margin:0.45rem 0;">$$v(t) = \frac{ds}{dt} = \text{incl.}(s\text{–}t), \qquad a(t) = \frac{dv}{dt} = \text{incl.}(v\text{–}t)$$</div>
+              <div class="m2-mini-strip">
+                <div class="m2-chip"><strong>0–4 s (AC+)</strong><code>s</code> curva ∪; <code>v</code> sobe; <code>a = +2</code></div>
+                <div class="m2-chip ambar"><strong>4–7 s (MRU)</strong><code>s</code> reta (+8); <code>v</code> horiz.; <code>a = 0</code></div>
+                <div class="m2-chip vermelho"><strong>t = 11 s (pico)</strong><code>v = 0</code>, mas <code>a = −2 ≠ 0</code></div>
+              </div>
+              <div class="m2-slide-tabela-wrap">
+                <table class="m2-slide-tabela">
+                  <thead>
+                    <tr><th>Em <code>s–t</code></th><th>Em <code>v–t</code></th><th>Em <code>a–t</code></th><th>Grau</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Parábola (∪ ou ∩)</td><td>Reta inclinada</td><td>Patamar constante</td><td class="mono">2 → 1 → 0</td></tr>
+                    <tr><td>Reta inclinada</td><td>Horizontal (≠ 0)</td><td>Zero (eixo t)</td><td class="mono">1 → 0 → −</td></tr>
+                    <tr><td>Horizontal (pico)</td><td>Cruza o zero</td><td>≠ 0 (se curva)</td><td class="mono">extremo</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;"><strong>Regra de Ouro:</strong> não confunda a <em>altura</em> (valor) da curva com sua <em>inclinação</em> (taxa de variação).</div>
+              <div class="exdes-box" data-exdes="m2-t1"></div>
+            </div>
+            <figure class="conceito-ilustra conceito-ilustra--grafico">
+              <svg viewBox="0 0 480 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Derivação gráfica alinhada entre s-t, v-t e a-t mostrando inclinações, pico em t=11 s com v=0 e a=-2" font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'><rect x="1" y="1" width="478" height="366" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/><text x="240.0" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">Derivação Gráfica Alinhada: s–t → v–t → a–t</text>
+<rect x="46.0" y="28" width="126.2" height="15" rx="3" fill="#F0FDF4" stroke="#15803D" stroke-width="0.6" stroke-opacity="0.5"/>
+<text x="109.1" y="38.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#15803D">I: AC+</text>
+<rect x="172.2" y="28" width="94.6" height="15" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="0.6" stroke-opacity="0.5"/>
+<text x="219.5" y="38.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#B45309">II: MRU</text>
+<rect x="266.8" y="28" width="126.2" height="15" rx="3" fill="#FEF2F2" stroke="#B91C1C" stroke-width="0.6" stroke-opacity="0.5"/>
+<text x="329.8" y="38.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#B91C1C">III: RE+</text>
+<rect x="392.9" y="28" width="63.1" height="15" rx="3" fill="#F0F9FF" stroke="#0369A1" stroke-width="0.6" stroke-opacity="0.5"/>
+<text x="424.5" y="38.5" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0369A1">IV: RET</text>
+<rect x="46" y="60" width="410" height="86" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="46.0" y1="60" x2="46.0" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="109.1" y1="60" x2="109.1" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="172.2" y1="60" x2="172.2" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="266.8" y1="60" x2="266.8" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="392.9" y1="60" x2="392.9" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="456.0" y1="60" x2="456.0" y2="146" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="46" y1="146.0" x2="456" y2="146.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="149.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="46" y1="119.9" x2="456" y2="119.9" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="122.9" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>20</text>
+<line x1="46" y1="93.9" x2="456" y2="93.9" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="96.9" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>40</text>
+<line x1="46" y1="67.8" x2="456" y2="67.8" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="70.8" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>60</text>
+<line x1="46" y1="146.0" x2="456" y2="146.0" stroke="#334155" stroke-width="1.35"/>
+<line x1="46" y1="60" x2="46" y2="146" stroke="#334155" stroke-width="1.35"/>
+<text x="46" y="55" text-anchor="start" font-size="10.2" font-weight="800" fill="#9A3412">s–t  (inclinação = v)</text>
+<text x="456" y="55" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m</text>
+<path d="M46.0,146.0 L49.2,146.0 L52.3,145.9 L55.5,145.9 L58.6,145.8 L61.8,145.7 L64.9,145.5 L68.1,145.4 L71.2,145.2 L74.4,144.9 L77.5,144.7 L80.7,144.4 L83.8,144.1 L87.0,143.8 L90.2,143.4 L93.3,143.1 L96.5,142.7 L99.6,142.2 L102.8,141.8 L105.9,141.3 L109.1,140.8 L112.2,140.3 L115.4,139.7 L118.5,139.1 L121.7,138.5 L124.8,137.9 L128.0,137.2 L131.2,136.5 L134.3,135.8 L137.5,135.0 L140.6,134.3 L143.8,133.5 L146.9,132.7 L150.1,131.8 L153.2,130.9 L156.4,130.0 L159.5,129.1 L162.7,128.2 L165.8,127.2 L169.0,126.2 L172.2,125.2 L175.3,124.1 L178.5,123.1 L181.6,122.0 L184.8,121.0 L187.9,119.9 L191.1,118.9 L194.2,117.9 L197.4,116.8 L200.5,115.8 L203.7,114.7 L206.8,113.7 L210.0,112.6 L213.2,111.6 L216.3,110.6 L219.5,109.5 L222.6,108.5 L225.8,107.4 L228.9,106.4 L232.1,105.3 L235.2,104.3 L238.4,103.3 L241.5,102.2 L244.7,101.2 L247.8,100.1 L251.0,99.1 L254.2,98.0 L257.3,97.0 L260.5,96.0 L263.6,94.9 L266.8,93.9 L269.9,92.8 L273.1,91.8 L276.2,90.9 L279.4,89.9 L282.5,89.0 L285.7,88.1 L288.8,87.2 L292.0,86.4 L295.2,85.6 L298.3,84.8 L301.5,84.0 L304.6,83.2 L307.8,82.5 L310.9,81.8 L314.1,81.2 L317.2,80.5 L320.4,79.9 L323.5,79.3 L326.7,78.8 L329.8,78.2 L333.0,77.7 L336.2,77.3 L339.3,76.8 L342.5,76.4 L345.6,76.0 L348.8,75.6 L351.9,75.2 L355.1,74.9 L358.2,74.6 L361.4,74.3 L364.5,74.1 L367.7,73.9 L370.8,73.7 L374.0,73.5 L377.2,73.4 L380.3,73.2 L383.5,73.1 L386.6,73.1 L389.8,73.0 L392.9,73.0 L396.1,73.0 L399.2,73.1 L402.4,73.1 L405.5,73.2 L408.7,73.4 L411.8,73.5 L415.0,73.7 L418.2,73.9 L421.3,74.1 L424.5,74.3 L427.6,74.6 L430.8,74.9 L433.9,75.2 L437.1,75.6 L440.2,76.0 L443.4,76.4 L446.5,76.8 L449.7,77.3 L452.8,77.7 L456.0,78.2" fill="none" stroke="#9A3412" stroke-width="2.5"/>
+<path d="M172.2,125.2 L266.8,125.2 L266.8,93.9" fill="none" stroke="#B45309" stroke-width="1.3" stroke-dasharray="3,2"/>
+<text x="219.5" y="135.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#B45309">Δt=3</text>
+<text x="269.8" y="109.5" font-size="7.6" font-weight="700" fill="#B45309">Δs=24</text>
+<text x="219.5" y="88.7" text-anchor="middle" font-size="7.4" font-weight="800" fill="#9A3412">v = +8</text>
+<line x1="339.3" y1="73.0" x2="446.5" y2="73.0" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="392.9" cy="73.0" r="4" fill="#B91C1C" stroke="#FFF" stroke-width="1.2"/>
+<text x="392.9" y="66.0" text-anchor="middle" font-size="7.8" font-weight="800" fill="#B91C1C">máx 56 m (v=0)</text>
+<rect x="46" y="168" width="410" height="82" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="46.0" y1="168" x2="46.0" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="109.1" y1="168" x2="109.1" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="172.2" y1="168" x2="172.2" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="266.8" y1="168" x2="266.8" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="392.9" y1="168" x2="392.9" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="456.0" y1="168" x2="456.0" y2="250" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="46" y1="239.8" x2="456" y2="239.8" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="242.8" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>-4</text>
+<line x1="46" y1="219.2" x2="456" y2="219.2" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="222.2" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="46" y1="198.8" x2="456" y2="198.8" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="201.8" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>4</text>
+<line x1="46" y1="178.2" x2="456" y2="178.2" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="181.2" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>8</text>
+<line x1="46" y1="219.2" x2="456" y2="219.2" stroke="#334155" stroke-width="1.35"/>
+<line x1="46" y1="168" x2="46" y2="250" stroke="#334155" stroke-width="1.35"/>
+<text x="46" y="163" text-anchor="start" font-size="10.2" font-weight="800" fill="#B45309">v–t  (inclinação = a)</text>
+<text x="456" y="163" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m/s</text>
+<path d="M46.0,219.2 L172.2,178.2 L266.8,178.2 L392.9,219.2 L456.0,239.8" fill="none" stroke="#D97706" stroke-width="2.5"/>
+<path d="M46.0,219.2 L172.2,219.2 L172.2,178.2" fill="rgba(21,128,61,0.18)" fill-opacity="0.35" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="137.5" y="209.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#15803D">a=+2</text>
+<text x="339.3" y="194.8" text-anchor="start" font-size="7.5" font-weight="800" fill="#B91C1C">a=−2</text>
+<circle cx="392.9" cy="219.2" r="4" fill="#B91C1C" stroke="#FFF" stroke-width="1.2"/>
+<text x="396.9" y="213.2" font-size="7.6" font-weight="800" fill="#B91C1C">v=0</text>
+<rect x="46" y="272" width="410" height="64" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="46.0" y1="272" x2="46.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="46.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="109.1" y1="272" x2="109.1" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="109.1" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>2</text>
+<line x1="172.2" y1="272" x2="172.2" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="172.2" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>4</text>
+<line x1="266.8" y1="272" x2="266.8" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="266.8" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>7</text>
+<line x1="392.9" y1="272" x2="392.9" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="392.9" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>11</text>
+<line x1="456.0" y1="272" x2="456.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="456.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>13</text>
+<line x1="46" y1="324.0" x2="456" y2="324.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="327.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>-2</text>
+<line x1="46" y1="304.0" x2="456" y2="304.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="307.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="46" y1="284.0" x2="456" y2="284.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="41" y="287.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>2</text>
+<line x1="46" y1="304.0" x2="456" y2="304.0" stroke="#334155" stroke-width="1.35"/>
+<line x1="46" y1="272" x2="46" y2="336" stroke="#334155" stroke-width="1.35"/>
+<text x="46" y="267" text-anchor="start" font-size="10.2" font-weight="800" fill="#15803D">a–t  (patamares/degraus)</text>
+<text x="456" y="267" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m/s²</text>
+<text x="251.0" y="359" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Tempo t (s)</text>
+<rect x="46.0" y="284.0" width="126.2" height="20.0" fill="rgba(21,128,61,0.18)"/>
+<rect x="266.8" y="304.0" width="189.2" height="20.0" fill="rgba(185,28,28,0.16)"/>
+<line x1="46.0" y1="284.0" x2="172.2" y2="284.0" stroke="#15803D" stroke-width="2.6"/>
+<line x1="172.2" y1="304.0" x2="266.8" y2="304.0" stroke="#D97706" stroke-width="2.6"/>
+<line x1="266.8" y1="324.0" x2="456.0" y2="324.0" stroke="#B91C1C" stroke-width="2.6"/>
+<line x1="172.2" y1="284.0" x2="172.2" y2="304.0" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2"/>
+<circle cx="172.2" cy="284.0" r="2.8" fill="#FFF" stroke="#334155" stroke-width="1.4"/>
+<circle cx="172.2" cy="304.0" r="2.8" fill="#334155"/>
+<line x1="266.8" y1="304.0" x2="266.8" y2="324.0" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2"/>
+<circle cx="266.8" cy="304.0" r="2.8" fill="#FFF" stroke="#334155" stroke-width="1.4"/>
+<circle cx="266.8" cy="324.0" r="2.8" fill="#334155"/>
+<circle cx="392.9" cy="324.0" r="4" fill="#B91C1C" stroke="#FFF" stroke-width="1.2"/>
+<text x="392.9" y="335.0" text-anchor="middle" font-size="7.4" font-weight="800" fill="#B91C1C">a = −2 ≠ 0!</text>
+<line x1="172.2" y1="45" x2="172.2" y2="336" stroke="#94A3B8" stroke-width="1.05" stroke-dasharray="3,3" opacity="0.7"/>
+<line x1="266.8" y1="45" x2="266.8" y2="336" stroke="#94A3B8" stroke-width="1.05" stroke-dasharray="3,3" opacity="0.7"/>
+<line x1="392.9" y1="45" x2="392.9" y2="336" stroke="#B91C1C" stroke-width="1.05" stroke-dasharray="3,3" opacity="0.7"/></svg>
+              <figcaption class="conceito-ilustra-cap">Tríade alinhada (0–13 s): cada derivada reduz o grau em 1; no pico (11 s), v = 0 mas a = −2 m/s²</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid conceito-grid--grafico">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Integração Gráfica</span>
+              <h2 class="card-title">Área sob a Curva: a–t → v–t → s–t</h2>
+              <p class="text-sec">Subindo na hierarquia, acumulamos <strong>áreas geométricas com sinal</strong> (retângulos, triângulos e trapézios): acima do eixo do tempo soma; abaixo, subtrai.</p>
+              <div class="latex-block" style="margin:0.45rem 0;">$$\Delta v = \int_{t_1}^{t_2} a\,dt = \text{Área}(a\text{–}t), \qquad \Delta s = \int_{t_1}^{t_2} v\,dt = \text{Área}(v\text{–}t)$$</div>
+              <div class="m2-mini-strip">
+                <div class="m2-chip verde"><strong>Área (+) acima</strong>Avanço no eixo: <code>A₁ = +36 m</code></div>
+                <div class="m2-chip vermelho"><strong>Área (−) abaixo</strong>Retorno: <code>A₂ = −9 m</code></div>
+                <div class="m2-chip ambar"><strong>Condição inicial</strong><code>v = v₀ + Δv</code> e <code>s = s₀ + Δs</code></div>
+              </div>
+              <div class="m2-slide-tabela-wrap">
+                <table class="m2-slide-tabela">
+                  <thead>
+                    <tr><th>Grandeza</th><th>Operação em <code>v–t</code></th><th>No gráfico ao lado</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Deslocamento (Δs)</strong></td><td>Soma algébrica (com sinal)</td><td class="mono">+36 − 9 = <strong>+27 m</strong></td></tr>
+                    <tr><td><strong>Distância (d)</strong></td><td>Soma dos módulos |A|</td><td class="mono">|36| + |−9| = <strong>45 m</strong></td></tr>
+                    <tr><td><strong>Máx. afastamento</strong></td><td>Acumula até cruzar v = 0</td><td class="mono">t = 6 s → <strong>36 m</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;"><strong>Atenção:</strong> a área em $a\text{–}t$ entrega apenas $\Delta v$ (variação) — nunca esqueça de somar $v_0$!</div>
+              <div class="exdes-box" data-exdes="m2-t2"></div>
+            </div>
+            <figure class="conceito-ilustra conceito-ilustra--grafico">
+              <svg viewBox="0 0 480 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Área algébrica positiva e negativa em v-t e evolução de s-t mostrando deslocamento de 27 m e distância de 45 m" font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'><rect x="1" y="1" width="478" height="364" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/><text x="240.0" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">Área com Sinal em v–t: Δs = +27 m vs. d = 45 m</text>
+<rect x="48" y="44" width="408" height="124" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48.0" y1="44" x2="48.0" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="138.7" y1="44" x2="138.7" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="229.3" y1="44" x2="229.3" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="320.0" y1="44" x2="320.0" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="410.7" y1="44" x2="410.7" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="456.0" y1="44" x2="456.0" y2="168" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="48" y1="156.7" x2="456" y2="156.7" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="159.7" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>-6</text>
+<line x1="48" y1="122.9" x2="456" y2="122.9" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="125.9" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="48" y1="89.1" x2="456" y2="89.1" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="92.1" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>6</text>
+<line x1="48" y1="55.3" x2="456" y2="55.3" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="58.3" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>12</text>
+<line x1="48" y1="122.9" x2="456" y2="122.9" stroke="#334155" stroke-width="1.35"/>
+<line x1="48" y1="44" x2="48" y2="168" stroke="#334155" stroke-width="1.35"/>
+<text x="48" y="39" text-anchor="start" font-size="10.2" font-weight="800" fill="#B45309">v–t  (v = 12 − 2t) — Áreas Algébricas</text>
+<text x="456" y="39" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m/s</text>
+<polygon points="48.0,122.9 48.0,55.3 320.0,122.9" fill="rgba(21,128,61,0.18)"/>
+<polygon points="320.0,122.9 456.0,156.7 456.0,122.9" fill="rgba(185,28,28,0.16)"/>
+<line x1="48.0" y1="55.3" x2="456.0" y2="156.7" stroke="#D97706" stroke-width="2.7"/>
+<text x="138.7" y="100.4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">A₁ = +36 m</text>
+<text x="138.7" y="113.9" text-anchor="middle" font-size="7.5" fill="#15803D">(6×12)/2</text>
+<text x="406.1" y="133.1" text-anchor="middle" font-size="8.6" font-weight="800" fill="#B91C1C">A₂ = −9 m</text>
+<circle cx="320.0" cy="122.9" r="4.2" fill="#B91C1C" stroke="#FFF" stroke-width="1.2"/>
+<text x="320.0" y="114.9" text-anchor="middle" font-size="7.8" font-weight="800" fill="#B91C1C">inversão (t=6 s)</text>
+<rect x="48" y="194" width="408" height="100" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48.0" y1="194" x2="48.0" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="48.0" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="138.7" y1="194" x2="138.7" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="138.7" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>2</text>
+<line x1="229.3" y1="194" x2="229.3" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="229.3" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>4</text>
+<line x1="320.0" y1="194" x2="320.0" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="320.0" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>6</text>
+<line x1="410.7" y1="194" x2="410.7" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="410.7" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>8</text>
+<line x1="456.0" y1="194" x2="456.0" y2="294" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="456.0" y="306" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>9</text>
+<line x1="48" y1="294.0" x2="456" y2="294.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="297.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="48" y1="251.1" x2="456" y2="251.1" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="254.1" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>18</text>
+<line x1="48" y1="229.7" x2="456" y2="229.7" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="232.7" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>27</text>
+<line x1="48" y1="208.3" x2="456" y2="208.3" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="211.3" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>36</text>
+<line x1="48" y1="294.0" x2="456" y2="294.0" stroke="#334155" stroke-width="1.35"/>
+<line x1="48" y1="194" x2="48" y2="294" stroke="#334155" stroke-width="1.35"/>
+<text x="48" y="189" text-anchor="start" font-size="10.2" font-weight="800" fill="#9A3412">s–t  (Área acumulada a partir de s₀ = 0)</text>
+<text x="456" y="189" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m</text>
+<text x="252.0" y="317" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Tempo t (s)</text>
+<path d="M48.0,294.0 L52.5,291.2 L57.1,288.4 L61.6,285.6 L66.1,283.0 L70.7,280.3 L75.2,277.7 L79.7,275.2 L84.3,272.7 L88.8,270.2 L93.3,267.8 L97.9,265.5 L102.4,263.1 L106.9,260.9 L111.5,258.7 L116.0,256.5 L120.5,254.4 L125.1,252.3 L129.6,250.3 L134.1,248.3 L138.7,246.4 L143.2,244.5 L147.7,242.7 L152.3,240.9 L156.8,239.1 L161.3,237.5 L165.9,235.8 L170.4,234.2 L174.9,232.7 L179.5,231.2 L184.0,229.7 L188.5,228.3 L193.1,227.0 L197.6,225.6 L202.1,224.4 L206.7,223.2 L211.2,222.0 L215.7,220.9 L220.3,219.8 L224.8,218.8 L229.3,217.8 L233.9,216.9 L238.4,216.0 L242.9,215.2 L247.5,214.4 L252.0,213.6 L256.5,213.0 L261.1,212.3 L265.6,211.7 L270.1,211.2 L274.7,210.7 L279.2,210.2 L283.7,209.8 L288.3,209.5 L292.8,209.1 L297.3,208.9 L301.9,208.7 L306.4,208.5 L310.9,208.4 L315.5,208.3 L320.0,208.3 L324.5,208.3 L329.1,208.4 L333.6,208.5 L338.1,208.7 L342.7,208.9 L347.2,209.1 L351.7,209.5 L356.3,209.8 L360.8,210.2 L365.3,210.7 L369.9,211.2 L374.4,211.7 L378.9,212.3 L383.5,213.0 L388.0,213.6 L392.5,214.4 L397.1,215.2 L401.6,216.0 L406.1,216.9 L410.7,217.8 L415.2,218.8 L419.7,219.8 L424.3,220.9 L428.8,222.0 L433.3,223.2 L437.9,224.4 L442.4,225.6 L446.9,227.0 L451.5,228.3 L456.0,229.7" fill="none" stroke="#9A3412" stroke-width="2.6"/>
+<line x1="320.0" y1="44" x2="320.0" y2="294" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="3,3" opacity="0.7"/>
+<circle cx="320.0" cy="208.3" r="4" fill="#15803D" stroke="#FFF" stroke-width="1.2"/>
+<text x="320.0" y="201.3" text-anchor="middle" font-size="8" font-weight="800" fill="#15803D">máx +36 m</text>
+<circle cx="456.0" cy="229.7" r="4" fill="#9A3412" stroke="#FFF" stroke-width="1.2"/>
+<text x="453.7" y="221.7" text-anchor="end" font-size="8" font-weight="800" fill="#9A3412">27 m</text>
+<rect x="28" y="331" width="204" height="24" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+<text x="130" y="346.5" text-anchor="middle" font-size="9" font-weight="800" fill="#15803D">Desloc.: Δs = 36 − 9 = +27 m</text>
+<rect x="248" y="331" width="204" height="24" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+<text x="350" y="346.5" text-anchor="middle" font-size="9" font-weight="800" fill="#B91C1C">Distância: d = |36| + |−9| = 45 m</text></svg>
+              <figcaption class="conceito-ilustra-cap">Exemplo com inversão em t = 6 s: deslocamento resultante (+27 m) vs. distância percorrida (45 m)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid conceito-grid--grafico">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Funções por Partes (Piecewise)</span>
+              <h2 class="card-title">Continuidade entre Estágios</h2>
+              <p class="text-sec">Em movimentos com mudança de regime (ex.: pouso com reversores e depois freio convencional), o estado final do estágio 1 torna-se a <strong>condição inicial exata</strong> do estágio 2.</p>
+              <div class="latex-block" style="margin:0.45rem 0;">$$v_2(t_1^+) = v_1(t_1^-), \qquad s_2(t_1^+) = s_1(t_1^-), \qquad \Delta t = t - t_1$$</div>
+              <div class="m2-slide-tabela-wrap">
+                <table class="m2-slide-tabela">
+                  <thead>
+                    <tr><th>Função</th><th>Em <code>t₁ = 5 s</code></th><th>Comportamento</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>a(t)</strong></td><td class="mono">−10 → −4 m/s²</td><td>Salto finito (degrau, C⁻¹)</td></tr>
+                    <tr><td><strong>v(t)</strong></td><td class="mono">20 m/s = 20 m/s</td><td>Quina contínua (C⁰)</td></tr>
+                    <tr><td><strong>s(t)</strong></td><td class="mono">225 m = 225 m</td><td>Emenda suave (C¹, mesma tangente)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="m2-mini-strip">
+                <div class="m2-chip"><strong>Estágio 1 (0–5 s)</strong><code>Δs₁ = 225 m</code>; <code>v(5)=20</code></div>
+                <div class="m2-chip verde"><strong>Estágio 2 (5–8,75 s)</strong><code>Δs₂ = 46,9 m</code>; total <code>271,9 m</code></div>
+              </div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;"><strong>Erro fatal:</strong> usar $t$ em vez de $(t - t_1)$ no estágio 2 gera um “teleporte” impossível em $v(t)$ e $s(t)$.</div>
+              <div class="exdes-box" data-exdes="m2-t3"></div>
+            </div>
+            <figure class="conceito-ilustra conceito-ilustra--grafico">
+              <svg viewBox="0 0 480 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pouso de aeronave em dois estágios ilustrando salto em a-t, quina contínua em v-t e emenda suave em s-t" font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'><rect x="1" y="1" width="478" height="360" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/><text x="240.0" y="20" text-anchor="middle" font-size="11.4" font-weight="800" fill="#9A3412">Pouso em 2 Estágios: Degrau em a, Continuidade em v e s</text>
+<rect x="48" y="44" width="408" height="76" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48.0" y1="44" x2="48.0" y2="120" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="150.0" y1="44" x2="150.0" y2="120" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="252.0" y1="44" x2="252.0" y2="120" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="354.0" y1="44" x2="354.0" y2="120" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="456.0" y1="44" x2="456.0" y2="120" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="48" y1="109.1" x2="456" y2="109.1" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="112.1" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>-10</text>
+<line x1="48" y1="76.6" x2="456" y2="76.6" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="79.6" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>-4</text>
+<line x1="48" y1="54.9" x2="456" y2="54.9" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="57.9" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="48" y1="54.9" x2="456" y2="54.9" stroke="#334155" stroke-width="1.35"/>
+<line x1="48" y1="44" x2="48" y2="120" stroke="#334155" stroke-width="1.35"/>
+<text x="48" y="39" text-anchor="start" font-size="10.2" font-weight="800" fill="#15803D">a–t  (salto finito em t₁ = 5 s)</text>
+<text x="456" y="39" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m/s²</text>
+<rect x="48.0" y="54.9" width="204.0" height="54.3" fill="rgba(185,28,28,0.16)"/>
+<rect x="252.0" y="54.9" width="153.0" height="21.7" fill="rgba(217,119,6,0.18)"/>
+<line x1="48.0" y1="109.1" x2="252.0" y2="109.1" stroke="#B91C1C" stroke-width="2.7"/>
+<line x1="252.0" y1="76.6" x2="405.0" y2="76.6" stroke="#D97706" stroke-width="2.7"/>
+<circle cx="252.0" cy="109.1" r="3.2" fill="#FFF" stroke="#B91C1C" stroke-width="1.5"/>
+<circle cx="252.0" cy="76.6" r="3.2" fill="#D97706"/>
+<text x="150.0" y="85.0" text-anchor="middle" font-size="8.4" font-weight="800" fill="#B91C1C">−10 (reversores)</text>
+<text x="329.5" y="68.7" text-anchor="middle" font-size="8.2" font-weight="800" fill="#B45309">−4</text>
+<rect x="48" y="146" width="408" height="86" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48.0" y1="146" x2="48.0" y2="232" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="150.0" y1="146" x2="150.0" y2="232" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="252.0" y1="146" x2="252.0" y2="232" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="354.0" y1="146" x2="354.0" y2="232" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="456.0" y1="146" x2="456.0" y2="232" stroke="#E2E8F0" stroke-width="0.9"/>
+<line x1="48" y1="232.0" x2="456" y2="232.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="235.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="48" y1="210.5" x2="456" y2="210.5" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="213.5" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>20</text>
+<line x1="48" y1="189.0" x2="456" y2="189.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="192.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>40</text>
+<line x1="48" y1="156.8" x2="456" y2="156.8" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="159.8" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>70</text>
+<line x1="48" y1="232.0" x2="456" y2="232.0" stroke="#334155" stroke-width="1.35"/>
+<line x1="48" y1="146" x2="48" y2="232" stroke="#334155" stroke-width="1.35"/>
+<text x="48" y="141" text-anchor="start" font-size="10.2" font-weight="800" fill="#B45309">v–t  (quina contínua C⁰ em 20 m/s)</text>
+<text x="456" y="141" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m/s</text>
+<path d="M48.0,156.8 L252.0,210.5 L405.0,226.6" fill="none" stroke="#D97706" stroke-width="2.7"/>
+<circle cx="252.0" cy="210.5" r="4.2" fill="#9A3412" stroke="#FFF" stroke-width="1.2"/>
+<text x="260.2" y="201.5" text-anchor="start" font-size="8" font-weight="800" fill="#9A3412">(5 s, 20 m/s)</text>
+<circle cx="405.0" cy="226.6" r="3.6" fill="#15803D" stroke="#FFF" stroke-width="1.1"/>
+<text x="405.0" y="239.6" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803D">t′=8,75 s</text>
+<rect x="48" y="258" width="408" height="78" fill="#FAFBFD" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="48.0" y1="258" x2="48.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="48.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="150.0" y1="258" x2="150.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="150.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>2,5</text>
+<line x1="252.0" y1="258" x2="252.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="252.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>5</text>
+<line x1="405.0" y1="258" x2="405.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="405.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>8,75</text>
+<line x1="456.0" y1="258" x2="456.0" y2="336" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="456.0" y="348" text-anchor="middle" font-size="8.6" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>10</text>
+<line x1="48" y1="336.0" x2="456" y2="336.0" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="339.0" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>0</text>
+<line x1="48" y1="310.8" x2="456" y2="310.8" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="313.8" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>100</text>
+<line x1="48" y1="279.4" x2="456" y2="279.4" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="282.4" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>225</text>
+<line x1="48" y1="260.5" x2="456" y2="260.5" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="43" y="263.5" text-anchor="end" font-size="8.5" fill="#64748B" font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>300</text>
+<line x1="48" y1="336.0" x2="456" y2="336.0" stroke="#334155" stroke-width="1.35"/>
+<line x1="48" y1="258" x2="48" y2="336" stroke="#334155" stroke-width="1.35"/>
+<text x="48" y="253" text-anchor="start" font-size="10.2" font-weight="800" fill="#9A3412">s–t  (emenda suave C¹ em 225 m)</text>
+<text x="456" y="253" text-anchor="end" font-size="8.4" font-weight="600" fill="#64748B">m</text>
+<text x="252.0" y="359" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Tempo t (s)</text>
+<path d="M48.0,336.0 L51.6,334.5 L55.1,333.0 L58.7,331.5 L62.3,330.0 L65.8,328.5 L69.4,327.1 L73.0,325.7 L76.6,324.3 L80.1,322.9 L83.7,321.6 L87.3,320.2 L90.8,318.9 L94.4,317.6 L98.0,316.3 L101.6,315.1 L105.1,313.8 L108.7,312.6 L112.3,311.4 L115.8,310.2 L119.4,309.0 L123.0,307.9 L126.5,306.8 L130.1,305.6 L133.7,304.6 L137.2,303.5 L140.8,302.4 L144.4,301.4 L148.0,300.4 L151.5,299.4 L155.1,298.4 L158.7,297.5 L162.2,296.5 L165.8,295.6 L169.4,294.7 L172.9,293.9 L176.5,293.0 L180.1,292.2 L183.7,291.3 L187.2,290.5 L190.8,289.8 L194.4,289.0 L197.9,288.3 L201.5,287.5 L205.1,286.8 L208.7,286.2 L212.2,285.5 L215.8,284.8 L219.4,284.2 L222.9,283.6 L226.5,283.0 L230.1,282.5 L233.6,281.9 L237.2,281.4 L240.8,280.9 L244.3,280.4 L247.9,279.9 L251.5,279.5 L255.1,279.0 L258.6,278.6 L262.2,278.2 L265.8,277.7 L269.3,277.3 L272.9,276.9 L276.5,276.5 L280.0,276.2 L283.6,275.8 L287.2,275.4 L290.8,275.1 L294.3,274.7 L297.9,274.4 L301.5,274.0 L305.0,273.7 L308.6,273.4 L312.2,273.1 L315.8,272.8 L319.3,272.5 L322.9,272.2 L326.5,271.9 L330.0,271.6 L333.6,271.3 L337.2,271.1 L340.7,270.8 L344.3,270.6 L347.9,270.3 L351.4,270.1 L355.0,269.9 L358.6,269.7 L362.2,269.5 L365.7,269.3 L369.3,269.1 L372.9,268.9 L376.4,268.7 L380.0,268.6 L383.6,268.4 L387.2,268.2 L390.7,268.1 L394.3,268.0 L397.9,267.8 L401.4,267.7 L405.0,267.6" fill="none" stroke="#9A3412" stroke-width="2.7"/>
+<circle cx="252.0" cy="279.4" r="4.2" fill="#9A3412" stroke="#FFF" stroke-width="1.2"/>
+<text x="248.0" y="271.4" text-anchor="end" font-size="7.9" font-weight="800" fill="#9A3412">225 m</text>
+<circle cx="405.0" cy="267.6" r="3.8" fill="#15803D" stroke="#FFF" stroke-width="1.2"/>
+<text x="405.0" y="259.6" text-anchor="middle" font-size="7.9" font-weight="800" fill="#15803D">271,9 m</text>
+<line x1="252.0" y1="44" x2="252.0" y2="336" stroke="#9A3412" stroke-width="1.15" stroke-dasharray="4,3" opacity="0.75"/>
+<line x1="405.0" y1="44" x2="405.0" y2="336" stroke="#15803D" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/></svg>
+              <figcaption class="conceito-ilustra-cap">Pouso da aeronave em 2 estágios: salto em a(t), quina em v(t) e emenda suave em s(t) até t′ = 8,75 s</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid conceito-grid--grafico">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Concavidade &amp; Regimes</span>
+              <h2 class="card-title">Lendo os Sinais de v e a na Curva s–t</h2>
+              <p class="text-sec">No gráfico $s\text{–}t$, a <strong>inclinação</strong> fornece o sinal de $v$ e a <strong>concavidade</strong> revela instantaneamente o sinal de $a = d^2s/dt^2$ — sem calcular um único número.</p>
+              <div class="latex-block" style="margin:0.45rem 0;">$$\frac{d^2s}{dt^2} > 0 \iff \cup \ (a>0), \qquad v \cdot a > 0 \iff \text{Acelerado}$$</div>
+              <div class="m2-slide-tabela-wrap">
+                <table class="m2-slide-tabela">
+                  <thead>
+                    <tr><th>Sinal de <code>v</code></th><th>Sinal de <code>a</code></th><th>Forma em <code>s–t</code></th><th>Regime</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono">+ (sobe)</td><td class="mono">+ (∪)</td><td>Sobe mais íngreme</td><td><span class="sm-badge-regime ac">Acelerado</span></td></tr>
+                    <tr><td class="mono">+ (sobe)</td><td class="mono">− (∩)</td><td>Sobe achatando</td><td><span class="sm-badge-regime re">Retardado</span></td></tr>
+                    <tr><td class="mono">− (desce)</td><td class="mono">− (∩)</td><td>Desce mais íngreme</td><td><span class="sm-badge-regime ac">Acelerado</span></td></tr>
+                    <tr><td class="mono">− (desce)</td><td class="mono">+ (∪)</td><td>Desce achatando</td><td><span class="sm-badge-regime re">Retardado</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;"><strong>Mito derrubado:</strong> $a &lt; 0$ <em>não</em> significa “frear”! Se $v &lt; 0$ e $a &lt; 0$, a partícula acelera no sentido negativo.</div>
+              <div class="exdes-box" data-exdes="m2-t4"></div>
+            </div>
+            <figure class="conceito-ilustra conceito-ilustra--grafico">
+              <svg viewBox="0 0 480 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriz 2x2 de sinais de velocidade e aceleração na curva s-t com concavidade e tangentes" font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif'><rect x="1" y="1" width="478" height="354" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/><text x="240.0" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">Matriz de Sinais em s–t: Concavidade (a) × Inclinação (v)</text>
+<rect x="18" y="34" width="216" height="134" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4"/>
+<text x="28" y="51" font-size="9.6" font-weight="800" fill="#15803D">v > 0  •  a > 0  (∪)</text>
+<rect x="160" y="40" width="66" height="16" rx="8" fill="#15803D"/>
+<text x="193" y="51" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFF">ACELERADO</text>
+<line x1="36" y1="144" x2="216" y2="144" stroke="#334155" stroke-width="1"/>
+<line x1="36" y1="62" x2="36" y2="144" stroke="#334155" stroke-width="1"/>
+<path d="M36.0,135.8 L40.5,135.8 L45.0,135.6 L49.5,135.4 L54.0,135.1 L58.5,134.8 L63.0,134.3 L67.5,133.8 L72.0,133.2 L76.5,132.5 L81.0,131.7 L85.5,130.8 L90.0,129.9 L94.5,128.9 L99.0,127.8 L103.5,126.6 L108.0,125.3 L112.5,124.0 L117.0,122.5 L121.5,121.0 L126.0,119.4 L130.5,117.7 L135.0,116.0 L139.5,114.1 L144.0,112.2 L148.5,110.2 L153.0,108.1 L157.5,105.9 L162.0,103.7 L166.5,101.3 L171.0,98.9 L175.5,96.4 L180.0,93.8 L184.5,91.2 L189.0,88.4 L193.5,85.6 L198.0,82.7 L202.5,79.7 L207.0,76.6 L211.5,73.4 L216.0,70.2" fill="none" stroke="#15803D" stroke-width="2.6"/>
+<line x1="57.6" y1="136.0" x2="104.4" y2="127.4" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="81.0" cy="131.7" r="2.7" fill="#15803D" stroke="#FFF" stroke-width="1"/>
+<line x1="142.2" y1="114.1" x2="189.0" y2="89.5" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="165.6" cy="101.8" r="2.7" fill="#15803D" stroke="#FFF" stroke-width="1"/>
+<text x="126.0" y="159" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Sobe ficando mais íngreme (|v|↑)</text>
+<rect x="246" y="34" width="216" height="134" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="256" y="51" font-size="9.6" font-weight="800" fill="#B91C1C">v > 0  •  a < 0  (∩)</text>
+<rect x="388" y="40" width="66" height="16" rx="8" fill="#B91C1C"/>
+<text x="421" y="51" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFF">RETARDADO</text>
+<line x1="264" y1="144" x2="444" y2="144" stroke="#334155" stroke-width="1"/>
+<line x1="264" y1="62" x2="264" y2="144" stroke="#334155" stroke-width="1"/>
+<path d="M264.0,135.8 L268.5,132.6 L273.0,129.4 L277.5,126.3 L282.0,123.3 L286.5,120.4 L291.0,117.6 L295.5,114.8 L300.0,112.2 L304.5,109.6 L309.0,107.1 L313.5,104.7 L318.0,102.3 L322.5,100.1 L327.0,97.9 L331.5,95.8 L336.0,93.8 L340.5,91.9 L345.0,90.0 L349.5,88.3 L354.0,86.6 L358.5,85.0 L363.0,83.5 L367.5,82.0 L372.0,80.7 L376.5,79.4 L381.0,78.2 L385.5,77.1 L390.0,76.1 L394.5,75.2 L399.0,74.3 L403.5,73.5 L408.0,72.8 L412.5,72.2 L417.0,71.7 L421.5,71.2 L426.0,70.9 L430.5,70.6 L435.0,70.4 L439.5,70.2 L444.0,70.2" fill="none" stroke="#B91C1C" stroke-width="2.6"/>
+<line x1="280.2" y1="123.4" x2="327.0" y2="96.8" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="303.6" cy="110.1" r="2.7" fill="#B91C1C" stroke="#FFF" stroke-width="1"/>
+<line x1="370.2" y1="80.1" x2="417.0" y2="70.6" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="393.6" cy="75.3" r="2.7" fill="#B91C1C" stroke="#FFF" stroke-width="1"/>
+<text x="354.0" y="159" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Sobe achatando (freando, |v|↓)</text>
+<rect x="18" y="180" width="216" height="134" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4"/>
+<text x="28" y="197" font-size="9.6" font-weight="800" fill="#15803D">v < 0  •  a < 0  (∩)</text>
+<rect x="160" y="186" width="66" height="16" rx="8" fill="#15803D"/>
+<text x="193" y="197" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFF">ACELERADO</text>
+<line x1="36" y1="290" x2="216" y2="290" stroke="#334155" stroke-width="1"/>
+<line x1="36" y1="208" x2="36" y2="290" stroke="#334155" stroke-width="1"/>
+<path d="M36.0,216.2 L40.5,216.2 L45.0,216.4 L49.5,216.6 L54.0,216.9 L58.5,217.2 L63.0,217.7 L67.5,218.2 L72.0,218.8 L76.5,219.5 L81.0,220.3 L85.5,221.2 L90.0,222.1 L94.5,223.1 L99.0,224.2 L103.5,225.4 L108.0,226.7 L112.5,228.0 L117.0,229.5 L121.5,231.0 L126.0,232.6 L130.5,234.3 L135.0,236.0 L139.5,237.9 L144.0,239.8 L148.5,241.8 L153.0,243.9 L157.5,246.1 L162.0,248.3 L166.5,250.7 L171.0,253.1 L175.5,255.6 L180.0,258.2 L184.5,260.8 L189.0,263.6 L193.5,266.4 L198.0,269.3 L202.5,272.3 L207.0,275.4 L211.5,278.6 L216.0,281.8" fill="none" stroke="#15803D" stroke-width="2.6"/>
+<line x1="57.6" y1="216.0" x2="104.4" y2="224.6" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="81.0" cy="220.3" r="2.7" fill="#15803D" stroke="#FFF" stroke-width="1"/>
+<line x1="142.2" y1="237.9" x2="189.0" y2="262.5" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="165.6" cy="250.2" r="2.7" fill="#15803D" stroke="#FFF" stroke-width="1"/>
+<text x="126.0" y="305" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Desce mais íngreme (a<0 acelera!)</text>
+<rect x="246" y="180" width="216" height="134" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="256" y="197" font-size="9.6" font-weight="800" fill="#B91C1C">v < 0  •  a > 0  (∪)</text>
+<rect x="388" y="186" width="66" height="16" rx="8" fill="#B91C1C"/>
+<text x="421" y="197" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FFF">RETARDADO</text>
+<line x1="264" y1="290" x2="444" y2="290" stroke="#334155" stroke-width="1"/>
+<line x1="264" y1="208" x2="264" y2="290" stroke="#334155" stroke-width="1"/>
+<path d="M264.0,216.2 L268.5,219.4 L273.0,222.6 L277.5,225.7 L282.0,228.7 L286.5,231.6 L291.0,234.4 L295.5,237.2 L300.0,239.8 L304.5,242.4 L309.0,244.9 L313.5,247.3 L318.0,249.7 L322.5,251.9 L327.0,254.1 L331.5,256.2 L336.0,258.2 L340.5,260.1 L345.0,262.0 L349.5,263.7 L354.0,265.4 L358.5,267.0 L363.0,268.5 L367.5,270.0 L372.0,271.3 L376.5,272.6 L381.0,273.8 L385.5,274.9 L390.0,275.9 L394.5,276.8 L399.0,277.7 L403.5,278.5 L408.0,279.2 L412.5,279.8 L417.0,280.3 L421.5,280.8 L426.0,281.1 L430.5,281.4 L435.0,281.6 L439.5,281.8 L444.0,281.8" fill="none" stroke="#B91C1C" stroke-width="2.6"/>
+<line x1="280.2" y1="228.6" x2="327.0" y2="255.2" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="303.6" cy="241.9" r="2.7" fill="#B91C1C" stroke="#FFF" stroke-width="1"/>
+<line x1="370.2" y1="271.9" x2="417.0" y2="281.4" stroke="#1E293B" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="393.6" cy="276.7" r="2.7" fill="#B91C1C" stroke="#FFF" stroke-width="1"/>
+<text x="354.0" y="305" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Desce achatando (a>0 freia!)</text>
+<rect x="18" y="324" width="144" height="22" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+<text x="90" y="338.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#15803D">v · a &gt; 0 → Acelera</text>
+<rect x="168" y="324" width="144" height="22" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+<text x="240" y="338.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#B45309">a = 0 → MRU (reta)</text>
+<rect x="318" y="324" width="144" height="22" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+<text x="390" y="338.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#B91C1C">v · a &lt; 0 → Freia</text></svg>
+              <figcaption class="conceito-ilustra-cap">Matriz 2×2: combine inclinação (sinal de v) com concavidade (sinal de a) para classificar qualquer trecho</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual do Método Gráfico (s–t ⇄ v–t ⇄ a–t)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Antes de entregar qualquer resolução gráfica, valide se os três gráficos contam a <strong>mesma história física</strong>:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m2&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Descer (Derivar) — Inclinação</h3>
+              <p><code>s–t → v–t → a–t</code>. Cada passo calcula a tangente local e reduz o grau do polinômio em 1 (parábola → reta → constante).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Subir (Integrar) — Área</h3>
+              <p><code>a–t → v–t → s–t</code>. Decomponha em retângulos, triângulos e trapézios. Some sempre as condições iniciais <code>v₀</code> e <code>s₀</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Transições &amp; Inversões</h3>
+              <p><code>a(t)</code> admite degraus finitos; <code>v(t)</code> e <code>s(t)</code> são contínuas. Use <code>(t − t₁)</code> em cada novo estágio e localize <code>v = 0</code> para extremos de <code>s</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Diagnóstico Rápido de Sinais</h3>
+              <p><code>v·a &gt; 0</code> ⇒ acelera (<code>|v|↑</code>); <code>v·a &lt; 0</code> ⇒ freia (<code>|v|↓</code>); <code>a = 0</code> ⇒ reta em <code>s–t</code> (MRU ou repouso). Em <code>v–t</code>, Δs soma áreas com sinal; d soma módulos.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M2"><button type="button" class="lab-sel-btn ativo" data-lab-id="partes"><strong class="lab-sel-tit">1. 3 Estágios</strong><span class="lab-sel-sub">$a\text{–}t\to v\text{–}t\to s\text{–}t$</span></button><button type="button" class="lab-sel-btn" data-lab-id="aviao"><strong class="lab-sel-tit">2. Pouso Avião</strong><span class="lab-sel-sub">2 estágios</span></button><button type="button" class="lab-sel-btn" data-lab-id="concav"><strong class="lab-sel-tit">3. Tangente</strong><span class="lab-sel-sub">Concavidade $s\text{–}t$</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="partes"><div class="lab-canvas-interactive"><canvas id="cv-m2-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$v_0$</span><input id="m2-b1-v0" type="range" min="-10" max="30" step="1" value="10" aria-label="$v_0$" /><span class="lab-slider-val" id="m2-b1-v0-v">10 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$a_1$</span><input id="m2-b1-a1" type="range" min="-10" max="10" step="0.5" value="4" aria-label="$a_1$" /><span class="lab-slider-val" id="m2-b1-a1-v">4,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$a_2$</span><input id="m2-b1-a2" type="range" min="-10" max="10" step="0.5" value="0" aria-label="$a_2$" /><span class="lab-slider-val" id="m2-b1-a2-v">0,0</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$a_3$</span><input id="m2-b1-a3" type="range" min="-10" max="10" step="0.5" value="-6" aria-label="$a_3$" /><span class="lab-slider-val" id="m2-b1-a3-v">-6,0</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v(15)$</span><span class="lab-kpi-val" id="k-m2-v15">0,0 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta s$</span><span class="lab-kpi-val" id="k-m2-ds">325,0 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$d_{\text{total}}$</span><span class="lab-kpi-val" id="k-m2-d">325,0 m</span><span class="lab-kpi-sub">Áreas</span></div></div></div><div class="lab-hero-stage" data-lab-pane="aviao" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m2-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$v_0$</span><input id="m2-b2-v0" type="range" min="40" max="100" step="2" value="70" aria-label="$v_0$" /><span class="lab-slider-val" id="m2-b2-v0-v">70 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$a_1$</span><input id="m2-b2-a1" type="range" min="-15" max="-2" step="0.5" value="-10" aria-label="$a_1$" /><span class="lab-slider-val" id="m2-b2-a1-v">-10,0 m/s²</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$a_2$</span><input id="m2-b2-a2" type="range" min="-10" max="-1" step="0.5" value="-4" aria-label="$a_2$" /><span class="lab-slider-val" id="m2-b2-a2-v">-4,0 m/s²</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Tempo $t'$</span><span class="lab-kpi-val" id="k-m2-tp">8,75 s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Pista usada</span><span class="lab-kpi-val" id="k-m2-pista">271,9 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Homologação</span><span class="lab-kpi-val" id="k-m2-hom">HOMOLOGADO</span><span class="lab-kpi-sub">SP1 • 400 m</span></div></div></div><div class="lab-hero-stage" data-lab-pane="concav" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m2-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Instante $t$</span><input id="m2-b3-t" type="range" min="0" max="8" step="0.1" value="4" aria-label="Instante $t$" /><span class="lab-slider-val" id="m2-b3-t-v">4,00 s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Inclinação $v$</span><span class="lab-kpi-val" id="k-m2-vtan">24,0 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Aceleração $a$</span><span class="lab-kpi-val" id="k-m2-atan">0,0 m/s²</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Concavidade</span><span class="lab-kpi-val" id="k-m2-conc">Inflexão</span><span class="lab-kpi-sub">d²s/dt²</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • AGV em Corredor & Pouso de Aeronave</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Resolva graficamente o pouso de aeronave em dois estágios ($-10\,\text{m/s}^2$ por $5\,\text{s}$ e $-4\,\text{m/s}^2$ até $5\,\text{m/s}$) e o perfil do trem da Lista Método Gráfico.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M2", "titulo": "Cinemática de Partículas: Método Gráfico", "resumo": "Movimento irregular e funções por partes (piecewise): diferenciação por inclinação e integração por área em s–t, v–t e a–t (Awano Cap. 2.3 • Aula #3).", "equacoes": ["v = inclinação(s–t)", "a = inclinação(v–t)", "Δv = área(a–t)", "Δs = área(v–t)"], "topicos": ["Inclinação", "Área", "Funções por Partes", "Continuidade"]};
+    window.CDIN_ANIMS_M2 = {"m2-s1": [{"latex": "Em $s\\text{–}t$: inclinação $\\dfrac{\\Delta s}{\\Delta t} = v$", "ind": "s–t → v"}, {"latex": "Em $v\\text{–}t$: inclinação $\\dfrac{\\Delta v}{\\Delta t} = a$", "ind": "v–t → a"}, {"latex": "Cada derivada reduz o grau polinomial da curva em $1$", "ind": "Regra"}], "m2-s2": [{"latex": "Trecho com $v > 0$: área acima soma $+\\Delta s_1$", "ind": "Avanço"}, {"latex": "Trecho com $v < 0$: área abaixo subtrai $-\\Delta s_2$", "ind": "Retorno"}, {"latex": "Trapézio: $A = \\dfrac{(B+b)\\cdot h}{2}$ • some sempre em módulo para $d$", "ind": "Síntese"}], "m2-s3": [{"latex": "Estágio 1 termina em $(t_1, v(t_1), s(t_1))$", "ind": "Estágio 1"}, {"latex": "Continuidade física: $v_2(t_1) = v_1(t_1)$ sem salto!", "ind": "Fronteira"}, {"latex": "Estágio 2 usa $(t - t_1)$ como tempo relativo", "ind": "Estágio 2"}], "m2-s4": [{"latex": "Concavidade para cima ($\\cup$): $\\dfrac{d^2s}{dt^2} > 0 \\implies a > 0$", "ind": "a > 0"}, {"latex": "Reta: $\\dfrac{d^2s}{dt^2} = 0 \\implies a = 0$ (MRU)", "ind": "a = 0"}, {"latex": "Concavidade para baixo ($\\cap$): $a < 0$ (acelera se $v<0$, freia se $v>0$!)", "ind": "a < 0"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m2-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m2-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M2_QUESTOES, storageKey: 'cdin_m2_banco_v1' });
+      }
+      if (window.CFIS && window.CFIS.iniciarExemploDesafio) {
+        window.CFIS.iniciarExemploDesafio({
+          'm2-t1': [
+            {
+              ex: 'Em $v\\text{–}t$, a reta vai de $(2\\,\\text{s}, 4\\,\\text{m/s})$ a $(6\\,\\text{s}, 20\\,\\text{m/s})$. A inclinação é $a = \\frac{20-4}{6-2} = \\mathbf{4\\,\\text{m/s}^2}$.',
+              ch: 'No trecho $0\\text{–}4\\,\\text{s}$ do slide, $v$ vai de $0$ a $8\\,\\text{m/s}$. Qual é $a$?',
+              re: '$a = \\frac{8 - 0}{4 - 0} = \\mathbf{+2\\,\\text{m/s}^2}$ (patamar verde no gráfico $a\\text{–}t$).'
+            },
+            {
+              ex: 'No trecho $4\\text{–}7\\,\\text{s}$ (MRU), $s$ sobe de $16\\,\\text{m}$ para $40\\,\\text{m}$. Logo $v = \\frac{40-16}{7-4} = \\mathbf{+8\\,\\text{m/s}}$ e $a = 0$.',
+              ch: 'Em $t = 11\\,\\text{s}$, $s(t)$ atinge o pico de $56\\,\\text{m}$ (tangente horizontal). Qual é $v(11)$ e $a(11)$?',
+              re: '$v(11) = \\mathbf{0}$ (pico suave), mas a curva continua curvando para baixo (∩), logo $a(11) = \\mathbf{-2\\,\\text{m/s}^2 \\neq 0}$!'
+            },
+            {
+              ex: 'Para o trem $s(t) = 0{,}4t^2$ ($0\\text{–}30\\,\\text{s}$), derivar reduz o grau: $v(t) = 0{,}8t$ e $a(t) = 0{,}8\\,\\text{m/s}^2$.',
+              ch: 'Se $s(t) = 24t - 360$ ($30\\text{–}40\\,\\text{s}$), quais são $v(t)$ e $a(t)$?',
+              re: 'Reta inclinada: $v(t) = \\mathbf{24\\,\\text{m/s}}$ (constante) e $a(t) = \\mathbf{0}$!'
+            }
+          ],
+          'm2-t2': [
+            {
+              ex: 'Com $v(t) = 12 - 2t$ ($0\\text{–}9\\,\\text{s}$), $v=0$ em $t=6\\,\\text{s}$. Área+: $+36\\,\\text{m}$; Área−: $-9\\,\\text{m}$. Assim $\\Delta s = +27\\,\\text{m}$ e $d = 45\\,\\text{m}$.',
+              ch: 'Um carro acelera linearmente de $0$ a $20\\,\\text{m/s}$ em $10\\,\\text{s}$. Qual o deslocamento?',
+              re: 'Área do triângulo em $v\\text{–}t$: $\\Delta s = \\frac{10 \\times 20}{2} = \\mathbf{100\\,\\text{m}}$.'
+            },
+            {
+              ex: 'Foguete do repouso: $a=10$ ($10\\,\\text{s}$), $a=6$ ($5\\,\\text{s}$), $a=2$ ($5\\,\\text{s}$). $\\Delta v = 100 + 30 + 10 = \\mathbf{140\\,\\text{m/s}}$.',
+              ch: 'Bloco parte de $v_0 = 5\\,\\text{m/s}$ com $a = 3\\,\\text{m/s}^2$ por $4\\,\\text{s}$. Qual é $v(4)$?',
+              re: 'Não esqueça $v_0$! $v(4) = 5 + (3 \\times 4) = \\mathbf{17\\,\\text{m/s}}$.'
+            },
+            {
+              ex: 'Trapézio em $v\\text{–}t$ indo de $100$ a $130\\,\\text{m/s}$ em $5\\,\\text{s}$: $\\Delta s = \\frac{(100+130)\\cdot 5}{2} = \\mathbf{575\\,\\text{m}}$.',
+              ch: 'Um trapézio vai de $v=6\\,\\text{m/s}$ a $v=14\\,\\text{m/s}$ em $5\\,\\text{s}$. Qual é $\\Delta s$?',
+              re: '$\\Delta s = \\frac{(6 + 14) \\times 5}{2} = \\mathbf{50\\,\\text{m}}$.'
+            }
+          ],
+          'm2-t3': [
+            {
+              ex: 'Avião a $70\\,\\text{m/s}$ freia a $-10\\,\\text{m/s}^2$ por $5\\,\\text{s}$: na fronteira $t_1=5\\,\\text{s}$, $v(5) = 20\\,\\text{m/s}$ e $s(5) = 225\\,\\text{m}$.',
+              ch: 'No estágio 2 ($a_2 = -4\\,\\text{m/s}^2$), em que instante $t\'$ a velocidade atinge $5\\,\\text{m/s}$?',
+              re: '$5 = 20 - 4(t\' - 5) \\implies t\' - 5 = 3{,}75 \\implies t\' = \\mathbf{8{,}75\\,\\text{s}}$.'
+            },
+            {
+              ex: 'Em $t=5\\,\\text{s}$, $a$ salta de $-10$ para $-4\\,\\text{m/s}^2$ (degrau $C^{-1}$), mas $v$ continua $20\\,\\text{m/s}$ ($C^0$) e $s$ continua $225\\,\\text{m}$ ($C^1$).',
+              ch: 'O que acontece graficamente se você escrever $v_2(t) = 20 - 4t$ em vez de $20 - 4(t-5)$?',
+              re: 'Em $t=5\\,\\text{s}$, $v_2(5) = 0 \\neq 20\\,\\text{m/s}$ — surge um “teleporte” fisicamente impossível!'
+            },
+            {
+              ex: 'Trem: $s(t) = 0{,}4t^2$ até $t=30\\,\\text{s}$ $\\implies s(30)=360\\,\\text{m}$ e $v(30)=24\\,\\text{m/s}$.',
+              ch: 'Para continuar em MRU após $t=30\\,\\text{s}$, qual deve ser a fórmula de $s_2(t)$?',
+              re: '$s_2(t) = 360 + 24(t - 30) = \\mathbf{24t - 360}$.'
+            }
+          ],
+          'm2-t4': [
+            {
+              ex: 'Curva $s\\text{–}t$ sobe ficando cada vez menos inclinada (∩ crescente): $v &gt; 0$ e $a &lt; 0$ $\\implies v\\cdot a &lt; 0$ (<strong>retardado</strong>).',
+              ch: 'Curva $s\\text{–}t$ desce ficando cada vez menos inclinada (∪ decrescente). Acelera ou freia?',
+              re: 'Desce ($v&lt;0$) com concavidade ∪ ($a&gt;0$): $v\\cdot a &lt; 0 \\implies$ <strong>retardado (freando na ré!)</strong>.'
+            },
+            {
+              ex: 'Curva $s\\text{–}t$ desce ficando cada vez mais íngreme (∩ decrescente): $v &lt; 0$ e $a &lt; 0$ $\\implies v\\cdot a &gt; 0$ (<strong>acelerado!</strong>).',
+              ch: 'Dizer que “$a &lt; 0$ sempre significa frear” está certo ou errado?',
+              re: '<strong>Errado!</strong> Só freia quando $v &gt; 0$. Se $v &lt; 0$ e $a &lt; 0$, o corpo acelera no sentido negativo.'
+            },
+            {
+              ex: 'Uma reta inclinada para cima em $s\\text{–}t$ tem concavidade nula ($d^2s/dt^2 = 0$): é MRU com $v &gt; 0$ e $a = 0$.',
+              ch: 'O que indica um ponto de inflexão (troca ∪ ↔ ∩) na curva $s\\text{–}t$?',
+              re: 'Anula $a = d^2s/dt^2 = 0$, correspondendo a um <strong>extremo (máximo ou mínimo) de velocidade</strong>.'
+            }
+          ]
+        });
+      }
+
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

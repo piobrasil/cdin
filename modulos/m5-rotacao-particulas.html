@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M5 — Rotação de Partículas (Cinemática Angular) • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M5 — Rotação de Partículas (Cinemática Angular) • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m5-rotacao-particulas.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 2</span><span>›</span><strong>M5 • Grandezas Angulares</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mru&amp;origem=modulos/m5-rotacao-particulas.html&amp;origemNome=M5" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M5 — Rotação de Partículas (Cinemática Angular)</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Deslocamento angular Δθ, velocidade ω, aceleração α, período T, frequência f, RPM↔rad/s e acelerações tangencial e centrípeta (Awano Cap. 4.1.1–4.1.6 • Aula #6).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Coordenadas Angulares</span>
+              <h2 class="card-title">Deslocamento θ, Velocidade ω e Aceleração α</h2>
+              <p class="text-sec">Em rotação, medimos ângulos obrigatoriamente em <strong>radianos</strong> ($1\,\text{volta} = 2\pi\,\text{rad}$). As derivadas angulares espelham exatamente as lineares!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\omega = \frac{d\theta}{dt}\;[\text{rad/s}], \qquad \alpha = \frac{d\omega}{dt}\;[\text{rad/s}^2]$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Sempre converta graus ou rotações para radianos antes de calcular $v, a_t$ ou $a_c$!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Converta $2400\,\text{rpm}$ para $\text{rad/s}$.</strong><br/>$\omega = \frac{2\pi \times 2400}{60} = 80\pi \approx \mathbf{251{,}3\,\text{rad/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deslocamento angular θ em trajetória circular"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="190" cy="108" r="64" fill="#FFF7ED" stroke="#FED7AA" stroke-width="2"/><circle cx="190" cy="108" r="4.5" fill="#334155"/><g class="svg-step on" data-step="0"><line x1="190" y1="108" x2="254" y2="108" stroke="#334155" stroke-width="2"/><circle cx="254" cy="108" r="6.5" fill="#9A3412"/><text x="222" y="124" font-size="10.5" font-style="italic" font-weight="800" fill="#334155">r</text></g><g class="svg-step dim" data-step="1"><line x1="190" y1="108" x2="226" y2="55" stroke="#9A3412" stroke-width="2.2"/><path d="M254,108 A64,64 0 0 0 226,55" fill="none" stroke="#D97706" stroke-width="3.6"/><circle cx="226" cy="55" r="6.5" fill="#D97706"/><text x="256" y="72" font-size="10.5" font-style="italic" font-weight="800" fill="#B45309">s</text></g><g class="svg-step dim" data-step="2"><path d="M214,108 A24,24 0 0 0 204,88" fill="none" stroke="#15803D" stroke-width="2.2"/><text x="222" y="96" font-size="11.5" font-style="italic" font-weight="900" fill="#15803D">θ</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-s1">Raio vetor $r$ parte da posição de referência</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m5-s1">Raio (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Mesma lógica diferencial: θ → ω → α</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Período e Frequência</span>
+              <h2 class="card-title">Período T, Frequência f e Conversão RPM</h2>
+              <p class="text-sec">O período $T$ é o tempo de uma volta completa; a frequência $f = 1/T$ é o número de voltas por segundo ($	ext{Hz}$). Na indústria, usa-se $\text{rpm}$ ($= 60f$).</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$f = \frac{1}{T}\;[\text{Hz}], \qquad \omega = 2\pi f = \frac{2\pi N_{\text{rpm}}}{60}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Regra rápida: $\text{rpm} \xrightarrow{\div 60} \text{Hz} \xrightarrow{\times 2\pi} \text{rad/s}$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um motor gira a $3000\,\text{rpm}$. Determine $f$, $T$ e $\omega$.</strong><br/>$f=\mathbf{50\,\text{Hz}}$, $T=\mathbf{0{,}02\,\text{s}}$ e $\omega=100\pi \approx \mathbf{314{,}2\,\text{rad/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tacômetro industrial convertendo RPM em Hz e rad/s"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><path d="M88 152 A102 102 0 1 1 292 152" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/><g class="svg-step on" data-step="0"><path d="M88 152 A102 102 0 0 1 174 52" fill="none" stroke="#9A3412" stroke-width="14" stroke-linecap="round"/><line x1="190" y1="146" x2="132" y2="86" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/><circle cx="190" cy="146" r="8" fill="#334155"/><text x="190" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">N (rpm)</text></g><g class="svg-step dim" data-step="1"><path d="M174 52 A102 102 0 0 1 248 68" fill="none" stroke="#D97706" stroke-width="14"/><text x="208" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">÷60 → f (Hz)</text></g><g class="svg-step dim" data-step="2"><path d="M248 68 A102 102 0 0 1 292 152" fill="none" stroke="#15803D" stroke-width="14" stroke-linecap="round"/><text x="306" y="88" font-size="10" font-weight="800" fill="#15803D">×2π → ω</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-s2">Placa do motor: rotação em $\text{rpm}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m5-s2">RPM (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Nunca pule a etapa rpm → rad/s</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Linear–Angular</span>
+              <h2 class="card-title">Ligando Rotação à Trajetória: s, v e aₜ</h2>
+              <p class="text-sec">Multiplicando cada grandeza angular pelo raio $r$, obtemos imediatamente as grandezas lineares tangenciais da partícula.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$s = \theta r, \qquad v = \omega r, \qquad a_t = \alpha r$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Quanto mais longe do centro ($r$ maior), mais rápido o ponto se desloca!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Disco de $r=0{,}15\,\text{m}$ com limite $v_{\max}=60\,\text{m/s}$. Qual o $\omega_{\max}$?</strong><br/>$\omega_{\max} = 60/0{,}15 = \mathbf{400\,\text{rad/s}} \approx 3820\,\text{rpm}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocidade linear cresce proporcionalmente ao raio"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="110" cy="108" r="28" fill="none" stroke="#FED7AA" stroke-width="1.8" stroke-dasharray="4,3"/><circle cx="110" cy="108" r="64" fill="none" stroke="#9A3412" stroke-width="2" stroke-dasharray="4,3"/><line x1="110" y1="108" x2="174" y2="108" stroke="#334155" stroke-width="2.2"/><circle cx="110" cy="108" r="5" fill="#334155"/><g class="svg-step on" data-step="0"><circle cx="138" cy="108" r="6" fill="#D97706"/><line x1="138" y1="108" x2="138" y2="74" stroke="#D97706" stroke-width="2.6"/><polygon points="138,66 133,76 143,76" fill="#D97706"/><text x="150" y="72" font-size="10" font-style="italic" font-weight="800" fill="#B45309">v₁</text></g><g class="svg-step dim" data-step="1"><circle cx="174" cy="108" r="6" fill="#9A3412"/><line x1="174" y1="108" x2="174" y2="34" stroke="#9A3412" stroke-width="3"/><polygon points="174,26 169,36 179,36" fill="#9A3412"/><text x="190" y="42" font-size="11" font-style="italic" font-weight="800" fill="#9A3412">v₂ = 2v₁</text></g><g class="svg-step dim" data-step="2"><line x1="110" y1="108" x2="318" y2="108" stroke="#CBD5E1" stroke-width="1"/><path d="M238 158 L338 58" stroke="#15803D" stroke-width="2.6"/><text x="292" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">v = ω·r (linear)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-s3">Ponto interno ($r_1$): menor velocidade $v_1 = \omega r_1$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m5-s3">Raio r₁ (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Pás de turbinas sofrem tensões altíssimas nas pontas</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Aceleração Total</span>
+              <h2 class="card-title">Aceleração Centrípeta e Resultante</h2>
+              <p class="text-sec">Mesmo no MCU ($a_t = 0$), o vetor velocidade muda de direção constantemente: surge a <strong>aceleração centrípeta</strong> apontando para o centro. No MCUV, somamos vetorialmente $a_t \perp a_c$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$a_c = \omega^2 r = \frac{v^2}{r}, \qquad |\vec{a}| = \sqrt{a_t^2 + a_c^2}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Em alta rotação, $a_c$ cresce com o <strong>quadrado</strong> de $\omega$!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Partícula em $r=0{,}5\,\text{m}$ tem $a_t=2\,\text{m/s}^2$ e $a_c=8\,\text{m/s}^2$. Ache $|\vec{a}|$.</strong><br/>$|\vec{a}| = \sqrt{2^2 + 8^2} = \mathbf{8{,}25\,\text{m/s}^2}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m5-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m5-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vetores a_c, a_t e aceleração resultante"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="150" cy="116" r="64" fill="#FFF7ED" stroke="#9A3412" stroke-width="2" stroke-dasharray="5,3"/><circle cx="150" cy="116" r="4.5" fill="#334155"/><circle cx="214" cy="116" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/><g class="svg-step on" data-step="0"><line x1="214" y1="116" x2="156" y2="116" stroke="#15803D" stroke-width="3"/><polygon points="148,116 158,111 158,121" fill="#15803D"/><text x="180" y="132" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#15803D">a꜀</text></g><g class="svg-step dim" data-step="1"><line x1="214" y1="116" x2="214" y2="52" stroke="#D97706" stroke-width="3"/><polygon points="214,44 209,54 219,54" fill="#D97706"/><text x="230" y="64" font-size="11" font-style="italic" font-weight="800" fill="#B45309">aₜ</text></g><g class="svg-step dim" data-step="2"><line x1="214" y1="116" x2="158" y2="54" stroke="#DC2626" stroke-width="3"/><polygon points="152,48 164,53 156,60" fill="#DC2626"/><text x="164" y="42" font-size="11" font-style="italic" font-weight="900" fill="#DC2626">a<tspan baseline-shift="sub" font-size="72%">res</tspan></text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m5-s4">Centrípeta aponta ao centro: $a_c = \omega^2 r = v^2/r$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m5-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m5-s4">a<sub>c</sub> (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Aceleração resultante em rotação não uniforme</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual da Cinemática Angular (θ, ω, α, RPM)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Checklist obrigatório antes de substituir qualquer número em rotação:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m5&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Radianos Obrigatórios</h3>
+              <p><code>ω = dθ/dt</code> e <code>α = dω/dt</code> em <code>rad</code>, <code>rad/s</code> e <code>rad/s²</code>. 1 volta = <code>2π rad</code>; CCW = <code>+</code>, CW = <code>−</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Conversão RPM → SI</h3>
+              <p><code>f(Hz) = RPM ÷ 60</code>; <code>T = 1/f</code>; <strong><code>ω = (π/30)·RPM ≈ RPM ÷ 9,55</code></strong>. Nunca jogue RPM direto em fórmulas!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Ponte Linear–Angular</h3>
+              <p><code>s = θ·r</code>, <code>v = ω·r</code> e <code>a<sub>t</sub> = α·r</code>. Atenção ao enunciado: use sempre o <strong>raio</strong> <code>r = D/2</code> em metros!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Aceleração Total</h3>
+              <p>Mesmo no MCU (<code>a<sub>t</sub> = 0</code>), existe <code>a<sub>c</sub> = ω²r = v²/r</code> (para o centro). Resultante ortogonal: <code>a<sub>tot</sub> = √(a<sub>t</sub>² + a<sub>c</sub>²)</code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M5"><button type="button" class="lab-sel-btn ativo" data-lab-id="centrif"><strong class="lab-sel-tit">1. Vetores Circular</strong><span class="lab-sel-sub">$v, a_c, a_t$</span></button><button type="button" class="lab-sel-btn" data-lab-id="taco"><strong class="lab-sel-tit">2. Tacômetro</strong><span class="lab-sel-sub">RPM ↔ Hz ↔ rad/s</span></button><button type="button" class="lab-sel-btn" data-lab-id="raios"><strong class="lab-sel-tit">3. Perfil Radial</strong><span class="lab-sel-sub">$v(r)$ e $a_c(r)$</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="centrif"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m5-b1-play" class="btn btn-primary btn-sm">⏸ Pausar</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m5-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Raio $r$</span><input id="m5-b1-r" type="range" min="0.05" max="0.8" step="0.01" value="0.18" aria-label="Raio $r$" /><span class="lab-slider-val" id="m5-b1-r-v">0,18 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">Rotação</span><input id="m5-b1-rpm" type="range" min="10" max="600" step="10" value="60" aria-label="Rotação" /><span class="lab-slider-val" id="m5-b1-rpm-v">60 rpm</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\alpha$</span><input id="m5-b1-a" type="range" min="-8" max="8" step="0.5" value="2" aria-label="$\alpha$" /><span class="lab-slider-val" id="m5-b1-a-v">2,0 rad/s²</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega$</span><span class="lab-kpi-val" id="k-m5-w">6,28 rad/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v$</span><span class="lab-kpi-val" id="k-m5-v">1,13 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$a_c / g$</span><span class="lab-kpi-val" id="k-m5-ac">0,7 g</span><span class="lab-kpi-sub">Centrífuga</span></div></div></div><div class="lab-hero-stage" data-lab-pane="taco" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m5-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Rotação $N$</span><input id="m5-b2-rpm" type="range" min="60" max="6000" step="60" value="1800" aria-label="Rotação $N$" /><span class="lab-slider-val" id="m5-b2-rpm-v">1800 rpm</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Frequência $f$</span><span class="lab-kpi-val" id="k-m5-f">30,00 Hz</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\omega$ (SI)</span><span class="lab-kpi-val" id="k-m5-om2">188,5 rad/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Período $T$</span><span class="lab-kpi-val" id="k-m5-T">0,0333 s</span><span class="lab-kpi-sub">Conversor</span></div></div></div><div class="lab-hero-stage" data-lab-pane="raios" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m5-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$\omega$</span><input id="m5-b3-w" type="range" min="5" max="100" step="5" value="40" aria-label="$\omega$" /><span class="lab-slider-val" id="m5-b3-w-v">40 rad/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$r_1$</span><input id="m5-b3-r1" type="range" min="0.05" max="0.4" step="0.01" value="0.1" aria-label="$r_1$" /><span class="lab-slider-val" id="m5-b3-r1-v">0,10 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$r_2$</span><input id="m5-b3-r2" type="range" min="0.05" max="0.5" step="0.01" value="0.25" aria-label="$r_2$" /><span class="lab-slider-val" id="m5-b3-r2-v">0,25 m</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v_1$</span><span class="lab-kpi-val" id="k-m5-v1">4,00 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v_2$</span><span class="lab-kpi-val" id="k-m5-v2">10,00 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Razão $r_2/r_1$</span><span class="lab-kpi-val" id="k-m5-raz">2,50×</span><span class="lab-kpi-sub">Linear em r</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Centrífuga de Laboratório (2400 rpm)</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Execute a análise cinemática completa da centrífuga da Aula #6 ($r=0{,}18\,\text{m}$, $0\to 2400\,\text{rpm}$ em $20\,\text{s}$) e avalie a enorme aceleração centrípeta em múltiplos de $g$.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M5", "titulo": "Rotação de Partículas (Cinemática Angular)", "resumo": "Deslocamento angular Δθ, velocidade ω, aceleração α, período T, frequência f, RPM↔rad/s e acelerações tangencial e centrípeta (Awano Cap. 4.1.1–4.1.6 • Aula #6).", "equacoes": ["ω = 2πf = 2π/T", "v = ω·r", "a_t = α·r", "a_c = ω²r = v²/r"], "topicos": ["Grandezas Angulares", "RPM → rad/s", "Linear–Angular", "a_t vs a_c"]};
+    window.CDIN_ANIMS_M5 = {"m5-s1": [{"latex": "Raio vetor $r$ parte da posição de referência", "ind": "Raio"}, {"latex": "Arco percorrido $s = \\theta \\cdot r$", "ind": "Arco"}, {"latex": "$\\omega = d\\theta/dt$ ($\\text{rad/s}$) e $\\alpha = d\\omega/dt$ ($\\text{rad/s}^2$)", "ind": "Derivadas"}], "m5-s2": [{"latex": "Placa do motor: rotação em $\\text{rpm}$", "ind": "RPM"}, {"latex": "Frequência em rotações/segundo: $f = N / 60\\;[\\text{Hz}]$", "ind": "Hz"}, {"latex": "No SI: $\\omega = 2\\pi f = \\dfrac{2\\pi N}{60}\\;[\\text{rad/s}]$", "ind": "rad/s"}], "m5-s3": [{"latex": "Ponto interno ($r_1$): menor velocidade $v_1 = \\omega r_1$", "ind": "Raio r₁"}, {"latex": "Ponto externo ($r_2 = 2r_1$): dobra $v_2 = 2v_1$!", "ind": "Raio r₂"}, {"latex": "Também: $s = \\theta r$ e $a_t = \\alpha r$", "ind": "Relação"}], "m5-s4": [{"latex": "Centrípeta aponta ao centro: $a_c = \\omega^2 r = v^2/r$", "ind": "a_c"}, {"latex": "Tangencial muda o módulo de $v$: $a_t = \\alpha r$", "ind": "a_t"}, {"latex": "Como $a_c \\perp a_t$: $|\\vec{a}| = \\sqrt{a_t^2 + a_c^2}$", "ind": "Resultante"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m5-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m5-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M5_QUESTOES, storageKey: 'cdin_m5_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

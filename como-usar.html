@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Como Usar a CDIN — Guia Completo • CDIN — Portal digital interativo de Dinâmica Aplicada à Engenharia" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <title>Como Usar a CDIN — Guia Completo • CDIN</title>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    .guia-card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-right: 0.45rem;
+      flex-shrink: 0;
+    }
+    .guia-card-num.amber { background: var(--amber); }
+    .guia-card-num.green { background: var(--green); }
+    .guia-card-num.blue { background: #3B76F6; }
+    .guia-titulo-linha {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .guia-titulo-linha h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+    .guia-passo-lista {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      color: var(--text-sec);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .guia-faq {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .guia-faq details {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .guia-faq summary {
+      cursor: pointer;
+      padding: 0.72rem 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-page);
+      list-style: none;
+    }
+    .guia-faq summary::-webkit-details-marker { display: none; }
+    .guia-faq summary::after {
+      content: '+';
+      float: right;
+      color: var(--primary);
+      font-weight: 900;
+    }
+    .guia-faq details[open] summary::after { content: '−'; }
+    .guia-faq-corpo {
+      padding: 0.8rem 1rem;
+      color: var(--text-sec);
+      font-size: 0.92rem;
+      line-height: 1.58;
+      border-top: 1px solid var(--border);
+    }
+    .guia-atalhos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+    .guia-kbd {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .guia-slides-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .guia-rotina-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+    @media (max-width: 860px) {
+      .guia-rotina-grid { grid-template-columns: 1fr; }
+    }
+    /* No Modo Projetor, cada etapa da rotina vira um slide individual amplo */
+    body.em-slides-secao .guia-rotina-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    body.em-slides-secao .guia-rotina-grid .callout {
+      font-size: 1.18rem;
+    }
+    body.em-slides-secao .guia-rotina-grid .guia-passo-lista {
+      font-size: 1.16rem;
+      gap: 0.75rem;
+      line-height: 1.65;
+    }
+    .guia-slide-subtitulo,
+    .guia-slide-titulo {
+      display: none;
+    }
+    body.em-slides-secao .guia-slide-subtitulo {
+      display: inline-block;
+      margin-bottom: 0.25rem;
+    }
+    body.em-slides-secao .guia-slide-titulo {
+      display: block;
+      margin: 0 0 0.7rem;
+      color: var(--primary);
+    }
+    body.em-slides-secao .guia-rotina-kicker-normal {
+      display: none;
+    }
+    body.em-slides-secao .secao-slide.callout-primary,
+    body.em-slides-secao .secao-slide.callout-amber,
+    body.em-slides-secao .secao-slide.callout-green {
+      border-left-width: 6px;
+    }
+  </style>
+</head>
+<body data-base="./" data-pagina="como-usar.html" data-aba-inicial="visao" data-slides-por-secao="true">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <strong>Como Usar a CDIN</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="lab-dados.html?origem=como-usar.html&amp;origemNome=Como%20Usar" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor (amplia tipografia e ativa tela cheia)" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado" data-slide-capa="true">
+        <span class="kicker">Guia Rápido &amp; Manual de Uso</span>
+        <h1 class="tela-titulo">Como Usar a CDIN</h1>
+        <p class="text-sec" style="margin-top:0.3rem;max-width:780px;">
+          A <strong>Central de Dinâmica (CFIS)</strong> reúne teoria em slides, laboratórios virtuais interativos, roteiros experimentais de bancada, exercícios guiados, tratamento de dados pelo Método dos Mínimos Quadrados (MMQ) e integração com formulários — tudo direto no navegador, leve e otimizado para computador, tablet e celular.
+        </p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do guia">
+        <button type="button" class="tab-btn ativo" data-tab="visao" data-slide-label="0. Visão Geral" role="tab">0. Visão Geral</button>
+        <button type="button" class="tab-btn" data-tab="duvidas" data-slide-label="1. Dicas &amp; Atalhos" role="tab">1. Dicas &amp; Atalhos</button>
+        <button type="button" class="tab-btn" data-tab="aluno" data-slide-label="2. Roteiro do Estudante" role="tab">2. Roteiro do Estudante</button>
+        <button type="button" class="tab-btn" data-tab="mapa" data-slide-label="3. Mapa das Seções" role="tab">3. Mapa das Seções</button>
+      </nav>
+
+      <!-- ==================== ABA 0: VISÃO GERAL (PITCH INTERATIVO) ==================== -->
+      <section class="tab-panel ativo" data-panel="visao">
+        <div class="guia-visao-bar form-no-print">
+          <span class="text-sec" style="font-size:0.86rem;">Tour interativo completo da CDIN com exemplos ao vivo, simulador, Guru e guia de instalação.</span>
+          <a href="pitch.html" class="btn btn-primary btn-sm">Abrir apresentação em tela cheia →</a>
+        </div>
+        <iframe id="iframe-visao-geral" class="guia-visao-frame" src="pitch.html?embed=1" title="Visão Geral Interativa — Pitch da CDIN"></iframe>
+      </section>
+
+      <!-- ==================== ABA 3: MAPA DAS SEÇÕES ==================== -->
+      <section class="tab-panel" data-panel="mapa">
+        <div class="guia-slides-stack">
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 1</span>
+            <h2 class="card-title">Estrutura de cada Módulo</h2>
+            <p class="text-sec" style="margin-top:0.25rem;">
+              Todo módulo segue a mesma arquitetura em <strong>4 abas</strong>, facilitando a navegação tanto para quem estuda sozinho quanto para quem acompanha a aula projetada em sala:
+            </p>
+
+            <div class="grid-2" style="margin-top:0.9rem;">
+              <div class="callout callout-primary" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num">1</span>
+                  <h3>Conceito &amp; Síntese</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Slides objetivos com equações formatadas, diagramas SVG animados passo a passo, <em>Etapas e condições aplicadas</em> recolhíveis e exemplos rápidos para revisão. No <strong>Modo Projetor</strong>, cada tópico vira um slide de tela cheia.
+                </p>
+              </div>
+
+              <div class="callout callout-amber" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num amber">2</span>
+                  <h3>Laboratório Interativo</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Simulações virtuais em tempo real com sliders, gráficos sincronizados e modo <strong>Desafio</strong> (para testar previsões antes de conferir a resposta). As grandezas seguem as equações físicas reais guardadas as escalas da tela.
+                </p>
+              </div>
+
+              <div class="callout callout-green" style="margin:0;">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num green">3</span>
+                  <h3>Bancada Experimental</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Roteiro prático completo (contexto de engenharia, materiais, coleta, equações, tabela-modelo e fontes de erro), <strong>Revisão/Aquecimento</strong> com contagem rápida da turma, botão azul para o <strong>Lab de Dados</strong> e bloco de <strong>Fixação/Situação-Problema</strong>.
+                </p>
+              </div>
+
+              <div class="callout" style="margin:0;border-color:var(--border-strong);background:var(--bg-page);">
+                <div class="guia-titulo-linha">
+                  <span class="guia-card-num blue">4</span>
+                  <h3>Exercícios &amp; Prática</h3>
+                </div>
+                <p class="text-sec" style="margin:0;font-size:0.91rem;">
+                  Banco de questões organizadas por nível e aplicação, com resoluções passo a passo, feedback imediato e suporte a revisão antes de provas e relatórios.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 2</span>
+            <h2 class="card-title">Ferramentas Globais — Navegação &amp; Dados</h2>
+            <div class="grid-3" style="margin-top:0.85rem;">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Início • Unidades e Módulos</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Visão geral das Unidades 1, 2 e 3, status de liberação dos módulos (cadeado local do professor) e acesso rápido ao perfil curricular ativo.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Aula Inaugural</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Apresentação de abertura da disciplina com contexto de engenharia, critérios de avaliação e diagnóstico inicial da turma.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:#2563EB;display:block;margin-bottom:0.3rem;">Laboratório de Dados (MMQ)</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Inserção de medidas repetidas ($\bar{x}$, $s$, $\sigma_{\bar{x}}$), linearização, regressão pelo Método dos Mínimos Quadrados (MMQ), presets de experimento e exportação do gráfico em PNG.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">3. Mapa das Seções • Slide 3</span>
+            <h2 class="card-title">Ferramentas Globais — Sala, Tutoria &amp; Mobile</h2>
+            <div class="grid-3" style="margin-top:0.85rem;">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);display:block;margin-bottom:0.3rem;">Forms &amp; QR-Codes</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Geração de links curtos e QR-Codes projetáveis para coleta de respostas da turma em formulários Google e acompanhamento em tempo real.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--amber-hover);display:block;margin-bottom:0.3rem;">Modo Projetor (ícone no topo)</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">Amplia a tipografia, ativa tela cheia e transforma as seções em slides sequenciais com navegação fluida na barra inferior.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:12px;padding:0.95rem;background:var(--bg-page);">
+                <strong style="color:var(--green);display:block;margin-bottom:0.3rem;">Guru &amp; Uso Mobile</strong>
+                <p class="text-sec" style="margin:0;font-size:0.89rem;">O botão <strong>Guru</strong> abre o tutor de Física integrado à página atual. Em telas menores, a barra superior mantém acesso rápido a <strong>Índice</strong>, <strong>Lab</strong>, <strong>Forms</strong>, <strong>Guru</strong> e <strong>Projetor</strong>.</p>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:1rem;">
+              <a href="index.html" class="btn btn-primary">Ir para Unidades &amp; Módulos →</a>
+              <a href="lab-dados.html?origem=como-usar.html&amp;origemNome=Como%20Usar" class="btn btn-amber">Abrir Laboratório de Dados →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: ROTEIRO DO ESTUDANTE ==================== -->
+      <section class="tab-panel" data-panel="aluno">
+        <div class="card guia-rotina-card">
+          <div class="guia-rotina-intro">
+            <h2 class="card-title">Como aproveitar ao máximo como Estudante</h2>
+            <p class="text-sec" style="margin-top:0.25rem;">
+              A melhor forma de aprender Física Experimental e Teórica na CDIN é tratar cada módulo como um ciclo curto em três momentos:
+            </p>
+          </div>
+
+          <div class="guia-rotina-grid" style="margin-top:0.95rem;">
+            <article class="callout callout-primary secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 1</span>
+              <h2 class="card-title guia-slide-titulo">Antes da Aula <span style="font-weight:600;font-size:0.72em;color:var(--text-sec);">(10–15 min)</span></h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Antes da Aula (10–15 min)</span>
+              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
+                <li>Abra o módulo previsto e percorra a aba <strong>1. Conceito &amp; Síntese</strong>.</li>
+                <li>Clique nas animações SVG e abra os quadros <em>Etapas e condições aplicadas</em> para entender de onde vêm as fórmulas.</li>
+                <li>Leia o objetivo e a tabela da aba <strong>3. Bancada Experimental</strong> para chegar sabendo quais grandezas vai medir.</li>
+              </ol>
+            </article>
+
+            <article class="callout callout-amber secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 2</span>
+              <h2 class="card-title guia-slide-titulo">Durante a Aula &amp; Bancada</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Durante a Aula &amp; Bancada</span>
+              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
+                <li>Participe da <strong>Revisão/Aquecimento</strong> inicial — use o momento para identificar dúvidas antes da prática.</li>
+                <li>Na coleta, faça as repetições indicadas ($n = 3$ ou $n = 5$) e anote as unidades corretas no SI.</li>
+                <li>Toque no botão azul <strong>Abrir no Laboratório de Dados</strong> para calcular média, incerteza e ajuste linear pelo Método dos Mínimos Quadrados (MMQ).</li>
+              </ol>
+            </article>
+
+            <article class="callout callout-green secao-slide" style="margin:0;">
+              <span class="kicker guia-slide-subtitulo">2. Roteiro do Estudante • Slide 3</span>
+              <h2 class="card-title guia-slide-titulo">Após a Aula: Revisão &amp; Relatório</h2>
+              <span class="kicker guia-rotina-kicker-normal" style="margin-bottom:0.25rem;">Após a Aula (Revisão &amp; Relatório)</span>
+              <ol class="guia-passo-lista" style="margin-top:0.4rem;">
+                <li>Exporte o gráfico em <strong>PNG</strong> no Laboratório de Dados (já com ajuste e incertezas) para anexar ao relatório.</li>
+                <li>Use a aba <strong>2. Laboratório Interativo</strong> (modo <em>Desafio</em>) para confirmar se consegue prever resultados sem ajuda.</li>
+                <li>Resolva a aba <strong>4. Exercícios &amp; Prática</strong> e revise as <strong>Situações-Problema</strong> para provas e avaliações.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: DICAS & ATALHOS ==================== -->
+      <section class="tab-panel" data-panel="duvidas">
+        <div class="guia-slides-stack">
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">1. Dicas &amp; Atalhos • Slide 1</span>
+            <h2 class="card-title">Atalhos Úteis de Teclado</h2>
+            <div class="grid-2" style="margin-top:0.75rem;">
+              <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);">Modo Projetor &amp; Slides</strong>
+                <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
+                  <li><span class="guia-kbd">←</span> / <span class="guia-kbd">→</span> — alternar slides e atravessar seções</li>
+                  <li><span class="guia-kbd">PgUp</span> / <span class="guia-kbd">PgDn</span> — avançar ou voltar rapidamente</li>
+                  <li><span class="guia-kbd">Esc</span> — fechar janelas sobrepostas e sair da tela cheia</li>
+                </ul>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:0.85rem 1rem;background:var(--bg-page);">
+                <strong style="color:var(--primary);">Contagem Rápida de Votos (A–D)</strong>
+                <ul class="guia-passo-lista" style="margin-top:0.45rem;list-style:none;padding-left:0;">
+                  <li><span class="guia-kbd">Tab</span> ou <span class="guia-kbd">Enter</span> — pula direto para a alternativa abaixo</li>
+                  <li>No campo <strong>D</strong>, <span class="guia-kbd">Tab</span> / <span class="guia-kbd">Enter</span> aciona <strong>Revelar gabarito</strong></li>
+                  <li><span class="guia-kbd">Shift</span> + <span class="guia-kbd">Tab</span> — volta para a alternativa anterior</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card secao-slide">
+            <span class="kicker guia-slide-subtitulo">1. Dicas &amp; Atalhos • Slide 2</span>
+            <h2 class="card-title">Perguntas Frequentes</h2>
+            <div class="guia-faq" style="margin-top:0.75rem;">
+              <details>
+                <summary>Preciso criar conta ou instalar algum aplicativo para usar?</summary>
+                <div class="guia-faq-corpo">Não. A CFIS funciona diretamente no navegador (Chrome, Edge, Safari ou Firefox), tanto em computador quanto em celular ou tablet — e seu progresso fica salvo localmente no navegador.<br><strong>Opcional (instalar como app):</strong> pela URL oficial em HTTPS, você pode instalar a CDIN como aplicativo (PWA) para abrir sem barra do navegador e com acesso offline aos módulos:
+                  <ul style="margin:0.4rem 0 0;padding-left:1.2rem;">
+                    <li><strong>Android (Chrome):</strong> menu <strong>⋮ → Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).</li>
+                    <li><strong>iPhone / iPad (Safari):</strong> botão <strong>Compartilhar (↑) → Adicionar à Tela de Início</strong>.</li>
+                    <li><strong>Windows / Linux / Mac (Chrome ou Edge):</strong> ícone <strong>Instalar</strong> na barra de endereço.</li>
+                    <li><strong>Mac (Safari):</strong> menu <strong>Arquivo → Adicionar ao Dock…</strong>.</li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>Como funciona o Simulado Cronometrado e a correção pelo Guru?</summary>
+                <div class="guia-faq-corpo">No menu <strong>☰ Índice → Simulado Cronometrado</strong>, você escolhe o modo (<em>Aquecimento de Sala</em>, <em>Treino Dirigido</em>, <em>Simulado de Prova</em> ou <em>Personalizado</em>), escreve seu raciocínio em português (com paleta rápida de símbolos) e clica em <strong>Revelar &amp; Comparar</strong>. O <strong>Guru</strong> avalia na hora com veredicto e dicas sem entregar o gabarito antes da hora; o botão azul <strong>Ver resolução oficial</strong> abre a solução completa e comentada em 5 etapas. Seu progresso da sessão é salvo automaticamente no navegador, e as questões marcadas como <em>Preciso revisar</em> formam sua fila de reforço pessoal.</div>
+              </details>
+              <details>
+                <summary>Como ativar o Modo Escuro?</summary>
+                <div class="guia-faq-corpo">Clique no ícone de <strong>lua/sol</strong> na barra superior. O Modo Escuro aplica alto contraste em textos, botões, notificações e fórmulas KaTeX, preservando a leitura dos gráficos e voltando automaticamente para fundo branco na hora de imprimir ou salvar em PDF.</div>
+              </details>
+              <details>
+                <summary>O que fazer se uma atualização não aparecer imediatamente?</summary>
+                <div class="guia-faq-corpo">Recarregue a página forçando a atualização do cache: no Windows/Linux pressione <span class="guia-kbd">Ctrl</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>; no Mac pressione <span class="guia-kbd">Cmd</span> + <span class="guia-kbd">Shift</span> + <span class="guia-kbd">R</span>.</div>
+              </details>
+              <details>
+                <summary>Como levar os dados medidos na bancada para o gráfico?</summary>
+                <div class="guia-faq-corpo">Use o botão azul <strong>Abrir no Laboratório de Dados</strong> dentro da aba <strong>3. Bancada Experimental</strong> (ou o ícone de gráfico no topo). Na sub-aba <em>Medidas Repetidas</em> você obtém média e incerteza ($\bar{x}$, $s$, $\sigma_{\bar{x}}$); na aba de regressão você aplica linearização e o Método dos Mínimos Quadrados (MMQ), podendo exportar o gráfico em PNG.</div>
+              </details>
+              <details>
+                <summary>Os valores das simulações correspondem à física real?</summary>
+                <div class="guia-faq-corpo">Sim. No modelo ideal (sem resistência do ar), posições, velocidades, tempos e acelerações são calculados em tempo real pelas equações exatas da cinemática e dinâmica — guardadas apenas as escalas visuais de tela e o limite de comprimento das setas de vetor para não vazarem do quadro.</div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="dados/config-cfis.js"></script>
+  <script src="dados/estrutura-fisica.js"></script>
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {
+      codigo: 'GUIA',
+      titulo: 'Como Usar a CDIN',
+      resumo: 'Guia completo de uso da Central de Dinâmica: mapa das seções, Laboratório de Dados com Método dos Mínimos Quadrados (MMQ), Modo Projetor em slides, Forms/QR-Code e atalhos.',
+      equacoes: ['$\\bar{x} = \\frac{1}{n}\\sum x_i$', '$\\sigma_{\\bar{x}} = \\frac{s}{\\sqrt{n}}$'],
+      topicos: [
+        'Como funciona o Lab de Dados (MMQ)?',
+        'Atalhos do Modo Projetor',
+        'Como estudar antes da aula',
+        'Como usar os QR-Codes e Forms'
+      ]
+    };
+  </script>
+  <script src="assets/js/cfis-core.js"></script>
+  <script src="assets/js/cfis-guru.js"></script>
+  <script src="assets/js/cfis-qrcode.js"></script>
+  <script src="assets/js/cfis-turmas.js"></script>
+  <script src="assets/js/cfis-eleicao.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var iframe = document.getElementById('iframe-visao-geral');
+      if (!iframe) return;
+
+      window.addEventListener('message', function (ev) {
+        if (!ev || !ev.data || ev.data.type !== 'cfis-pitch-height') return;
+        if (ev.source !== iframe.contentWindow) return;
+        var h = Number(ev.data.height);
+        if (Number.isFinite(h) && h > 300) {
+          iframe.style.height = Math.ceil(h + 24) + 'px';
+        }
+      });
+
+      function enviarTema() {
+        try {
+          var t = document.documentElement.getAttribute('data-theme') || 'light';
+          if (iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ type: 'cfis-theme-sync', theme: t }, window.location.origin === 'null' ? '*' : window.location.origin);
+          }
+        } catch (e) {}
+      }
+
+      iframe.addEventListener('load', enviarTema);
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(enviarTema);
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
+    })();
+  </script>
+</body>
+</html>

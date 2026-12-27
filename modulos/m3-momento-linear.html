@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M3 — Momento Linear, Conservação & Colisões • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M3 — Momento Linear, Conservação & Colisões • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m3-momento-linear.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M3 • Momento Linear</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mru&amp;origem=modulos/m3-momento-linear.html&amp;origemNome=M3" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M3 — Momento Linear, Conservação & Colisões</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Quantidade de movimento p = mv, conservação em sistemas isolados, colisões elásticas, inelásticas e coeficiente de restituição e (Awano Cap. 3.1, 3.4 • Aula #4).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Definição</span>
+              <h2 class="card-title">Momento Linear (p = m·v)</h2>
+              <p class="text-sec">O momento linear (quantidade de movimento) mede a 'dificuldade dinâmica' de alterar o movimento de um corpo, combinando sua massa e sua velocidade vetorial.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\vec{p} = m\vec{v} \qquad [\text{kg}\cdot\text{m/s} = \text{N}\cdot\text{s}]$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Atenção: $\vec{p}$ é <strong>vetorial</strong> — dois corpos de mesma massa em sentidos opostos têm momentos que se cancelam!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um carro de $1{,}7\,\text{t}$ trafega a $120\,\text{km/h}$ (Lista Ex. 1). Qual seu momento?</strong><br/>$p = 1700 \times 33{,}33 = \mathbf{5{,}67 \times 10^4\,\text{kg}\cdot\text{m/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vetor momento linear p = m v"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="30" y1="142" x2="350" y2="142" stroke="#334155" stroke-width="2"/><g class="svg-step on" data-step="0"><rect x="70" y="92" width="54" height="46" rx="6" fill="#9A3412"/><text x="97" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">m</text></g><g class="svg-step dim" data-step="1"><line x1="124" y1="106" x2="210" y2="106" stroke="#D97706" stroke-width="3"/><polygon points="220,106 207,100 207,112" fill="#D97706"/><text x="172" y="94" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="800" fill="#B45309">v</text></g><g class="svg-step dim" data-step="2"><line x1="70" y1="62" x2="292" y2="62" stroke="#15803D" stroke-width="3.6"/><polygon points="304,62 289,55 289,69" fill="#15803D"/><text x="186" y="48" text-anchor="middle" font-size="12" font-style="italic" font-weight="900" fill="#15803D">p = m · v  [kg·m/s]</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-s1">Massa inercial $m$ em $\text{kg}$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m3-s1">Massa (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Mesma direção e sentido do vetor velocidade</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Conservação</span>
+              <h2 class="card-title">Princípio da Conservação do Momento</h2>
+              <p class="text-sec">Quando a força resultante <strong>externa</strong> é nula (ou desprezível durante um choque curto), as forças internas formam pares ação–reação que se cancelam, conservando $\vec{p}_{\text{total}}$.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\sum m_i \vec{v}_{i,\text{antes}} = \sum m_i \vec{v}_{i,\text{depois}}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Vale para <strong>todas</strong> as colisões (elásticas, inelásticas e explosões)!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Carro de $420\,\text{kg}$ ($1{,}8\,\text{m/s}$) engata em módulo de $280\,\text{kg}$ parado. Ache $v_f$.</strong><br/>$v_f = \frac{420\times 1{,}8}{700} = \mathbf{1{,}08\,\text{m/s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colisão 1D antes e depois com conservação de p"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="30" y1="90" x2="350" y2="90" stroke="#CBD5E1" stroke-width="1.6"/><line x1="30" y1="168" x2="350" y2="168" stroke="#334155" stroke-width="2"/><text x="36" y="34" font-size="10" font-weight="800" fill="#475569">ANTES</text><text x="36" y="114" font-size="10" font-weight="800" fill="#475569">DEPOIS</text><g class="svg-step on" data-step="0"><rect x="74" y="52" width="42" height="36" rx="5" fill="#9A3412"/><text x="95" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">A</text><line x1="116" y1="70" x2="162" y2="70" stroke="#9A3412" stroke-width="2.6"/><polygon points="170,70 160,65 160,75" fill="#9A3412"/><rect x="242" y="56" width="38" height="32" rx="5" fill="#D97706"/><text x="261" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">B</text><line x1="242" y1="72" x2="206" y2="72" stroke="#D97706" stroke-width="2.6"/><polygon points="198,72 208,67 208,77" fill="#D97706"/></g><g class="svg-step dim" data-step="1"><polygon points="190,46 198,64 214,68 198,74 190,90 182,74 166,68 182,64" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/></g><g class="svg-step dim" data-step="2"><rect x="136" y="130" width="42" height="36" rx="5" fill="#9A3412"/><text x="157" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">A</text><rect x="180" y="134" width="38" height="32" rx="5" fill="#D97706"/><text x="199" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">B</text><line x1="218" y1="150" x2="278" y2="150" stroke="#15803D" stroke-width="2.8"/><polygon points="286,150 276,145 276,155" fill="#15803D"/></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-s2">Antes: $p_i = m_A v_{A1} + m_B v_{B1}$ (com sinais!)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m3-s2">Antes (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Forças internas não alteram o momento total</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Restituição</span>
+              <h2 class="card-title">Coeficiente de Restituição (e)</h2>
+              <p class="text-sec">O coeficiente $e$ mede o quanto a energia mecânica é recuperada no choque, sendo a razão entre a velocidade relativa de afastamento e a de aproximação.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$e = \frac{v_{B2} - v_{A2}}{v_{A1} - v_{B1}} \in [0, 1]$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">$e=1$: elástica (0% perda de K) • $0<e<1$: inelástica • $e=0$: perf. inelástica (grudam).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Uma bola cai de $2\,\text{m}$ e retorna a $1{,}28\,\text{m}$. Qual é $e$?</strong><br/>$e = \sqrt{1{,}28/2} = \mathbf{0{,}80}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escala do coeficiente de restituição e de 0 a 1"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="56" y1="110" x2="324" y2="110" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/><g class="svg-step on" data-step="0"><circle cx="56" cy="110" r="14" fill="#DC2626"/><text x="56" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#FFF">0</text><text x="72" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DC2626">Perf. inelástica</text><text x="72" y="162" text-anchor="middle" font-size="9" fill="#64748B">(grudam)</text></g><g class="svg-step dim" data-step="1"><circle cx="190" cy="110" r="14" fill="#D97706"/><text x="190" y="114" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFF">0,5</text><text x="190" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">Parcialmente inelástica</text></g><g class="svg-step dim" data-step="2"><circle cx="324" cy="110" r="14" fill="#15803D"/><text x="324" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#FFF">1</text><text x="314" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803D">Elástica</text><text x="314" y="162" text-anchor="middle" font-size="9" fill="#64748B">(K conservada)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-s3">$e = 0$: corpos movem-se unidos ($v_{A2} = v_{B2}$)</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m3-s3">e = 0 (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Classificação completa pelo coeficiente e (Awano Cap. 3.4.3)</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Energia</span>
+              <h2 class="card-title">Balanço de Energia Cinética nas Colisões</h2>
+              <p class="text-sec">Enquanto $\vec{p}$ sempre se conserva em sistemas isolados, a energia cinética $K = \frac{1}{2}mv^2$ geralmente <strong>diminui</strong>, convertendo-se em deformação, calor e som.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\Delta K = K_f - K_i \le 0 \qquad (\Delta K = 0 \iff e = 1)$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">A perda máxima possível de $K$ ocorre na colisão perfeitamente inelástica ($e=0$).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>No engate $420\,\text{kg}$ ($1{,}8\,\text{m/s}$) + $280\,\text{kg}$ ($0$), quanta energia dissipou?</strong><br/>$K_i=680{,}4\,\text{J}$, $K_f=408{,}2\,\text{J} \implies$ dissipou $\mathbf{272{,}2\,\text{J}\;(40\%)}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m3-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m3-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Barras de Energia Cinética K antes e depois"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><text x="40" y="54" font-size="11" font-weight="800" fill="#334155">K antes</text><g class="svg-step on" data-step="0"><rect x="108" y="38" width="236" height="26" rx="5" fill="#15803D"/><text x="226" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">100%</text></g><text x="40" y="108" font-size="11" font-weight="800" fill="#334155">K depois</text><g class="svg-step dim" data-step="1"><rect x="108" y="92" width="142" height="26" rx="5" fill="#9A3412"/><text x="179" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF">60% (mecânica)</text></g><g class="svg-step dim" data-step="2"><rect x="252" y="92" width="92" height="26" rx="5" fill="#FECACA" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,2"/><text x="298" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">40% calor</text><text x="190" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">Momento p: 100% conservado em ambos os casos!</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m3-s4">Antes: $K_i = \frac{1}{2}m_A v_{A1}^2 + \frac{1}{2}m_B v_{B1}^2$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m3-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m3-s4">Antes (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Energia não desaparece: transforma-se</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual de Momento Linear &amp; Colisões (p, e, K)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Antes de resolver qualquer colisão ou recuo, confirme o eixo e o regime de restituição:</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m3&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Momento Vetorial</h3>
+              <p><code>p = m·v</code> (<code>kg·m/s = N·s</code>) carrega sinal! Inversão de <code>+v</code> para <code>−v</code> gera <code>Δp = −2mv</code> (nunca zero!).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Conservação de p</h3>
+              <p>Válida se <code>ΣF<sub>ext</sub> ≈ 0</code> durante o choque: <code>m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</code>. Com pino externo, <code>p</code> NÃO conserva!</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Coeficiente e (0 ≤ e ≤ 1)</h3>
+              <p>Segunda equação 1D: <code>v₂' − v₁' = e·(v₁ − v₂)</code> (afastamento = e × aproximação). No rebote no chão, <code>h₁ = e²·h₀</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Balanço de Energia</h3>
+              <p><code>p</code> conserva mesmo em engate plástico (<code>e=0</code>), mas <code>K</code> cai em <code>|ΔK| = ½μ(v₁−v₂)²(1−e²)</code> — vira deformação, calor e som.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M3"><button type="button" class="lab-sel-btn ativo" data-lab-id="col1d"><strong class="lab-sel-tit">1. Colisão 1D</strong><span class="lab-sel-sub">Coeficiente $e$</span></button><button type="button" class="lab-sel-btn" data-lab-id="rebote"><strong class="lab-sel-tit">2. Rebotes</strong><span class="lab-sel-sub">$h_n = e^{2n}h_0$</span></button><button type="button" class="lab-sel-btn" data-lab-id="engate"><strong class="lab-sel-tit">3. Engate</strong><span class="lab-sel-sub">SP1 • Aula #4</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="col1d"><div class="lab-toolbar"><div class="lab-mode-group"><button type="button" id="m3-b1-play" class="btn btn-primary btn-sm">▶ Colidir</button></div></div><div class="lab-canvas-interactive"><canvas id="cv-m3-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m_A$</span><input id="m3-b1-m1" type="range" min="1" max="10" step="0.5" value="4" aria-label="$m_A$" /><span class="lab-slider-val" id="m3-b1-m1-v">4 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_{A1}$</span><input id="m3-b1-v1" type="range" min="-10" max="12" step="0.5" value="6" aria-label="$v_{A1}$" /><span class="lab-slider-val" id="m3-b1-v1-v">6,0 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$m_B$</span><input id="m3-b1-m2" type="range" min="1" max="10" step="0.5" value="2" aria-label="$m_B$" /><span class="lab-slider-val" id="m3-b1-m2-v">2 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_{B1}$</span><input id="m3-b1-v2" type="range" min="-10" max="10" step="0.5" value="-2" aria-label="$v_{B1}$" /><span class="lab-slider-val" id="m3-b1-v2-v">-2,0 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$e$</span><input id="m3-b1-e" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="$e$" /><span class="lab-slider-val" id="m3-b1-e-v">0,50</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v_{A2}$</span><span class="lab-kpi-val" id="k-m3-v1f">2,00 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$v_{B2}$</span><span class="lab-kpi-val" id="k-m3-v2f">6,00 m/s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Perda de $K$</span><span class="lab-kpi-val" id="k-m3-perda">37,5%</span><span class="lab-kpi-sub">p conservado!</span></div></div></div><div class="lab-hero-stage" data-lab-pane="rebote" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m3-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$h_0$</span><input id="m3-b2-h0" type="range" min="1" max="10" step="0.5" value="4" aria-label="$h_0$" /><span class="lab-slider-val" id="m3-b2-h0-v">4,0 m</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$e$</span><input id="m3-b2-e" type="range" min="0.3" max="0.98" step="0.02" value="0.8" aria-label="$e$" /><span class="lab-slider-val" id="m3-b2-e-v">0,80</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$h_1$ (1º)</span><span class="lab-kpi-val" id="k-m3-h1">2,56 m</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$h_3$ (3º)</span><span class="lab-kpi-val" id="k-m3-h3">1,05 m</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Retenção $K$</span><span class="lab-kpi-val" id="k-m3-ret">64,0%</span><span class="lab-kpi-sub">por quique</span></div></div></div><div class="lab-hero-stage" data-lab-pane="engate" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m3-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m_A$</span><input id="m3-b3-ma" type="range" min="100" max="800" step="20" value="420" aria-label="$m_A$" /><span class="lab-slider-val" id="m3-b3-ma-v">420 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_A$</span><input id="m3-b3-va" type="range" min="0.5" max="5" step="0.1" value="1.8" aria-label="$v_A$" /><span class="lab-slider-val" id="m3-b3-va-v">1,8 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$m_B$</span><input id="m3-b3-mb" type="range" min="100" max="800" step="20" value="280" aria-label="$m_B$" /><span class="lab-slider-val" id="m3-b3-mb-v">280 kg</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">$v_f$ comum</span><span class="lab-kpi-val" id="k-m3-vf">1,08 m/s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$\Delta K$</span><span class="lab-kpi-val" id="k-m3-dk">-272,2 J</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Dissipada</span><span class="lab-kpi-val" id="k-m3-pct">40,0%</span><span class="lab-kpi-sub">e = 0</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Engate de Carga Industrial & Perícia</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Analise o carro industrial de $420\,\text{kg}$ acoplando-se ao módulo de $280\,\text{kg}$ (Aula #4) e reconstrua a colisão frontal da Lista de Colisões.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M3", "titulo": "Momento Linear, Conservação & Colisões", "resumo": "Quantidade de movimento p = mv, conservação em sistemas isolados, colisões elásticas, inelásticas e coeficiente de restituição e (Awano Cap. 3.1, 3.4 • Aula #4).", "equacoes": ["p = m·v", "Σp_i = Σp_f", "e = (v_B2 − v_A2)/(v_A1 − v_B1)", "K = ½mv²"], "topicos": ["Momento Linear", "Conservação", "Colisões 1D", "Restituição e"]};
+    window.CDIN_ANIMS_M3 = {"m3-s1": [{"latex": "Massa inercial $m$ em $\\text{kg}$", "ind": "Massa"}, {"latex": "Velocidade vetorial $\\vec{v}$ (direção e sentido importam!)", "ind": "Velocidade"}, {"latex": "Momento linear: $\\vec{p} = m\\vec{v}$ paralelo a $\\vec{v}$", "ind": "Vetor p"}], "m3-s2": [{"latex": "Antes: $p_i = m_A v_{A1} + m_B v_{B1}$ (com sinais!)", "ind": "Antes"}, {"latex": "Forças internas são par ação–reação: $\\sum F_{\\text{int}} = 0$", "ind": "Choque"}, {"latex": "Depois: $p_f = p_i$ vale para <strong>qualquer</strong> colisão isolada", "ind": "Depois"}], "m3-s3": [{"latex": "$e = 0$: corpos movem-se unidos ($v_{A2} = v_{B2}$)", "ind": "e = 0"}, {"latex": "$0 < e < 1$: choque real com dissipação parcial", "ind": "Real"}, {"latex": "$e = 1$: choque elástico ideal ($\\Delta K = 0$)", "ind": "e = 1"}], "m3-s4": [{"latex": "Antes: $K_i = \\frac{1}{2}m_A v_{A1}^2 + \\frac{1}{2}m_B v_{B1}^2$", "ind": "Antes"}, {"latex": "Depois ($e<1$): parte de $K$ vira deformação, calor e som", "ind": "Perda"}, {"latex": "Mas $\\sum \\vec{p}$ permanece $100\\%$ inalterado!", "ind": "Invariante"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m3-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m3-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M3_QUESTOES, storageKey: 'cdin_m3_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>

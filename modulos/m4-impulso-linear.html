@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M4 — Teorema do Impulso Linear • CDIN — Central de Dinâmica" />
+  <meta name="theme-color" content="#9A3412" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <title>M4 — Teorema do Impulso Linear • CDIN</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+</head>
+<body data-base="../" data-pagina="modulos/m4-impulso-linear.html" data-aba-inicial="conceito">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice" title="Abrir Índice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CDIN" data-cfis-logo data-logo-h="36"></a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>Unidade 1</span><span>›</span><strong>M4 • Impulso J</strong>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../lab-dados.html?preset=mruv&amp;origem=modulos/m4-impulso-linear.html&amp;origemNome=M4" class="topbar-link"><span class="topbar-link-lbl">Lab de Dados</span></a>
+      <button type="button" class="topbar-link" data-abrir-nova-turma title="Nova Turma — Google Forms &amp; QR Code" style="cursor:pointer;"><span class="topbar-link-lbl">Forms</span></button>
+      <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor" aria-label="Modo Projetor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CDIN">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size:0.96rem;display:block;color:var(--primary);">CDIN — Central de Dinâmica</strong>
+        <span style="font-size:0.76rem;color:var(--text-sec);">Prof. Dr. Pedro Ivo Brasil</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div id="gaveta-lista"></div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header papel-milimetrado">
+        <h1 class="tela-titulo">M4 — Teorema do Impulso Linear</h1>
+        <p class="text-sec" style="margin-top:0.25rem;">Impulso de forças constantes e variáveis, área no gráfico F–t, força média vs. força de pico e projetos de amortecimento (Awano Cap. 3.2–3.3 • Aula #5).</p>
+      </section>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Seções do módulo">
+        <button type="button" class="tab-btn ativo" data-tab="conceito" role="tab">1. Conceito &amp; Síntese</button>
+        <button type="button" class="tab-btn" data-tab="lab" role="tab">2. Laboratório Interativo (3)</button>
+        <button type="button" class="tab-btn" data-tab="bancada" role="tab">3. Bancada &amp; SPs</button>
+        <button type="button" class="tab-btn" data-tab="pratica" role="tab">4. Exercícios &amp; Prática</button>
+      </nav>
+
+      <!-- ABA 1: CONCEITO & SÍNTESE (4 SLIDES ANIMADOS COM LATEX) -->
+      <section class="tab-panel ativo" data-panel="conceito">
+        <!-- SLIDE 1 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 1 de 4 • Teorema do Impulso</span>
+              <h2 class="card-title">Impulso = Variação do Momento</h2>
+              <p class="text-sec">Integrando a 2ª Lei de Newton ($F = dp/dt$) no tempo obtemos o <strong>Teorema do Impulso</strong>: o impulso resultante mede exatamente o quanto o momento linear varia.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$\vec{J} = \int_{t_1}^{t_2} \vec{F}(t)\,dt = \Delta\vec{p} = m\vec{v}_f - m\vec{v}_i$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Unidade: $\text{N}\cdot\text{s} = \text{kg}\cdot\text{m/s}$ (exatamente a mesma dimensão de $p$!).</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Uma caixa de $12\,\text{kg}$ a $4{,}5\,\text{m/s}$ para em $0{,}18\,\text{s}$. Ache $J$ e $F_m$.</strong><br/>$J = -54\,\text{N}\cdot\text{s}$ e $F_m = -54/0{,}18 = \mathbf{-300\,\text{N}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t1"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-s1" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Força no tempo gerando impulso e variação de p"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">F</text><g class="svg-step on" data-step="0"><rect x="92" y="72" width="186" height="90" fill="rgba(154,52,18,0.16)" stroke="#9A3412" stroke-width="2.4"/><text x="185" y="122" text-anchor="middle" font-size="12" font-weight="900" fill="#9A3412">J = Fₘ · Δt</text></g><g class="svg-step dim" data-step="1"><line x1="92" y1="162" x2="278" y2="162" stroke="#D97706" stroke-width="4"/><text x="185" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">Δt = t₂ − t₁</text></g><g class="svg-step dim" data-step="2"><text x="185" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">Área = Δp = m(v<tspan baseline-shift="sub" font-size="72%">f</tspan> − v<tspan baseline-shift="sub" font-size="72%">i</tspan>)</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-s1">Força média constante $F_m$ durante o contato</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-s1">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m4-s1">Força (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Útil quando a força atua em intervalos muito curtos</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 2 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 2 de 4 • Gráfico F–t</span>
+              <h2 class="card-title">Força Variável: Área e Integração</h2>
+              <p class="text-sec">Quando a força varia no tempo, o impulso é a <strong>área sob o gráfico $F\text{–}t$</strong>. Força positiva gera impulso positivo; força negativa opõe-se ao movimento.</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$J = \text{Área}(F\text{–}t) = \int_{t_1}^{t_2} F(t)\,dt$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Em pulsos triangulares, $F_{\text{pico}} = 2\,F_{\text{média}}$!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Uma força $F(t) = 6t^2 + 4$ atua de $0$ a $3\,\text{s}$. Qual é $J$?</strong><br/>$J = [2t^3 + 4t]_0^3 = 54 + 12 = \mathbf{66\,\text{N}\cdot\text{s}}$.</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t2"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-s2" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pulso triangular F(t) mostrando F_pico = 2 F_média"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">F</text><g class="svg-step on" data-step="0"><polygon points="74,162 192,40 310,162" fill="rgba(154,52,18,0.18)" stroke="#9A3412" stroke-width="2.8"/></g><g class="svg-step dim" data-step="1"><line x1="74" y1="101" x2="310" y2="101" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6,4"/><text x="314" y="104" font-size="10" font-weight="800" fill="#B45309">Fₘ</text></g><g class="svg-step dim" data-step="2"><circle cx="192" cy="40" r="5.5" fill="#DC2626"/><text x="220" y="38" font-size="10.5" font-weight="800" fill="#DC2626">F<tspan baseline-shift="sub" font-size="72%">pico</tspan> = 2·Fₘ</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-s2">Área do pulso triangular: $J = \frac{1}{2} F_{\text{pico}} \Delta t$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-s2">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m4-s2">Área (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">O pico real pode ser o dobro da força média estimada</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 3 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 3 de 4 • Rebote</span>
+              <h2 class="card-title">Por que o Rebote Dobra o Impulso?</h2>
+              <p class="text-sec">Quando um corpo bate e <strong>inverte o sentido</strong>, a variação vetorial da velocidade é a <em>soma</em> dos módulos ($|-v_f - v_i|$), quase dobrando a força recebida pelo anteparo!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$J = m\big((-v) - (+v)\big) = -2mv$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Adote sempre sinais explícitos ($+$ e $-$) na subtração $v_f - v_i$.</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Bola de $0{,}5\,\text{kg}$ chega a $+20\,\text{m/s}$ e volta a $-15\,\text{m/s}$. Ache $|J|$.</strong><br/>$|J| = 0{,}5|-15 - 20| = \mathbf{17{,}5\,\text{N}\cdot\text{s}}$ (contra $10$ se parasse).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t3"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-s3" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rebote em parede rígida dobrando a variação de momento"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><rect x="308" y="30" width="24" height="148" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><g class="svg-step on" data-step="0"><circle cx="120" cy="76" r="14" fill="#9A3412"/><line x1="138" y1="76" x2="278" y2="76" stroke="#9A3412" stroke-width="2.8"/><polygon points="288,76 276,70 276,82" fill="#9A3412"/><text x="208" y="62" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#9A3412">+mv</text></g><g class="svg-step dim" data-step="1"><circle cx="294" cy="110" r="14" fill="#D97706"/><polygon points="274,104 282,110 274,116" fill="#DC2626"/></g><g class="svg-step dim" data-step="2"><circle cx="120" cy="144" r="14" fill="#15803D"/><line x1="278" y1="144" x2="146" y2="144" stroke="#15803D" stroke-width="2.8"/><polygon points="136,144 148,138 148,150" fill="#15803D"/><text x="208" y="132" text-anchor="middle" font-size="11" font-style="italic" font-weight="800" fill="#15803D">−mv ⇒ |Δp| = 2mv</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-s3">Chegada: $p_i = +mv$</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-s3">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m4-s3">Ida (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Inverter o sentido custa o dobro de impulso que parar</figcaption>
+            </figure>
+          </div>
+        </article>
+        <!-- SLIDE 4 -->
+        <article class="card conceito-slide">
+          <div class="conceito-grid">
+            <div class="conceito-texto">
+              <span class="kicker">Tópico 4 de 4 • Engenharia</span>
+              <h2 class="card-title">Aumentar Δt Salva Vidas e Estruturas</h2>
+              <p class="text-sec">Para frear a mesma massa da mesma velocidade, o impulso $J = \Delta p$ é <strong>fixo</strong>. O segredo do airbag, do capacete e das molas é estender $\Delta t$ para derrubar $F_m$!</p>
+              <div class="latex-block" style="margin:0.55rem 0;">$$F_m = \frac{\Delta p}{\Delta t} \;\propto\; \frac{1}{\Delta t}$$</div>
+              <div class="callout callout-primary" style="margin-top:0.35rem;">Dobrar o tempo de contato corta a força média exatamente pela metade!</div>
+              <details class="passos-deducao" style="margin-top:0.55rem;">
+                <summary>Exemplo rápido &amp; aplicação</summary>
+                <div class="passos-deducao-corpo"><p><strong>Um passageiro ($70\,\text{kg}$, $15\,\text{m/s}$) passa de $0{,}02\,\text{s}$ para $0{,}12\,\text{s}$ com airbag.</strong><br/>$F_m$ cai de $52{,}5\,\text{kN}$ para $\mathbf{8{,}75\,\text{kN}}$ (6× menor!).</p></div>
+              </details>
+              <div class="exdes-box" data-exdes="m4-t4"></div>
+            </div>
+            <figure class="conceito-ilustra animavel" data-anim="m4-s4" title="Clique para avançar as etapas">
+              <svg viewBox="0 0 380 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação de impacto com e sem airbag"><rect x="4" y="4" width="372" height="200" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/><line x1="48" y1="162" x2="344" y2="162" stroke="#334155" stroke-width="1.8"/><polygon points="350,162 341,158 341,166" fill="#334155"/><line x1="48" y1="162" x2="48" y2="28" stroke="#334155" stroke-width="1.8"/><polygon points="48,22 44,31 52,31" fill="#334155"/><text x="346" y="177" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">t</text><text x="41" y="32" text-anchor="end" font-size="10.5" font-style="italic" font-weight="700" fill="#1E293B">F</text><g class="svg-step on" data-step="0"><polygon points="62,162 84,38 106,162" fill="rgba(220,38,38,0.28)" stroke="#DC2626" stroke-width="2.6"/><text x="116" y="48" font-size="10" font-weight="800" fill="#DC2626">sem airbag (Δt curto)</text></g><g class="svg-step dim" data-step="1"><polygon points="62,162 198,128 334,162" fill="rgba(21,128,61,0.24)" stroke="#15803D" stroke-width="2.6"/><text x="220" y="118" font-size="10" font-weight="800" fill="#15803D">com airbag (Δt longo)</text></g><g class="svg-step dim" data-step="2"><text x="196" y="186" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">Mesma área J = |Δp| → força 6× menor!</text></g></svg>
+              <div class="ilustra-latex-badge" id="ltx-m4-s4">Contato rígido ($\Delta t$ curto): pico de força extremo</div>
+              <div class="ilustra-ctrl">
+                <button type="button" class="btn-ilustra" data-anim-step="m4-s4">▶ Próxima etapa</button>
+                <span class="ilustra-passo-ind" id="ind-m4-s4">Sem airbag (1/3)</span>
+              </div>
+              <figcaption class="conceito-ilustra-cap">Curva larga e baixa tem a mesma área J da curva estreita e alta</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- QUADRO-SÍNTESE VISUAL INTEGRADO (visível fora e como Slide 5 no modo projetor) -->
+        <article class="card m2-sintese-card conceito-sintese-slide">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <span class="kicker">Mapa Mental &amp; Checklist de Coerência Física</span>
+              <h2 class="card-title">Síntese Visual do Teorema do Impulso Linear (J = Δp)</h2>
+              <p class="text-sec" style="font-size:0.9rem;">Identifique rapidamente se o problema pede Impulso (tempo) ou Trabalho–Energia (espaço):</p>
+            </div>
+            <a class="btn btn-primary btn-sm btn-sm-sintese-cta" href="../saiba-mais.html?mod=m4&amp;slide=5">Abrir Guia Expandido (Saiba Mais) →</a>
+          </div>
+          <div class="m2-sintese-grid">
+            <div class="m2-sintese-item">
+              <h3>1. Força × Tempo → Impulso</h3>
+              <p><code>m·v<sub>i</sub> + ∫F(t)dt = m·v<sub>f</sub></code>. Use sempre que o problema ligar força, <strong>tempo</strong> e velocidade (<code>1 kN·1 ms = 1 N·s</code>).</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>2. Área com Sinal em F–t</h3>
+              <p>Acima do eixo soma (+); abaixo subtrai (−). Retângulo: <code>FΔt</code>; triângulo: <code>½F<sub>p</sub>Δt</code>; meia-senoide: <code>(2/π)F<sub>p</sub>Δt</code>.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>3. Efeito do Rebote</h3>
+              <p>Parar (<code>e = 0</code>): <code>|J| = mv₀</code>. Rebater (<code>e = 1</code>): <code>|J| = 2mv₀</code>! Geral: <code>|J| = mv₀(1 + e)</code> — base das turbinas Pelton.</p>
+            </div>
+            <div class="m2-sintese-item">
+              <h3>4. Aumentar Δt Salva Vidas</h3>
+              <p>Com <code>Δp</code> fixo, <code>F<sub>méd</sub> = Δp / Δt</code>. Airbag, capacete e zonas deformáveis <strong>mantêm a área</strong> e esticam <code>Δt</code> para derrubar <code>F<sub>pico</sub></code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABA 2: LABORATÓRIO INTERATIVO (3 BANCADAS VIRTUAL HiDPI) -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="lab-selector-bar" role="tablist" aria-label="Bancadas virtuais do M4"><button type="button" class="lab-sel-btn ativo" data-lab-id="pulso"><strong class="lab-sel-tit">1. Pulso $F(t)$</strong><span class="lab-sel-sub">Ret./Tri./Seno</span></button><button type="button" class="lab-sel-btn" data-lab-id="airbag"><strong class="lab-sel-tit">2. Airbag</strong><span class="lab-sel-sub">Comparativo</span></button><button type="button" class="lab-sel-btn" data-lab-id="parede"><strong class="lab-sel-tit">3. Rebote</strong><span class="lab-sel-sub">Parede rígida</span></button></div>
+        <div class="card"><div class="lab-hero-stage" data-lab-pane="pulso"><div class="lab-toolbar"><div class="lab-mode-group"><select id="m4-b1-forma" class="lab-select"><option value="tri">Triangular (2×Fm)</option><option value="sen">Meio-senoide (π/2×Fm)</option><option value="ret">Retangular (1×Fm)</option></select></div></div><div class="lab-canvas-interactive"><canvas id="cv-m4-b1" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m$</span><input id="m4-b1-m" type="range" min="1" max="40" step="1" value="12" aria-label="$m$" /><span class="lab-slider-val" id="m4-b1-m-v">12 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_i$</span><input id="m4-b1-vi" type="range" min="-15" max="25" step="0.5" value="4.5" aria-label="$v_i$" /><span class="lab-slider-val" id="m4-b1-vi-v">4,5 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_f$</span><input id="m4-b1-vf" type="range" min="-15" max="15" step="0.5" value="0" aria-label="$v_f$" /><span class="lab-slider-val" id="m4-b1-vf-v">0,0 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\Delta t$</span><input id="m4-b1-dt" type="range" min="0.05" max="1.0" step="0.01" value="0.18" aria-label="$\Delta t$" /><span class="lab-slider-val" id="m4-b1-dt-v">0,18 s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Impulso $J$</span><span class="lab-kpi-val" id="k-m4-j">54,0 N·s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">$F_{\text{média}}$</span><span class="lab-kpi-val" id="k-m4-fm">300 N</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$F_{\text{pico}}$</span><span class="lab-kpi-val" id="k-m4-fp">600 N</span><span class="lab-kpi-sub">Área F–t</span></div></div></div><div class="lab-hero-stage" data-lab-pane="airbag" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m4-b2" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">Velocidade</span><input id="m4-b2-v" type="range" min="20" max="100" step="2" value="54" aria-label="Velocidade" /><span class="lab-slider-val" id="m4-b2-v-v">54 km/h</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$\Delta t$ airbag</span><input id="m4-b2-dt" type="range" min="0.04" max="0.3" step="0.01" value="0.12" aria-label="$\Delta t$ airbag" /><span class="lab-slider-val" id="m4-b2-dt-v">0,12 s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Sem airbag</span><span class="lab-kpi-val" id="k-m4-fr">52,5 kN</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Com airbag</span><span class="lab-kpi-val" id="k-m4-fa">8,8 kN</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">Redução</span><span class="lab-kpi-val" id="k-m4-red">6,0× menor!</span><span class="lab-kpi-sub">Segurança</span></div></div></div><div class="lab-hero-stage" data-lab-pane="parede" style="display:none;"><div class="lab-canvas-interactive"><canvas id="cv-m4-b3" width="960" height="400"></canvas></div><div class="lab-slider-bar" style="flex-wrap:wrap;gap:0.85rem;"><div class="lab-slider-item"><span class="lab-slider-lbl">$m$</span><input id="m4-b3-m" type="range" min="0.1" max="2" step="0.05" value="0.5" aria-label="$m$" /><span class="lab-slider-val" id="m4-b3-m-v">0,50 kg</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_i$</span><input id="m4-b3-vi" type="range" min="5" max="35" step="1" value="20" aria-label="$v_i$" /><span class="lab-slider-val" id="m4-b3-vi-v">20 m/s</span></div><div class="lab-slider-item"><span class="lab-slider-lbl">$v_f$</span><input id="m4-b3-vf" type="range" min="-35" max="0" step="1" value="-15" aria-label="$v_f$" /><span class="lab-slider-val" id="m4-b3-vf-v">-15 m/s</span></div></div><div class="lab-kpi-strip"><div class="lab-kpi"><span class="lab-kpi-lbl">Se parasse</span><span class="lab-kpi-val" id="k-m4-jpar">10,00 N·s</span></div><div class="lab-kpi"><span class="lab-kpi-lbl">Com rebote</span><span class="lab-kpi-val" id="k-m4-jreb">17,50 N·s</span></div><div class="lab-kpi destaque"><span class="lab-kpi-lbl">$F_m$ (20 ms)</span><span class="lab-kpi-val" id="k-m4-freb">875 N</span><span class="lab-kpi-sub">Vetorial!</span></div></div></div></div>
+      </section>
+
+      <!-- ABA 3: BANCADA & SITUAÇÕES-PROBLEMA -->
+      <section class="tab-panel" data-panel="bancada">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <div>
+              <span class="kicker">Atividade Prática • Cronograma Expandido</span>
+              <h2 class="card-title">Situação-Problema • Amortecedor Industrial & Airbag</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-bancada-voltar">← Voltar aos slides</button>
+          </div>
+          <p class="text-sec">Redimensione o tempo de atuação do amortecedor da Aula #5 para manter a força média abaixo de $150\,\text{N}$ e compare impactos com e sem airbag.</p>
+          <div class="callout callout-primary" style="margin-top:0.75rem;">
+            <strong>Roteiro de grupo (4–5 estudantes):</strong> (1) leitura técnica e hipóteses; (2) diagrama/modelagem física; (3) cálculo analítico e validação nas 3 bancadas do Laboratório Interativo; (4) análise crítica de segurança, eficiência e limites do modelo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: EXERCÍCIOS & PRÁTICA -->
+      <section class="tab-panel" data-panel="pratica">
+        <div class="ex-subtabs" role="tablist">
+          <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
+          <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
+          <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (21)</button>
+        </div>
+        <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-aluno" class="ex-subpanel"></div>
+        <div id="ex-panel-sp" class="ex-subpanel"></div>
+        <div id="ex-panel-banco" class="ex-subpanel">
+          <div class="card" style="padding:0.9rem 1.1rem;">
+            <div class="filtro-dificuldade">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-nivel="todos">Todos (21)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="basico">Básico (11)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="intermediario">Intermediário (6)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nivel="desafiador">Desafiador (4)</button>
+              </div>
+              <span class="badge badge-green mono" id="banco-progresso">0 / 21 concluídos</span>
+            </div>
+          </div>
+          <div id="banco-lista" class="grid-2"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+  <footer>CDIN — Central de Dinâmica • <strong>Prof. Dr. Pedro Ivo Brasil</strong></footer>
+
+  <script>
+    window.CFIS_MODULO_CONTEXTO = {"codigo": "M4", "titulo": "Teorema do Impulso Linear", "resumo": "Impulso de forças constantes e variáveis, área no gráfico F–t, força média vs. força de pico e projetos de amortecimento (Awano Cap. 3.2–3.3 • Aula #5).", "equacoes": ["J = ∫F(t) dt", "J = Δp = m(v_f − v_i)", "F_m = Δp / Δt"], "topicos": ["Impulso J", "Área F–t", "Rebote", "Amortecimento"]};
+    window.CDIN_ANIMS_M4 = {"m4-s1": [{"latex": "Força média constante $F_m$ durante o contato", "ind": "Força"}, {"latex": "Intervalo de atuação $\\Delta t = t_2 - t_1$", "ind": "Tempo"}, {"latex": "Teorema: $\\vec{J} = \\int \\vec{F}\\,dt = m\\vec{v}_f - m\\vec{v}_i$", "ind": "Teorema"}], "m4-s2": [{"latex": "Área do pulso triangular: $J = \\frac{1}{2} F_{\\text{pico}} \\Delta t$", "ind": "Área"}, {"latex": "Força média gera o mesmo impulso: $J = F_m \\Delta t$", "ind": "Média"}, {"latex": "Logo $F_{\\text{pico}} = 2 F_m$ (cuidado no dimensionamento!)", "ind": "Pico"}], "m4-s3": [{"latex": "Chegada: $p_i = +mv$", "ind": "Ida"}, {"latex": "Parede exerce impulso negativo no contato", "ind": "Impacto"}, {"latex": "Rebote: $p_f = -mv \\implies J = -2mv$ (dobra o módulo!)", "ind": "Volta"}], "m4-s4": [{"latex": "Contato rígido ($\\Delta t$ curto): pico de força extremo", "ind": "Sem airbag"}, {"latex": "Amortecedor/airbag ($\\Delta t$ longo): pico drasticamente menor", "ind": "Com airbag"}, {"latex": "$F_m = \\dfrac{\\Delta p}{\\Delta t}$: estender $\\Delta t$ salva estruturas e vidas", "ind": "Projeto"}]};
+  </script>
+  <script src="../assets/vendor/katex/katex.min.js"></script>
+  <script src="../assets/vendor/katex/auto-render.min.js"></script>
+  <script src="../dados/config-cfis.js"></script>
+  <script src="../dados/estrutura-fisica.js"></script>
+  <script src="../dados/m4-questoes.js"></script>
+  <script src="../assets/js/cfis-core.js"></script>
+  <script src="../assets/js/cfis-guru.js"></script>
+  <script src="../assets/js/cfis-qrcode.js"></script>
+  <script src="../assets/js/cfis-turmas.js"></script>
+  <script src="../assets/js/cdin-lab-engine.js"></script>
+  <script src="../assets/js/m4-labs.js"></script>
+  <script src="../assets/js/cfis-modulo-pratica.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.CFIS_PRATICA) {
+        window.CFIS_PRATICA.iniciar({ dados: window.M4_QUESTOES, storageKey: 'cdin_m4_banco_v1' });
+      }
+      var btnVoltar = document.getElementById('btn-bancada-voltar');
+      if (btnVoltar) {
+        btnVoltar.addEventListener('click', function () {
+          window.CFIS.selecionarAba('conceito');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="../dados/bancada-atividades.js"></script>
+  <script src="../assets/js/cfis-bancada-atividades.js"></script>
+  <script src="../dados/cdin-bancadas-meta.js"></script>
+  <script src="../dados/cdin-exdes.js"></script>
+  <script src="../assets/js/cdin-lab-extras.js"></script>
+  <script src="../assets/js/cfis-eleicao.js"></script>
+</body>
+</html>
