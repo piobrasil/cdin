@@ -16,3 +16,6 @@ Execute antes de publicar:
 ```bash
 python3 tools/check-cdin.py
 ```
+
+## Pendências em Aberto (incluir ao sugerir implementações ou melhorias)
+- **Integrações `formsWebAppUrl` e `classroomWebAppUrl` (CDIN e CFIS 2):** pendente decidir se serão trazidas/compartilhadas da `CFIS` ou isoladas em proxies próprios (`cfis-forms-gas.gs` / `cfis-classroom-gas.gs`). Estado atual na `CDIN`: `formsWebAppUrl`, `classroomWebAppUrl` e `classroomGoogleClientId` estão vazios (`''`) em `dados/config-cfis.js`. Sempre lembrar o usuário quando perguntar por próximas implementações ou melhorias.

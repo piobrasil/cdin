@@ -1433,6 +1433,9 @@
       if (btnLab) {
         var tit = btnLab.querySelector('.lab-sel-tit');
         var txt = limparTextoDom(tit || btnLab);
+        var modelBtn = document.querySelector('.tab-panel[data-panel="lab"] .lab-hero-stage:not([style*="display:none"]):not([style*="display: none"]) .lab-model-btn.ativo');
+        var modelTxt = modelBtn ? limparTextoDom(modelBtn) : '';
+        if (txt && modelTxt) return txt + ' · ' + modelTxt;
         if (txt) return txt;
       }
     }
@@ -1570,10 +1573,19 @@
   /* =======================================================================
      RESPOSTA LOCAL INTELIGENTE (COBRE M0–M11 E TODAS AS SEÇÕES)
      ======================================================================= */
+  function normalizarTexto(s) {
+    var txt = String(s || '').toLowerCase();
+    try {
+      txt = txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    } catch (e) {}
+    return txt;
+  }
+
   function respostaOffline(pergunta) {
     var ctx = getContexto();
     var pTrim = String(pergunta || '').trim();
     var q = pTrim.toLowerCase();
+    var qn = normalizarTexto(pTrim);
 
     // 1. Se veio diretamente de um chip (ou coincide exatamente com um chip atual)
     if (ultimaRespostaChip[pTrim]) {
@@ -1589,94 +1601,136 @@
     // 2. Procura resposta em qualquer chip do módulo atual (se o aluno digitou parecido)
     var modData = ctx.modKey && BANCO_MODULOS[ctx.modKey];
 
-    // 3. Padrões temáticos de Dinâmica (M0–M11)
-    if (/km\/h|m\/s|rpm|rad\/s|unidade|\bsi\b|convert|milisseg|\bms\b/.test(q)) {
+    // 3. Padrões específicos das 6 Caixas de Redução (M6 — Bancada 4)
+    if (/planetar|epicicloid|willis|\bsol\b.*satelit|satelit.*anel|portador/.test(qn)) {
+      return 'Uma **caixa de redução planetária (epicicloidal)** concentra engrenagens em eixos coaxiais em 4 elementos:\n' +
+        '• **Sol ($S$):** engrenagem central.\n' +
+        '• **Satélites / planetas:** geralmente 3 rodas que giram em torno do próprio eixo e orbitam o Sol.\n' +
+        '• **Portador ($C$):** braço que sustenta os eixos dos satélites.\n' +
+        '• **Anel / coroa interna ($R$):** dentes internos que envolvem o conjunto ($Z_R = Z_S + 2Z_{\\text{sat}}$).\n\n' +
+        '**Como funciona (Equação de Willis):**\n' +
+        '$$\\omega_R Z_R + \\omega_S Z_S = \\omega_C (Z_S + Z_R)$$\n' +
+        'Travando um elemento, você muda na hora a razão $i$ e o sentido:\n' +
+        '• **Anel fixo ($\\omega_R = 0$):** entra no Sol, sai no Portador → **mesmo sentido**, redução $i = 1 + Z_R/Z_S$.\n' +
+        '• **Portador fixo ($\\omega_C = 0$):** entra no Sol, sai no Anel → **sentido oposto**, redução $i = -Z_R/Z_S$.\n' +
+        '• **Sol fixo ($\\omega_S = 0$):** entra no Anel, sai no Portador → **mesmo sentido**, redução $i = 1 + Z_S/Z_R$.\n\n' +
+        '**Por que engenheiros usam tanto?** Carga dividida entre vários satélites (muito torque em pouco volume), eixos perfeitamente alinhados e alto rendimento (~97%) — ideal em câmbios automáticos, turbinas eólicas e robótica! Na bancada **4. Caixas de Redução → Planetário**, teste alternar qual elemento fica fixo.';
+    }
+    if (/sem[\s-]*fim|rosca\s*sem|auto[\s-]*trav/.test(qn)) {
+      return 'O redutor de **rosca sem-fim + coroa** cruza os eixos em **$90^\\circ$** e alcança reduções altíssimas em um único estágio:\n' +
+        '$$i = \\frac{Z_{\\text{coroa}}}{z_{\\text{entradas}}}$$\n' +
+        '• Cada volta completa da rosca avança apenas $z$ dentes da coroa (tipicamente $z = 1$ a $4$).\n' +
+        '• **Vantagem:** pode ser **auto-travante** (a coroa não consegue girar a rosca de volta), ótimo para guinchos e elevadores.\n' +
+        '• **Desvantagem:** maior deslizamento nos dentes → rendimento menor (~50% a 80%). Teste na bancada **4. Caixas de Redução → Rosca Sem-Fim**!';
+    }
+    if (/roda\s*louca|\bidler\b|engrenag.*intermediar/.test(qn)) {
+      return 'Na **caixa com roda louca (idler)**, uma engrenagem intermediária $L$ liga a motora ($1$) à saída ($2$):\n' +
+        '$$i = \\frac{Z_L}{Z_1}\\cdot\\frac{Z_2}{Z_L} = \\frac{Z_2}{Z_1}$$\n' +
+        'O número de dentes $Z_L$ **cancela na razão final**, mas a roda louca faz duas coisas importantes: **mantém entrada e saída no mesmo sentido** e ajuda a vencer a distância entre os eixos!';
+    }
+    if (/redutor.*coaxial|2\s*estag|dois\s*estag|z_a\s*\+\s*z_b/.test(qn)) {
+      return 'O **redutor coaxial de 2 estágios** alinha entrada ($A$) e saída ($D$) no **mesmo eixo geométrico** impondo a condição de distância entre centros:\n' +
+        '$$Z_A + Z_B = Z_C + Z_D$$\n' +
+        'A redução total é $i = \\frac{Z_B}{Z_A}\\cdot\\frac{Z_D}{Z_C}$, e como há **2 pares externos (número par)**, a saída gira no **mesmo sentido** da entrada!';
+    }
+    if (/3\s*estag|tres\s*estag|redu[cç][aã]o|caixa.*redut/.test(qn)) {
+      return 'Uma **caixa de redução** diminui a rotação ($\\omega$) para **multiplicar o torque** ($\\tau_{\\text{saída}} = \\eta\\,i\\,\\tau_{\\text{entrada}}$), mantendo a potência ($P = \\tau\\omega$):\n' +
+        '• **Par simples:** $i = Z_2/Z_1$ (inverte o sentido).\n' +
+        '• **Roda louca (idler):** $i = Z_2/Z_1$ (mantém o sentido).\n' +
+        '• **2 ou 3 estágios:** $i = i_1\\cdot i_2\\cdots$ (par mantém sentido; ímpar inverte).\n' +
+        '• **Rosca sem-fim:** $i = Z_{\\text{coroa}}/z_{\\text{entradas}}$ ($90^\\circ$, pode auto-travar).\n' +
+        '• **Planetário (Willis):** $\\omega_R Z_R + \\omega_S Z_S = \\omega_C(Z_S+Z_R)$ (coaxial, compacto e alto torque).\n\n' +
+        'Qual desses 6 modelos da bancada você quer explorar em detalhe?';
+    }
+
+    // 4. Padrões temáticos de Dinâmica (M0–M11)
+    if (/km\/h|m\/s|rpm|rad\/s|unidade|\bsi\b|convert|milisseg|\bms\b/.test(qn)) {
       return 'Checklist rápido do **Sistema Internacional (SI)**:\n' +
         '• $\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s}$\n' +
         '• $\\text{RPM} \\xrightarrow{\\times 2\\pi/60} \\text{rad/s}$ (e $f = N/60\\,\\text{Hz}$)\n' +
         '• $\\text{cm} \\xrightarrow{\\div 100} \\text{m}$ | $\\text{ms} \\xrightarrow{\\div 1000} \\text{s}$ | diâmetro $\\div 2 =$ raio!\n\n' +
         'Qual grandeza você quer converter agora?';
     }
-    if (/steiner|eixos?\s*paralel|furo|excentr/.test(q)) {
+    if (/steiner|eixos?\s*paralel|furo|excentr/.test(qn)) {
       return 'No **Teorema dos Eixos Paralelos (Steiner)**, lembre da regra de ouro:\n' +
         '$$I = I_{\\text{cm}} + M d^2$$\n' +
         '• Um dos eixos **precisa passar pelo CM** (que é sempre o mínimo!).\n' +
         '• Para furos excêntricos, subtraia $I_{\\text{furo}} = I_{\\text{cm,furo}} + m_{\\text{furo}} d^2$ usando a razão das áreas para achar $m_{\\text{furo}}$.';
     }
-    if (/in[eé]rcia|gira[cç][aã]o|anel|disco|esfera.*maci/.test(q)) {
+    if (/inercia|giracao|anel|disco|esfera.*maci/.test(qn)) {
       return 'Para **Momento de Inércia de Massa** ($I = \\sum mr^2 = \\int r^2\\,dm$):\n' +
         '• Esfera maciça: $\\frac{2}{5}MR^2$ | Disco: $\\frac{1}{2}MR^2$ | Anel: $MR^2$\n' +
         '• Barra: $\\frac{1}{12}ML^2$ (CM) | $\\frac{1}{3}ML^2$ (ponta)\n' +
         '• Raio de giração: $I = Mk^2 \\implies k = \\sqrt{I/M}$.\n\nQual é o eixo de rotação do seu corpo?';
     }
-    if (/impulso.*ang|barra.*pino|exc[eê]ntr|percuss/.test(q)) {
+    if (/impulso.*ang|barra.*pino|excentr|percuss/.test(qn)) {
       return 'No **Impulso Angular** e em **impactos excêntricos em barra com pino**:\n' +
         '$$\\int_{t_1}^{t_2} \\tau(t)\\,dt = \\Delta L = I\\omega_f - I\\omega_i$$\n' +
         'Se há pino, **não** conserve $p$ linear (há reação impulsiva no pino!). Conserve **$L_A$ em torno do pino**: $mv_1 d = I_A\\omega_2 + mv_2 d$, usando $v_{\\text{barra}} = \\omega d$ no coeficiente $e$.';
     }
-    if (/momento\s*ang|conserva.*l|embreagem|patinador|r\s*[x×]\s*p/.test(q)) {
+    if (/momento\s*ang|conserva.*l|embreagem|patinador|r\s*[x×]\s*p/.test(qn)) {
       return 'No **Momento Angular** ($L = I\\omega$ ou $L = mvd_\\perp$):\n' +
         'Se $\\sum\\tau_{\\text{ext}} = 0$, então **$I_i\\omega_i = I_f\\omega_f$**.\n' +
         '• Se $I$ diminui (puxar braços), $\\omega$ aumenta e $K = \\frac{L^2}{2I}$ **aumenta** (trabalho interno).\n' +
         '• Em embreagens, $L$ se conserva mas **há perda térmica** em $K$.';
     }
-    if (/torque|polia.*real|pot[eê]ncia|alavanca|atwood|\bcv\b|\bhp\b/.test(q)) {
+    if (/torque|polia.*real|potencia|alavanca|atwood|\bcv\b|\bhp\b/.test(qn)) {
       return 'Em **Torque & 2ª Lei para Rotação**:\n' +
         '$$\\tau = rF\\sin\\theta, \\qquad \\sum\\tau = I\\alpha, \\qquad P = \\tau\\omega$$\n' +
         '• Se a polia tem massa ($I \\neq 0$), as trações são **diferentes**: $(T_1 - T_2)R = I\\alpha$.\n' +
         '• Para potência em W, converta sempre $\\omega$ para $\\text{rad/s}$!';
     }
-    if (/correia|engrenag|dente|redutor|coaxial|eixo\s*comum|mcuv/.test(q)) {
+    if (/correia|engrenag|dente|redutor|coaxial|eixo\s*comum|mcuv/.test(qn)) {
       return 'Nas **transmissões mecânicas**:\n' +
         '• **Eixo comum:** mesma rotação ($\\omega_1 = \\omega_2$).\n' +
         '• **Correia/corrente/engrenagens na borda:** mesma velocidade tangencial ($\\omega_1 r_1 = \\omega_2 r_2$ ou $\\omega_1/\\omega_2 = N_2/N_1$).\n' +
         'Lembre: engrenagens externas e correia cruzada **invertem** o sentido de giro!';
     }
-    if (/centr[ií]p|tangencial|centr[ií]f|per[ií]odo|frequ[eê]ncia/.test(q)) {
+    if (/centrip|tangencial|centrif|periodo|frequencia/.test(qn)) {
       return 'Na **Cinemática Angular**:\n' +
         '$$\\omega = 2\\pi f = \\frac{2\\pi N_{\\text{rpm}}}{60}, \\quad v = \\omega r, \\quad a_t = \\alpha r, \\quad a_c = \\omega^2 r$$\n' +
         'E a aceleração resultante é $a = \\sqrt{a_t^2 + a_c^2}$. No MCU ($\\alpha = 0$), ainda existe $a_c \\neq 0$!';
     }
-    if (/impulso|airbag|amortec|rebote|for[cç]a\s*m[eé]dia|f\s*[–-]\s*t/.test(q)) {
+    if (/impulso|airbag|amortec|rebote|forca\s*media|f\s*[–-]\s*t/.test(qn)) {
       return 'No **Teorema do Impulso Linear**:\n' +
         '$$\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_m\\Delta t = m(\\vec{v}_f - \\vec{v}_i)$$\n' +
         '• No rebote ($+v \\to -v$), $\\Delta p = -2mv$ (dobra o módulo!).\n' +
         '• Para o mesmo $\\Delta p$, aumentar $\\Delta t$ reduz drasticamente $F_m$.';
     }
-    if (/colis|restitui|el[aá]stic|inel[aá]stic|engate|momento\s*linear/.test(q)) {
+    if (/colis|restitui|elastic|inelastic|engate|momento\s*linear/.test(qn)) {
       return 'Em **Colisões 1D**, fixe um sentido positivo ($+$ direita) e combine:\n' +
         '1. **Momento:** $m_A v_{A1} + m_B v_{B1} = m_A v_{A2} + m_B v_{B2}$\n' +
         '2. **Restituição:** $e = \\frac{v_{B2} - v_{A2}}{v_{A1} - v_{B1}}$ ($e=1$ elástica; $e=0$ grudam).\n' +
         'Só use conservação de $K$ quando $e = 1$!';
     }
-    if (/deriv|integr|cadeia|a\s*ds|v\s*dv|invers[aã]o|dist[aâ]ncia\s*total/.test(q)) {
+    if (/deriv|integr|cadeia|a\s*ds|v\s*dv|inversao|distancia\s*total/.test(qn)) {
       return 'Na **Cinemática por Cálculo (M1)**:\n' +
         '• Derivar ($s\\to v\\to a$): $v = ds/dt$, $a = dv/dt$.\n' +
         '• Integrar ($a\\to v\\to s$): use integral definida para não esquecer $v_0$ e $s_0$.\n' +
         '• Sem tempo ($a(s)$ ou $a(v)$): **$a\\,ds = v\\,dv$**.\n' +
         '• Distância total: ache onde $v(t) = 0$ no intervalo e some $|\\Delta s_k|$!';
     }
-    if (/gr[aá]f|inclina|[aá]rea|concav|tangente|piecewise|por\s*partes/.test(q)) {
+    if (/graf|inclina|area|concav|tangente|piecewise|por\s*partes/.test(qn)) {
       return 'No **Método Gráfico (M2)**, olhe sempre o eixo $y$ primeiro:\n' +
         '• **Descer** ($s\\text{–}t \\to v$, $v\\text{–}t \\to a$): **inclinação** $\\frac{\\Delta y}{\\Delta x}$.\n' +
         '• **Subir** ($a\\text{–}t \\to v$, $v\\text{–}t \\to s$): **área com sinal** (abaixo do eixo entra negativa!).\n' +
         'Em trechos por partes, o valor final de um estágio é o inicial do próximo.';
     }
-    if (/mru|mruv|torricelli|dcl|newton|rampa|frenag|atrito/.test(q)) {
+    if (/mru|mruv|torricelli|dcl|newton|rampa|frenag|atrito/.test(qn)) {
       return 'Revisão rápida de **MRU/MRUV & Newton**:\n' +
         '• $a = 0$: $s = s_0 + vt$.\n' +
         '• $a$ cte: $v = v_0 + at$, $s = s_0 + v_0 t + \\frac{1}{2}at^2$, $v^2 = v_0^2 + 2a\\Delta s$.\n' +
         '• Em rampas, $P_x = mg\\sin\\theta$ e $N = mg\\cos\\theta$ — desenhe sempre o **DCL** antes de aplicar $\\sum F = ma$!';
     }
-    if (/erro|armadilha|cuidado|dica|trav/.test(q) && modData) {
+    if (/erro|armadilha|cuidado|dica|trav/.test(qn) && modData) {
       var chipErro = (modData.chips.pratica && modData.chips.pratica[0]);
       if (chipErro && chipErro.resposta) return chipErro.resposta;
     }
 
-    // 4. Fallback inteligente ancorado no módulo e na seção atuais
+    // 5. Fallback transparente ancorado no módulo e na seção atuais
     if (ctx.ehInicio) {
-      return 'Estou pronto para te guiar em **Dinâmica Aplicada à Engenharia** (M0–M11)!\n\n' +
-        'Me diga qual **módulo** ou **conceito** você quer revisar — ou use um dos botões de sugestão logo abaixo.';
+      return 'Estou no **Tutor Local** (o backend do Gemini ainda não está conectado via `guruWebAppUrl`).\n\n' +
+        'Posso responder sobre os temas centrais de **Dinâmica (M0–M11)** — escolha uma sugestão abaixo ou mencione o conceito (ex.: *caixa planetária*, *Steiner*, *polia real*, *restituição*).';
     }
 
     var eqs = Array.isArray(ctx.equacoes) && ctx.equacoes.length
@@ -1687,8 +1741,9 @@
       : '\n\nMe conte: **(1)** quais dados você já converteu para o SI, **(2)** qual equação pretende aplicar e **(3)** em que passo travou.';
     var secTxt = ctx.secaoRotulo ? (' • *' + ctx.secaoRotulo + '*') : '';
 
-    return 'Estou acompanhando você em **' + formatarTituloCtx(ctx) + '**' + secTxt + '.' + eqs + dica +
-      '\n*(Dica: você também pode clicar nas sugestões abaixo — elas mudam conforme a seção aberta!)*';
+    return 'Não tenho uma resposta pronta no **Tutor Local** para essa pergunta exata — para respostas abertas com IA, é preciso conectar o proxy do Gemini em `guruWebAppUrl` (`dados/config-cfis.js`).\n\n' +
+      'Enquanto isso, em **' + formatarTituloCtx(ctx) + '**' + secTxt + ':' + eqs + dica +
+      '\n*(Dica: clique em **Copiar** no topo para levar o prompt com todo o contexto direto ao Gemini, ou use as sugestões abaixo!)*';
   }
 
   /* =======================================================================
@@ -1892,11 +1947,22 @@
     box.scrollTop = box.scrollHeight;
     setEnviando(true);
 
+    var ctxEnvio = getContexto();
+    var resumoEnvio = String(ctxEnvio.resumo || '');
+    var secEnvio = ctxEnvio.secaoRotulo
+      ? ('Seção ativa: ' + ctxEnvio.secaoRotulo + (ctxEnvio.subcontexto ? ' · ' + ctxEnvio.subcontexto : ''))
+      : '';
+    ctxEnvio.resumo = [
+      'Disciplina: CDIN — Central de Dinâmica (Dinâmica Aplicada à Engenharia).',
+      secEnvio,
+      resumoEnvio
+    ].filter(Boolean).join(' | ');
+
     fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
-        contexto: getContexto(),
+        contexto: ctxEnvio,
         previousInteractionId: prevId,
         historico: histEnvio,
         pergunta: texto
@@ -2039,7 +2105,7 @@
   document.addEventListener('click', function (ev) {
     var alvo = ev.target;
     if (!alvo || typeof alvo.closest !== 'function') return;
-    if (alvo.closest('.lab-sel-btn, .ex-subtab, .slide-nav-btn, #btn-projetor')) {
+    if (alvo.closest('.lab-sel-btn, .lab-model-btn, .ex-subtab, .slide-nav-btn, #btn-projetor')) {
       setTimeout(function () { atualizarContexto(false); }, 30);
     }
   });

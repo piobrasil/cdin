@@ -23,13 +23,14 @@
     // Integrações Google Apps Script desativadas por padrão (Modo Demo/Offline seguro).
     // Preencha com URLs /exec próprias da disciplina quando desejar ativar.
     formsWebAppUrl: '',
-    guruWebAppUrl: '',
+    // Proxy Google Apps Script do Guru (compartilhado com CFIS/CFIS2)
+    guruWebAppUrl: 'https://script.google.com/macros/s/AKfycbyLh-8-83qNqMN_vXTlqo0nN7-umrOZPuSyMqrw0oT47dUKGodCqJly98DzSwnLnxdsQQ/exec',
     classroomWebAppUrl: '',
     classroomGoogleClientId: '',
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cdin")
     senhaProfessorB64: 'Y2Rpbg==',
     // Versão de assets para cache-busting e armazenamento local (isolado via prefixo cdin_)
-    assetVersion: '2026-12-27f',
+    assetVersion: '2026-12-27h',
     storageVersion: 'v1'
   };
 })();
