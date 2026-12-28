@@ -455,6 +455,8 @@
     L.setText('k-m6-w2', L.fmt(w2, 2) + ' rad/s');
     L.setText('k-m6-v', L.fmt(v, 2) + ' m/s');
     L.setText('k-m6-i', L.fmt(b.r2 / b.r1, 2) + ' : 1');
+    L.setEq('cv-m6-b1',
+      'v = \\omega_1 r_1 = \\omega_2 r_2 = ' + L.fmtTex(v, 2) + '\\;\\text{m/s}, \\qquad \\omega_2 = ' + (b.cruzada ? '-' : '+') + '\\omega_1 \\dfrac{r_1}{r_2} = \\mathbf{' + L.fmtTex(b.cruzada ? -Math.abs(w2) : Math.abs(w2), 2) + '\\;\\text{rad/s}} \\qquad (i = ' + L.fmtTex(b.r2 / b.r1, 2) + ':1)');
   }
 
   /* -----------------------------------------------------------------------
@@ -505,6 +507,8 @@
     L.setText('k-m6-g2', L.fmt(w2, 2) + ' rad/s');
     L.setText('k-m6-raz', L.fmt(raz, 2) + ' : 1');
     L.setText('k-m6-tmult', L.fmt(raz, 2) + '× torque');
+    L.setEq('cv-m6-b2',
+      '\\dfrac{\\omega_2}{\\omega_1} = -\\dfrac{Z_1}{Z_2} = -\\dfrac{' + b.n1 + '}{' + b.n2 + '} \\quad\\Longrightarrow\\quad \\omega_2 = \\mathbf{' + L.fmtTex(w2, 2) + '\\;\\text{rad/s}}, \\qquad i = \\mathbf{' + L.fmtTex(raz, 2) + ':1}');
   }
 
   /* -----------------------------------------------------------------------
@@ -742,6 +746,8 @@
     L.setText('k-m6-nmid', L.fmt(nMid, 0) + ' rpm');
     L.setText('k-m6-nout', L.fmt(nOut, 0) + ' rpm');
     L.setText('k-m6-dir', 'mesmo sentido de A (+' + L.fmt(iTot, 1) + '× τ)');
+    L.setEq('cv-m6-b3',
+      'i_{\\text{total}} = i_1 \\cdot i_2 = \\dfrac{Z_B}{Z_A}\\cdot\\dfrac{Z_D}{Z_C} = ' + L.fmtTex(i1, 1) + ' \\cdot ' + L.fmtTex(i2, 1) + ' = \\mathbf{' + L.fmtTex(iTot, 1) + ':1}, \\qquad N_{\\text{out}} = \\dfrac{' + b.nIn + '}{' + L.fmtTex(iTot, 1) + '} = \\mathbf{' + L.fmtTex(nOut, 0) + '\\;\\text{rpm}}');
   }
 
   /* -----------------------------------------------------------------------
@@ -751,7 +757,7 @@
     simples: {
       level: 'Simples',
       app: 'Redutor leve',
-      eq: 'i = Z₂ / Z₁',
+      eq: '$i = \\dfrac{Z_2}{Z_1}$',
       desc: '<strong>Par Simples (1 estágio):</strong> contato externo direto entre pinhão e coroa. Inverte o sentido de giro e multiplica o torque.',
       p1: { lbl: '$Z_1$', min: 10, max: 24, step: 2, val: 14, unit: ' d' },
       p2: { lbl: '$Z_2$', min: 20, max: 60, step: 2, val: 42, unit: ' d' },
@@ -761,7 +767,7 @@
     louca: {
       level: 'Simples',
       app: 'Inversor / sincronismo',
-      eq: 'i = (Z_L/Z₁)·(Z₂/Z_L) = Z₂/Z₁',
+      eq: '$i = \\dfrac{Z_L}{Z_1}\\cdot\\dfrac{Z_2}{Z_L} = \\dfrac{Z_2}{Z_1}$',
       desc: '<strong>Trem com Roda Louca (Idler):</strong> a engrenagem intermediária L mantém entrada e saída no <em>mesmo sentido</em> e cancela na razão total.',
       p1: { lbl: '$Z_1$', min: 10, max: 24, step: 2, val: 14, unit: ' d' },
       p2: { lbl: '$Z_2$', min: 20, max: 52, step: 2, val: 42, unit: ' d' },
@@ -771,7 +777,7 @@
     coaxial: {
       level: 'Médio',
       app: 'Caixa industrial / câmbio',
-      eq: 'i = (Z_B/Z_A)·(Z_D/Z_C) | Z_A+Z_B = Z_C+Z_D',
+      eq: '$i = \\dfrac{Z_B}{Z_A}\\cdot\\dfrac{Z_D}{Z_C},\\;Z_A+Z_B=Z_C+Z_D$',
       desc: '<strong>Redutor Coaxial de 2 Estágios:</strong> eixos de entrada (A) e saída (D) ficam <em>perfeitamente alinhados</em> impondo $Z_A + Z_B = Z_C + Z_D$.',
       p1: { lbl: '$Z_A$', min: 10, max: 20, step: 2, val: 14, unit: ' d' },
       p2: { lbl: '$Z_B$', min: 26, max: 48, step: 2, val: 34, unit: ' d' },
@@ -781,7 +787,7 @@
     tres: {
       level: 'Médio',
       app: 'Esteira / ponte rolante',
-      eq: 'i = i₁ · i₂ · i₃',
+      eq: '$i = i_1 \\cdot i_2 \\cdot i_3$',
       desc: '<strong>Redutor Composto de 3 Estágios:</strong> 3 pares externos em série geram alta redução em volume compacto. Número ímpar de pares ⇒ saída invertida.',
       p1: { lbl: '$i_1$', min: 1.5, max: 4, step: 0.5, val: 2.5, unit: ':1' },
       p2: { lbl: '$i_2$', min: 1.5, max: 4, step: 0.5, val: 3.0, unit: ':1' },
@@ -791,7 +797,7 @@
     semfim: {
       level: 'Complexo',
       app: 'Guincho / elevador',
-      eq: 'i = Z_coroa / Z_entradas',
+      eq: '$i = \\dfrac{Z_{\\text{coroa}}}{z_{\\text{entradas}}}$',
       desc: '<strong>Rosca Sem-Fim + Coroa (90°):</strong> redução extrema em um único estágio com eixos ortogonais. Perde mais energia por atrito, mas pode <em>auto-travar</em>!',
       p1: { lbl: 'Entr. $z$', min: 1, max: 4, step: 1, val: 1, unit: ' entr.' },
       p2: { lbl: '$Z_{\\text{coroa}}$', min: 16, max: 48, step: 2, val: 30, unit: ' d' },
@@ -801,7 +807,7 @@
     planetario: {
       level: 'Complexo',
       app: 'Câmbio auto / robótica',
-      eq: 'ω_R·Z_R + ω_S·Z_S = ω_C·(Z_S+Z_R)',
+      eq: '$\\omega_R Z_R + \\omega_S Z_S = \\omega_C(Z_S + Z_R)$',
       desc: '<strong>Planetário / Epicicloidal (Willis):</strong> Sol central + 3 Satélites + Anel interno. Alterne o elemento fixo (<strong>Anel</strong>, <strong>Portador</strong> ou <strong>Sol</strong>) para mudar razão e sentido!',
       p1: { lbl: '$Z_{\\text{sol}}$', min: 12, max: 24, step: 3, val: 18, unit: ' d' },
       p2: { lbl: '$Z_{\\text{sat}}$', min: 9, max: 18, step: 3, val: 12, unit: ' d' },
@@ -824,7 +830,7 @@
       dTxt.innerHTML = m.desc;
       if (window.CFIS && window.CFIS.renderizarMath) window.CFIS.renderizarMath(dTxt);
     }
-    L.setText('m6-b4-eq', m.eq);
+    L.setHtml('m6-b4-eq', m.eq);
 
     var cfg = function (num, spec) {
       var inp = document.getElementById('m6-b4-p' + num);
@@ -878,6 +884,8 @@
     L.setText('k-m6-b4-eta', 'η total: ' + L.fmt(etaTot * 100, 1) + '%');
     L.setText('k-m6-b4-app', m.app);
     L.setText('k-m6-b4-cplx', 'Complexidade: ' + m.level);
+    L.setEq('cv-m6-b4',
+      'i_{\\text{total}} = \\mathbf{' + L.fmtTex(absI, 2) + ':1}, \\qquad N_{\\text{out}} = \\dfrac{' + st.b4.nIn + '}{' + L.fmtTex(absI, 2) + '} = \\mathbf{' + L.fmtTex(Math.abs(nOut), 1) + '\\;\\text{rpm}}, \\qquad \\dfrac{\\tau_{\\text{out}}}{\\tau_{\\text{in}}} = i\\cdot\\eta^{' + info.stages + '} = \\mathbf{' + L.fmtTex(tau, 2) + '\\times}');
   }
 
   function drawB4() {

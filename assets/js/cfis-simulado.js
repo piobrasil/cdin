@@ -10,7 +10,12 @@
 (function () {
   'use strict';
 
-  var NS = (window.CFIS_CONFIG && String(window.CFIS_CONFIG.sigla || '').toLowerCase().indexOf('ii') >= 0) ? 'cfis2' : 'cfis';
+  var NS = (function () {
+    var sigla = String((window.CFIS_CONFIG && window.CFIS_CONFIG.sigla) || '').toLowerCase();
+    if (sigla.indexOf('cdin') >= 0) return 'cdin';
+    if (sigla.indexOf('ii') >= 0 || sigla.indexOf('2') >= 0) return 'cfis2';
+    return 'cfis';
+  })();
   var CHAVE_HIST = NS + '_simulado_hist_v1';
   var CHAVE_SESSAO = NS + '_simulado_sessao_v1';
   var CHAVE_ERROS = NS + '_simulado_erros_v1';
@@ -24,9 +29,9 @@
   };
 
   var SIMBOLOS = [
-    'Δ', '√', '²', '³', '·', '÷', '±', '≈', '≤', '≥', '→',
-    'θ', 'μ', 'ρ', 'π', 'ω',
-    'm/s', 'm/s²', 'N', 'J', 'W', 'Pa', 'kg'
+    'Δ', '∫', '√', '²', '³', '·', '÷', '±', '≈', '≤', '≥', '→',
+    'θ', 'ω', 'α', 'τ', 'μ', 'π',
+    'm/s', 'm/s²', 'rad', 'rad/s', 'rpm', 'N', 'N·m', 'J', 'W', 'kg·m²'
   ];
 
   var estado = {

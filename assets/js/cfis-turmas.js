@@ -762,7 +762,7 @@
     fetch(urlApp, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ turma: turma, ano: ano, campus: campus, tipo: tipo })
+      body: JSON.stringify({ sigla: (window.CFIS_CONFIG && window.CFIS_CONFIG.sigla) || 'CDIN', turma: turma, ano: ano, campus: campus, tipo: tipo })
     })
       .then(function (r) { return r.json(); })
       .then(function (resp) {

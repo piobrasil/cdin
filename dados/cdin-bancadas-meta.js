@@ -227,7 +227,7 @@
            'A inclinação da tangente fornece $v(t)=-3t^2+24t-24$.',
            'Em $t=4\\,\\text{s}$ ocorre o ponto de inflexão ($a=0$).'],
           [
-            { titulo: 'Salte para pontos notáveis nos <strong>Perfis</strong>', subitens: ['<strong>t = 2 s (∪):</strong> concavidade para cima ($a &gt; 0$, curva acelerando).', '<strong>Inflexão (t=4 s)</strong> e <strong>t = 6 s (∩):</strong> mostram a troca de sinal da aceleração ($a=0$ e $a&lt;0$).'] },
+            { titulo: 'Salte para pontos notáveis nos <strong>Perfis</strong>', subitens: ['<strong>t = 2 s (∪):</strong> concavidade para cima ($a > 0$, curva acelerando).', '<strong>Inflexão (t=4 s)</strong> e <strong>t = 6 s (∩):</strong> mostram a troca de sinal da aceleração ($a=0$ e $a < 0$).'] },
             { titulo: 'Deslize o cursor temporal $t$', subitens: ['Mova o slider <em>Instante $t$</em> e observe a reta tangente girar sobre a cúbica $s(t)$.', 'Confira simultaneamente nos KPIs a <em>Inclinação $v$</em>, a <em>Aceleração $a$</em> e a <em>Concavidade</em>.'] },
             { titulo: 'Pratique no modo <strong>Desafio</strong>', subitens: ['Derive $s(t)$ no instante sorteado, digite $v(t)$ e clique em <strong>Verificar</strong>.', 'Use <strong>Salvar PNG 2×</strong> para salvar o gráfico com a tangente destacada.'] }
           ], 'Não confunda pico ($v=0$) com inflexão ($a=0$)!'),
@@ -292,16 +292,16 @@
         }
       },
       engate: {
-        guia: g('3. Engate Mecânico Industrial (e = 0)', 'SP1 • Aula #4',
+        guia: g('3. Engate Mecânico Industrial (e = 0)', 'Acoplamento perfeitamente inelástico',
           ['Velocidade comum: $v_f = \\dfrac{m_A v_A}{m_A + m_B}$.',
            'Fração dissipada: $\\dfrac{m_B}{m_A + m_B}$.'],
           [
-            { titulo: 'Carregue uma razão de massas nos <strong>Perfis</strong>', subitens: ['<strong>Aula #4 (420/280):</strong> engate industrial de referência ($e=0$).', '<strong>Massas iguais</strong> e <strong>Alvo pesado:</strong> evidenciam o salto na fração de energia dissipada.'] },
+            { titulo: 'Carregue uma razão de massas nos <strong>Perfis</strong>', subitens: ['<strong>Industrial (420/280):</strong> engate industrial de referência ($e=0$).', '<strong>Massas iguais</strong> e <strong>Alvo pesado:</strong> evidenciam o salto na fração de energia dissipada.'] },
             { titulo: 'Varie $m_A$, $v_A$ e $m_B$', subitens: ['Observe nos vetores e barras de energia a transferência de momento linear para o conjunto acoplado.', 'Compare nos KPIs <em>$v_f$ comum</em>, $\\Delta K$ e a porcentagem <em>Dissipada</em>.'] },
             { titulo: 'Valide no modo <strong>Desafio</strong>', subitens: ['Aplique $v_f = m_A v_A/(m_A+m_B)$ e confira o valor em <strong>Verificar</strong>.', 'Use <strong>Salvar PNG 2×</strong> para incluir o balanço de momento e energia no seu caderno.'] }
           ], 'Colisões perfeitamente inelásticas dissipam a fração máxima possível de $K$!'),
         perfis: [
-          { nome: 'Aula #4 (420/280)', vals: { 'm3-b3-ma': 420, 'm3-b3-va': 1.8, 'm3-b3-mb': 280 } },
+          { nome: 'Industrial (420/280)', vals: { 'm3-b3-ma': 420, 'm3-b3-va': 1.8, 'm3-b3-mb': 280 } },
           { nome: 'Massas iguais', vals: { 'm3-b3-ma': 400, 'm3-b3-va': 2.0, 'm3-b3-mb': 400 } },
           { nome: 'Alvo pesado', vals: { 'm3-b3-ma': 200, 'm3-b3-va': 3.0, 'm3-b3-mb': 600 } }
         ],
@@ -321,12 +321,12 @@
           ['$J = \\int F(t)\\,dt = F_m \\Delta t = m(v_f - v_i)$.',
            'Pulso triangular: $F_{\\text{pico}} = 2 F_m$; meio-senoide: $\\frac{\\pi}{2}F_m$.'],
           [
-            { titulo: 'Escolha a forma do pulso e um <strong>Perfil</strong>', subitens: ['No menu suspenso selecione <strong>Triangular (2×Fm)</strong>, <strong>Meio-senoide (π/2×Fm)</strong> ou <strong>Retangular (1×Fm)</strong>.', 'Use <strong>Aula #5 (12 kg)</strong>, <strong>Amortecido (0,36 s)</strong> e <strong>Retangular</strong> para comparar picos mantendo o mesmo impulso.'] },
+            { titulo: 'Escolha a forma do pulso e um <strong>Perfil</strong>', subitens: ['No menu suspenso selecione <strong>Triangular (2×Fm)</strong>, <strong>Meio-senoide (π/2×Fm)</strong> ou <strong>Retangular (1×Fm)</strong>.', 'Use <strong>Padrão (12 kg)</strong>, <strong>Amortecido (0,36 s)</strong> e <strong>Retangular</strong> para comparar picos mantendo o mesmo impulso.'] },
             { titulo: 'Ajuste cinemática e duração do contato', subitens: ['Mova $m$, $v_i$, $v_f$ e $\\Delta t$ observando a área hachurada sob o gráfico $F(t)$.', 'Leia nos KPIs <em>Impulso $J$</em>, $F_{\\text{média}}$ e $F_{\\text{pico}}$ — note como dobrar $\\Delta t$ corta o pico pela metade.'] },
             { titulo: 'Teste no modo <strong>Desafio</strong>', subitens: ['No pulso triangular, ache $F_m = mv_i/\\Delta t$ e multiplique por $2$ para obter $F_{\\text{pico}}$; valide em <strong>Verificar</strong>.', 'Exporte a comparação dos pulsos com <strong>Salvar PNG 2×</strong>.'] }
           ], 'Projetar apenas por $F_m$ subestima o pico estrutural real!'),
         perfis: [
-          { nome: 'Aula #5 (12 kg)', vals: { 'm4-b1-m': 12, 'm4-b1-vi': 4.5, 'm4-b1-vf': 0, 'm4-b1-dt': 0.18, 'm4-b1-forma': 'tri' } },
+          { nome: 'Padrão (12 kg)', vals: { 'm4-b1-m': 12, 'm4-b1-vi': 4.5, 'm4-b1-vf': 0, 'm4-b1-dt': 0.18, 'm4-b1-forma': 'tri' } },
           { nome: 'Amortecido (0,36 s)', vals: { 'm4-b1-m': 12, 'm4-b1-vi': 4.5, 'm4-b1-vf': 0, 'm4-b1-dt': 0.36, 'm4-b1-forma': 'tri' } },
           { nome: 'Retangular', vals: { 'm4-b1-m': 12, 'm4-b1-vi': 4.5, 'm4-b1-vf': 0, 'm4-b1-dt': 0.18, 'm4-b1-forma': 'ret' } }
         ],
@@ -385,7 +385,7 @@
     /* ==================== M5 ==================== */
     m5: {
       centrif: {
-        guia: g('1. Vetores no Movimento Circular', 'SP • Centrífuga de Laboratório (Aula #6)',
+        guia: g('1. Vetores no Movimento Circular', 'Centrífuga de Laboratório',
           ['$v = \\omega r$, $a_t = \\alpha r$ e $a_c = \\omega^2 r$.',
            'Resultante: $|\\vec{a}| = \\sqrt{a_t^2 + a_c^2}$.'],
           [
@@ -426,7 +426,7 @@
         }
       },
       raios: {
-        guia: g('3. Perfil Radial v(r) e a_c(r)', 'Por que as pontas das pás sofrem mais',
+        guia: g('3. Perfil Radial $v(r)$ e $a_c(r)$', 'Por que as pontas das pás sofrem mais',
           ['Com $\\omega$ constante, tanto $v = \\omega r$ quanto $a_c = \\omega^2 r$ crescem linearmente com $r$.'],
           [
             { titulo: 'Compare posições radiais nos <strong>Perfis</strong>', subitens: ['<strong>Razão 2,5×</strong>, <strong>Razão 4×</strong> e <strong>Alta ω:</strong> mostram como pontos externos sofrem esforços centrípetos maiores.'] },
@@ -568,13 +568,13 @@
           ['$I = c M R^2$ e raio de giração $k = \\sqrt{c}\\,R$.',
            'Menor $I$ implica maior $\\alpha = \\tau/I$ e menor energia $K = \\frac{1}{2}I\\omega^2$.'],
           [
-            { titulo: 'Compare distribuições de massa nos <strong>Perfis</strong>', subitens: ['<strong>Padrão (10 kg)</strong>, <strong>Aula #8 (20 kg)</strong> e <strong>Volante pesado:</strong> ilustram como massa e raio escalam $I$.'] },
+            { titulo: 'Compare distribuições de massa nos <strong>Perfis</strong>', subitens: ['<strong>Padrão (10 kg)</strong>, <strong>Ref. (20 kg)</strong> e <strong>Volante pesado:</strong> ilustram como massa e raio escalam $I$.'] },
             { titulo: 'Ajuste $M$, $R$ e torque $\\tau$', subitens: ['Observe nas barras comparativas a hierarquia Esfera ($2/5$) &lt; Disco ($1/2$) &lt; Anel ($1$) para mesma massa e raio.', 'Leia nos KPIs os valores exatos de <em>Esfera</em>, <em>Disco</em> e <em>Anel</em>.'] },
             { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Calcule $I_{\\text{disco}} = \\frac{1}{2}MR^2$ para os parâmetros sorteados e confirme em <strong>Verificar</strong>.', 'Salve o comparativo geométrico com <strong>Salvar PNG 2×</strong>.'] }
           ], 'Para economizar energia em partidas frequentes prefira menor $I$!'),
         perfis: [
           { nome: 'Padrão (10 kg)', vals: { 'm7-b1-m': 10, 'm7-b1-r': 0.4, 'm7-b1-tau': 8 } },
-          { nome: 'Aula #8 (20 kg)', vals: { 'm7-b1-m': 20, 'm7-b1-r': 0.3, 'm7-b1-tau': 12 } },
+          { nome: 'Ref. (20 kg)', vals: { 'm7-b1-m': 20, 'm7-b1-r': 0.3, 'm7-b1-tau': 12 } },
           { nome: 'Volante pesado', vals: { 'm7-b1-m': 40, 'm7-b1-r': 0.6, 'm7-b1-tau': 20 } }
         ],
         desafio: function () {
@@ -630,15 +630,15 @@
     /* ==================== M8 ==================== */
     m8: {
       placa: {
-        guia: g('1. Placa Retangular Excêntrica', 'Aula #9 • Teorema de Steiner',
+        guia: g('1. Placa Retangular Excêntrica', 'Teorema dos Eixos Paralelos (Steiner)',
           ['$I_{\\text{cm}} = \\frac{1}{12}M(a^2+b^2)$ e $I(d) = I_{\\text{cm}} + Md^2$.'],
           [
-            { titulo: 'Salte para eixos clássicos nos <strong>Perfis</strong>', subitens: ['<strong>Aula #9 (d=0,5):</strong> aplicação excêntrica de referência.', '<strong>No CM (d=0)</strong> e <strong>Na borda (d=0,6):</strong> destacam o mínimo absoluto no centro de massa e o salto via $Md^2$.'] },
+            { titulo: 'Salte para eixos clássicos nos <strong>Perfis</strong>', subitens: ['<strong>Excêntrica (d=0,5):</strong> aplicação fora do CM de referência.', '<strong>No CM (d=0)</strong> e <strong>Na borda (d=0,6):</strong> destacam o mínimo absoluto no centro de massa e o salto via $Md^2$.'] },
             { titulo: 'Desloque o eixo paralelo nos sliders', subitens: ['Varie $M$, <em>Largura $a$</em> e <em>Desloc. $d$</em> acompanhando a parábola $I(d) = I_{\\text{cm}} + Md^2$ no canvas.', 'Leia nos KPIs $I_{\\text{cm}}$, $I(d)$ e o <em>Aumento</em> percentual causado pela excentricidade.'] },
             { titulo: 'Valide no modo <strong>Desafio</strong>', subitens: ['Calcule $I_{\\text{cm}} = \\frac{1}{12}M(a^2+b^2)$ ($b=0{,}40\\,\\text{m}$), some $Md^2$ e confira em <strong>Verificar</strong>.', 'Salve a curva de Steiner com <strong>Salvar PNG 2×</strong>.'] }
           ], 'O termo $Md^2$ rapidamente domina sobre $I_{\\text{cm}}$!'),
         perfis: [
-          { nome: 'Aula #9 (d=0,5)', vals: { 'm8-b1-m': 8, 'm8-b1-a': 1.2, 'm8-b1-d': 0.5 } },
+          { nome: 'Excêntrica (d=0,5)', vals: { 'm8-b1-m': 8, 'm8-b1-a': 1.2, 'm8-b1-d': 0.5 } },
           { nome: 'No CM (d=0)', vals: { 'm8-b1-m': 8, 'm8-b1-a': 1.2, 'm8-b1-d': 0.0 } },
           { nome: 'Na borda (d=0,6)', vals: { 'm8-b1-m': 8, 'm8-b1-a': 1.2, 'm8-b1-d': 0.6 } }
         ],
@@ -762,17 +762,17 @@
     /* ==================== M10 ==================== */
     m10: {
       volante: {
-        guia: g('1. Plataforma / Volante (Iᵢωᵢ = I_fω_f)', 'SP • Aula #11',
+        guia: g('1. Plataforma / Volante ($I_i\\omega_i = I_f\\omega_f$)', 'Sistema isolado com massas móveis',
           ['Sem torque externo: $L = I_i\\omega_i = I_f\\omega_f$ permanece invariável.',
            'Puxar massas para dentro reduz $I$ e <strong>aumenta</strong> $K_{\\text{rot}} = L^2/(2I)$!'],
           [
-            { titulo: 'Compare raios nos <strong>Perfis</strong>', subitens: ['<strong>Aberto (r=1,2):</strong> maior inércia e menor rotação.', '<strong>Aula #11 (r=0,4)</strong> e <strong>Limite seguro:</strong> mostram o disparo de $\\omega_f$ ao puxar as massas para o eixo.'] },
-            { titulo: 'Inspecione o giro e varie os sliders', subitens: ['Use <strong>⏸ Pausar</strong> para comparar vetores de velocidade antes e depois da retração radial.', 'Ajuste <em>Raio final $r_f$</em>, <em>Massas</em> e $\\omega_0$ observando $L$ (cte), $\\omega_f$ e $\\Delta K_{\\text{rot}} &gt; 0$ nos KPIs.'] },
+            { titulo: 'Compare raios nos <strong>Perfis</strong>', subitens: ['<strong>Aberto (r=1,2):</strong> maior inércia e menor rotação.', '<strong>Recolhido (r=0,4)</strong> e <strong>Limite seguro:</strong> mostram o disparo de $\\omega_f$ ao puxar as massas para o eixo.'] },
+            { titulo: 'Inspecione o giro e varie os sliders', subitens: ['Use <strong>⏸ Pausar</strong> para comparar vetores de velocidade antes e depois da retração radial.', 'Ajuste <em>Raio final $r_f$</em>, <em>Massas</em> e $\\omega_0$ observando $L$ (cte), $\\omega_f$ e $\\Delta K_{\\text{rot}} > 0$ nos KPIs.'] },
             { titulo: 'Valide no modo <strong>Desafio</strong>', subitens: ['Calcule $I_0$ e $I_f$ ($I_p = 4$), isole $\\omega_f = I_0\\omega_0/I_f$ e clique em <strong>Verificar</strong>.', 'Salve o estado energético via <strong>Salvar PNG 2×</strong>.'] }
           ], 'Conservação de $L$ <strong>não</strong> implica conservação de energia cinética!'),
         perfis: [
           { nome: 'Aberto (r=1,2)', vals: { 'm10-b1-r': 1.2, 'm10-b1-m': 3, 'm10-b1-w0': 2 } },
-          { nome: 'Aula #11 (r=0,4)', vals: { 'm10-b1-r': 0.4, 'm10-b1-m': 3, 'm10-b1-w0': 2 } },
+          { nome: 'Recolhido (r=0,4)', vals: { 'm10-b1-r': 0.4, 'm10-b1-m': 3, 'm10-b1-w0': 2 } },
           { nome: 'Limite seguro', vals: { 'm10-b1-r': 0.52, 'm10-b1-m': 3, 'm10-b1-w0': 2 } }
         ],
         desafio: function () {
@@ -805,7 +805,7 @@
         }
       },
       partl: {
-        guia: g('3. Partícula em Linha Reta (L_O = mv·d_⊥)', 'Awano Cap. 6.1',
+        guia: g('3. Partícula em Linha Reta ($L_O = mv\\cdot d_\\perp$)', 'Awano Cap. 6.1',
           ['Mesmo sem girar em círculo, uma partícula tem momento angular em relação a um pivô fora da linha!'],
           [
             { titulo: 'Teste braços distintos nos <strong>Perfis</strong>', subitens: ['<strong>Padrão</strong>, <strong>Braço curto</strong> e <strong>Alto momento:</strong> mostram que movimento retilíneo possui $L_O$ em relação a um pivô externo.'] },
@@ -849,21 +849,21 @@
         }
       },
       frenagem: {
-        guia: g('2. Frenagem Controlada M(t)', 'Aula #12 • Disco industrial',
+        guia: g('2. Frenagem Controlada $M(t)$', 'Freio a disco eletromecânico',
           ['$I = \\frac{1}{2}MR^2 = 5\\,\\text{kg}\\cdot\\text{m}^2$ e $L_0 = I\\omega_0$.',
            'A parada ocorre quando $-M_0 t + 100 t^2 = -L_0$.'],
           [
-            { titulo: 'Carregue uma condição nos <strong>Perfis</strong>', subitens: ['<strong>Aula #12 (1200):</strong> disco industrial freado sob $M(t)=-1200+200t$.', '<strong>Freio suave (600)</strong> e <strong>Alta rotação:</strong> mostram como o torque inicial e $\\omega_0$ controlam o tempo de parada.'] },
-            { titulo: 'Ajuste $\\omega_0$ e $M_0$', subitens: ['Observe no canvas o instante em que a área negativa do torque cancela o momento angular inicial $L_0$.', 'Leia nos KPIs <em>$I$ disco</em> ($5\\,\\text{kg}\\cdot\\text{m}^2$), $L_0$ e <em>$t$ parada</em>.'] },
+            { titulo: 'Carregue uma condição nos <strong>Perfis</strong>', subitens: ['<strong>Padrão (30 rad/s):</strong> disco industrial a ~286 rpm freado sob $M(t)=-1200+200t$.', '<strong>Freio suave (600)</strong> e <strong>Alta rotação (300 rad/s):</strong> ~2865 rpm, evidenciando o aumento expressivo das voltas e do tempo de parada ($t_p=1{,}0000\\,\\text{s}$ com $M_0=1600\\,\\text{N}\\cdot\\text{m}$).'] },
+            { titulo: 'Ajuste $\\omega_0$ e $M_0$', subitens: ['Varie $\\omega_0$ de $10$ a $300\\,\\text{rad/s}$ (95 a 2865 rpm) e observe no disco giratório e no gráfico a diferença física até a parada.', 'Leia nos KPIs <em>$I$ disco</em> ($5\\,\\text{kg}\\cdot\\text{m}^2$), $L_0$ e <em>$t$ parada</em>.'] },
             { titulo: 'Resolva no modo <strong>Desafio</strong>', subitens: ['Monte a quadrática $100t^2 - M_0 t + L_0 = 0$, pegue a menor raiz positiva e confira em <strong>Verificar</strong>.', 'Exporte o gráfico de frenagem com <strong>Salvar PNG 2×</strong>.'] }
           ], 'O sinal negativo de $M_0$ reduz continuamente o momento angular!'),
         perfis: [
-          { nome: 'Aula #12 (1200)', vals: { 'm11-b2-w0': 18, 'm11-b2-m0': 1200 } },
-          { nome: 'Freio suave (600)', vals: { 'm11-b2-w0': 18, 'm11-b2-m0': 600 } },
-          { nome: 'Alta rotação', vals: { 'm11-b2-w0': 30, 'm11-b2-m0': 1500 } }
+          { nome: 'Padrão (30 rad/s)', vals: { 'm11-b2-w0': 30, 'm11-b2-m0': 1200 } },
+          { nome: 'Freio suave (600)', vals: { 'm11-b2-w0': 30, 'm11-b2-m0': 600 } },
+          { nome: 'Alta rotação (300)', vals: { 'm11-b2-w0': 300, 'm11-b2-m0': 1600 } }
         ],
         desafio: function () {
-          var w0 = rnd(12, 24, 4), M0 = rnd(800, 1600, 200), L0 = 5 * w0;
+          var w0 = rnd(40, 260, 20), M0 = rnd(1200, 2000, 200), L0 = 5 * w0;
           var tp = (M0 - Math.sqrt(M0 * M0 - 400 * L0)) / 200;
           return { vals: { 'm11-b2-w0': w0, 'm11-b2-m0': M0 },
             pergunta: 'Determine o instante $t$ de parada completa ($I=5\\,\\text{kg}\\cdot\\text{m}^2$).',

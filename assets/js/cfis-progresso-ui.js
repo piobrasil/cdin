@@ -10,8 +10,10 @@
   }
 
   function getPrefixoNs() {
-    var sigla = (window.CFIS_CONFIG && window.CFIS_CONFIG.sigla) || 'CFIS';
-    return String(sigla).toLowerCase().indexOf('ii') >= 0 ? 'cfis2' : 'cfis';
+    var sigla = String((window.CFIS_CONFIG && window.CFIS_CONFIG.sigla) || 'CFIS').toLowerCase();
+    if (sigla.indexOf('cdin') >= 0) return 'cdin';
+    if (sigla.indexOf('ii') >= 0 || sigla.indexOf('2') >= 0) return 'cfis2';
+    return 'cfis';
   }
 
   function coletarBackup() {

@@ -1,7 +1,7 @@
 /* =========================================================================
    CDIN — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cdin-offline-v2026-12-27h';
+const CACHE_NAME = 'cdin-offline-v2026-12-28h';
 
 const PRECACHE_URLS = [
   "./",
@@ -20,9 +20,30 @@ const PRECACHE_URLS = [
   "./assets/img/icon-192.png",
   "./assets/img/icon-512.png",
   "./assets/img/apple-touch-icon.png",
+  "./assets/img/prof-pedro-ivo.png",
   "./assets/vendor/katex/katex.min.css",
   "./assets/vendor/katex/katex.min.js",
   "./assets/vendor/katex/auto-render.min.js",
+  "./assets/vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Main-Bold.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Main-Italic.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Main-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Math-Italic.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Script-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Size1-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Size2-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Size3-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Size4-Regular.woff2",
+  "./assets/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2",
   "./assets/css/cfis-extras.css",
   "./assets/css/cfis.css",
   "./assets/css/saiba-mais.css",
@@ -42,6 +63,7 @@ const PRECACHE_URLS = [
   "./assets/js/cdin-lab-extras.js",
   "./dados/cdin-exdes.js",
   "./dados/cdin-bancadas-meta.js",
+  "./dados/cdin-bancadas-saiba-mais.js",
   "./assets/js/cfis-bancada-atividades.js",
   "./assets/js/cfis-classroom.js",
   "./assets/js/cfis-core.js",

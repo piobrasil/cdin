@@ -71,6 +71,25 @@
       });
     }
 
+    // Botão PNG 2× (exportação em alta resolução com marca d'água)
+    var cvEl = pane.querySelector('canvas[id]');
+    if (cvEl) {
+      var bPng = document.createElement('button');
+      bPng.type = 'button';
+      bPng.className = 'lab-chip lab-btn-png';
+      bPng.setAttribute('title', 'Exportar bancada em imagem PNG 2× com marca d’água');
+      bPng.innerHTML = '⬇ PNG 2×';
+      if (!meta.guia) bPng.style.marginLeft = 'auto';
+      bPng.addEventListener('click', function () {
+        var pid = pane.getAttribute('data-lab-pane') || cvEl.id;
+        if (window.CDIN_LAB && typeof window.CDIN_LAB.exportPng === 'function') {
+          window.CDIN_LAB.exportPng(cvEl.id, 'cdin-' + cvEl.id.replace(/^cv-/, '') + '-' + pid + '.png');
+        }
+      });
+      bPng.style.marginLeft = 'auto';
+      tb.appendChild(bPng);
+    }
+
     // Botão verde ⓘ Sobre (CFIS.abrirGuiaBancada)
     if (meta.guia) {
       var bSobre = document.createElement('button');
@@ -78,10 +97,48 @@
       bSobre.className = 'lab-btn-sobre';
       bSobre.setAttribute('title', 'Como usar esta bancada e revisão dos conceitos');
       bSobre.innerHTML = 'ⓘ Sobre';
-      bSobre.style.marginLeft = 'auto';
+      if (!cvEl) bSobre.style.marginLeft = 'auto';
       bSobre.addEventListener('click', function () {
         if (window.CFIS && typeof window.CFIS.abrirGuiaBancada === 'function') {
-          window.CFIS.abrirGuiaBancada(meta.guia);
+          var gObj = Object.assign({}, meta.guia);
+          if (!gObj.saibaMais && meta._saibaMais) gObj.saibaMais = meta._saibaMais;
+          // Auto-extrai anatomia REAL do DOM desta bancada (sliders, selects, KPIs, perfis e ferramentas)
+          var controles = [];
+          pane.querySelectorAll('.lab-slider-item').forEach(function (item) {
+            var lblEl = item.querySelector('.lab-slider-lbl');
+            var inp = item.querySelector('input[type="range"], select');
+            if (!inp) return;
+            var nome = (lblEl ? lblEl.innerHTML : (inp.getAttribute('aria-label') || inp.id)).trim();
+            if (inp.tagName === 'SELECT') {
+              var opts = Array.prototype.map.call(inp.options, function (o) { return o.textContent.trim(); }).join(' | ');
+              controles.push({ nome: nome, faixa: opts, passo: '—', padrao: (inp.options[inp.selectedIndex] ? inp.options[inp.selectedIndex].textContent.trim() : '—') });
+            } else {
+              var dflt = inp.defaultValue || inp.value;
+              controles.push({
+                nome: nome,
+                faixa: String(inp.min || '0').replace('.', ',') + ' a ' + String(inp.max || '').replace('.', ','),
+                passo: String(inp.step || '1').replace('.', ','),
+                padrao: String(dflt).replace('.', ',')
+              });
+            }
+          });
+          var kpis = [];
+          pane.querySelectorAll('.lab-kpi').forEach(function (k) {
+            var kl = k.querySelector('.lab-kpi-lbl');
+            if (kl) kpis.push(kl.innerHTML.trim());
+          });
+          var perfis = (meta.perfis || []).map(function (p) { return p.nome; });
+          var recursos = [];
+          if (pane.querySelector('[data-cdin-modo="desafio"]')) recursos.push('Modo Desafio interativo');
+          if (pane.querySelector('.lab-btn-png')) recursos.push('Exportar PNG 2×');
+          pane.querySelectorAll('.lab-toolbar button[id]').forEach(function (btn) {
+            var t = btn.textContent.trim();
+            if (t) recursos.push(t);
+          });
+          if (controles.length || kpis.length || perfis.length) {
+            gObj.anatomia = { controles: controles, kpis: kpis, perfis: perfis, recursos: recursos };
+          }
+          window.CFIS.abrirGuiaBancada(gObj);
         }
       });
       tb.appendChild(bSobre);
@@ -212,10 +269,14 @@
 
     // 2. Injeta Sobre, Perfis e Explorar/Desafio em todas as bancadas do módulo
     var metaMod = window.CDIN_BANCADAS_META && window.CDIN_BANCADAS_META[mid];
+    var smMod = window.CDIN_BANCADAS_SM && window.CDIN_BANCADAS_SM[mid];
     if (!metaMod) return;
     document.querySelectorAll('.lab-hero-stage[data-lab-pane]').forEach(function (pane) {
       var pid = pane.getAttribute('data-lab-pane');
-      if (metaMod[pid]) montarBancada(pane, metaMod[pid]);
+      if (metaMod[pid]) {
+        if (smMod && smMod[pid]) metaMod[pid]._saibaMais = smMod[pid];
+        montarBancada(pane, metaMod[pid]);
+      }
     });
   }
 

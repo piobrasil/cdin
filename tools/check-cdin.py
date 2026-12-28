@@ -7,6 +7,9 @@ Verifica:
   3. Alinhamento 1:1 entre slides .conceito-slide e tópicos t1..tN em dados/saiba-mais/
   4. Integridade dos bancos de questões e chamadas de marca d'água nos simuladores
   5. Reutilização obrigatória de cfis-modulo-pratica.js e isolamento de namespace cdin_
+  6. Completude do precache offline em sw.js (incluindo foto e fontes .woff2 do KaTeX)
+  7. Alinhamento de assetVersion (config-cfis.js) vs CACHE_NAME (sw.js)
+  8. Ausência de textos residuais ("Física I") em HTMLs e integridade runtime dos dados
 """
 import glob
 import os
@@ -123,14 +126,129 @@ def check_modules(root):
     return len(mod_files), errors, warnings
 
 
+def check_sw_precache(root):
+    errors = []
+    sw_path = os.path.join(root, 'sw.js')
+    sw = open(sw_path, encoding='utf-8').read()
+    precache = set(re.findall(r'"(\./[^"]+)"', sw))
+
+    required = set()
+    for base in ['.', 'modulos', 'assets/js', 'assets/css', 'assets/img', 'assets/vendor/katex/fonts', 'dados', 'dados/saiba-mais']:
+        d = os.path.join(root, base)
+        if not os.path.isdir(d):
+            continue
+        for f in os.listdir(d):
+            full = os.path.join(d, f)
+            if not os.path.isfile(full):
+                continue
+            rel = './' + os.path.relpath(full, root).replace(os.sep, '/')
+            if base == '.':
+                if f.endswith(('.html', '.svg', '.json')):
+                    required.add(rel)
+            elif f.endswith(('.html', '.js', '.css', '.svg', '.png', '.json', '.woff2')):
+                required.add(rel)
+
+    for miss in sorted(required - precache):
+        errors.append(f'SW precache missing: {miss}')
+    for extra in sorted(p for p in precache if p != './' and not os.path.exists(os.path.join(root, p[2:]))):
+        errors.append(f'SW precache broken entry: {extra}')
+
+    # Verify assetVersion alignment with CACHE_NAME
+    cfg_txt = open(os.path.join(root, 'dados', 'config-cfis.js'), encoding='utf-8').read()
+    m_av = re.search(r"assetVersion\s*:\s*'([^']+)'", cfg_txt)
+    m_cn = re.search(r"const CACHE_NAME\s*=\s*'cdin-offline-v([^']+)'", sw)
+    if m_av and m_cn and m_av.group(1) != m_cn.group(1):
+        errors.append(f'Version mismatch: config-cfis.js assetVersion={m_av.group(1)!r} != sw.js CACHE_NAME={m_cn.group(1)!r}')
+
+    return len(precache), errors
+
+
+def check_namespace_and_residuals(root):
+    errors = []
+    for fname in ('cfis-progresso-ui.js', 'cfis-simulado.js'):
+        path = os.path.join(root, 'assets', 'js', fname)
+        if os.path.exists(path):
+            txt = open(path, encoding='utf-8').read()
+            if "'cdin'" not in txt and '"cdin"' not in txt:
+                errors.append(f'Namespace bug in assets/js/{fname}: missing cdin detection')
+
+    # Guard against leftover "Física I" in visible HTML
+    for hf in sorted(glob.glob(os.path.join(root, '*.html')) + glob.glob(os.path.join(root, 'modulos', '*.html'))):
+        rel = os.path.relpath(hf, root)
+        txt = open(hf, encoding='utf-8').read()
+        if re.search(r'Lista de Exercícios\s*[—–-]\s*Física I\b', txt):
+            errors.append(f'Leftover "Física I" title in {rel}')
+        if rel.startswith('modulos' + os.sep) and 'conceito-ilustra' in txt and 'ilustra-latex-badge' not in txt:
+            errors.append(f'Module {rel} has .conceito-ilustra without any .ilustra-latex-badge')
+
+    return errors
+
+
+def check_runtime_data(root):
+    errors = []
+    script = r"""
+global.window = {};
+require('./dados/cdin-exdes.js');
+require('./dados/cdin-bancadas-meta.js');
+require('./dados/indice-busca.js');
+require('./dados/bancada-atividades.js');
+for (let i = 0; i < 12; i++) require('./dados/m' + i + '-questoes.js');
+
+const errs = [];
+const ex = window.CDIN_EXDES || {};
+for (let i = 0; i < 12; i++) {
+  const m = ex['m' + i] || {};
+  for (let t = 1; t <= 4; t++) {
+    const arr = m['m' + i + '-t' + t] || [];
+    if (arr.length !== 5) errs.push('EXDES m' + i + '-t' + t + ' count=' + arr.length + ' (expected 5)');
+  }
+}
+const bm = window.CDIN_BANCADAS_META || {};
+let bmTotal = 0;
+for (let i = 0; i < 12; i++) {
+  const keys = Object.keys(bm['m' + i] || {});
+  if (keys.length < 3) errs.push('BANCADAS_META m' + i + ' count=' + keys.length + ' (<3)');
+  bmTotal += keys.length;
+}
+let qTotal = 0;
+for (let i = 0; i < 12; i++) {
+  const q = window['M' + i + '_QUESTOES'];
+  const n = q.professor.length + q.aluno.length + q.situacoesProblema.length + q.banco.length;
+  if (n !== 33) errs.push('M' + i + '_QUESTOES count=' + n + ' (expected 33)');
+  qTotal += n;
+}
+if ((window.CFIS_BUSCA_TOPICOS || []).length < 48) {
+  errs.push('CFIS_BUSCA_TOPICOS too small: ' + (window.CFIS_BUSCA_TOPICOS || []).length);
+}
+// Verify cdin namespace in cfis-progresso-ui / simulado logic is valid (checked statically too)
+console.log(JSON.stringify({ ok: errs.length === 0, errs, bmTotal, qTotal }));
+"""
+    proc = subprocess.run(['node', '-e', script], cwd=root, capture_output=True, text=True)
+    if proc.returncode != 0:
+        return [f'Runtime data check failed: {proc.stderr.strip()}']
+    import json
+    info = json.loads(proc.stdout.strip().splitlines()[-1])
+    errors.extend(info.get('errs', []))
+    return errors, info
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     n_js, e_js = check_js_syntax(root)
     n_html, e_html = check_html(root)
     n_mod, e_mod, w_mod = check_modules(root)
+    n_sw, e_sw = check_sw_precache(root)
+    e_ns = check_namespace_and_residuals(root)
+    rt = check_runtime_data(root)
+    if isinstance(rt, tuple):
+        e_rt, rt_info = rt
+    else:
+        e_rt, rt_info = rt, {}
 
-    errors = e_js + e_html + e_mod
-    print(f'[OK] JS checked: {n_js} | HTML checked: {n_html} | Modules checked: {n_mod}')
+    errors = e_js + e_html + e_mod + e_sw + e_ns + e_rt
+    print(f'[OK] JS checked: {n_js} | HTML checked: {n_html} | Modules checked: {n_mod} | SW precache: {n_sw}')
+    if rt_info:
+        print(f'[OK] Runtime data: bancadas={rt_info.get("bmTotal")} | questoes={rt_info.get("qTotal")}')
     for w in w_mod:
         print(f'[WARN] {w}')
     for e in errors:

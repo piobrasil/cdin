@@ -17,5 +17,9 @@ Execute antes de publicar:
 python3 tools/check-cdin.py
 ```
 
-## Pendências em Aberto (incluir ao sugerir implementações ou melhorias)
-- **Integrações `formsWebAppUrl` e `classroomWebAppUrl` (CDIN e CFIS 2):** pendente decidir se serão trazidas/compartilhadas da `CFIS` ou isoladas em proxies próprios (`cfis-forms-gas.gs` / `cfis-classroom-gas.gs`). Estado atual na `CDIN`: `formsWebAppUrl`, `classroomWebAppUrl` e `classroomGoogleClientId` estão vazios (`''`) em `dados/config-cfis.js`. Sempre lembrar o usuário quando perguntar por próximas implementações ou melhorias.
+## Integrações Google Apps Script (Decisão Final — Opção A: Isolamento por Disciplina)
+- **Compartilhados (stateless / públicos):** `guruWebAppUrl` (proxy Gemini) e `classroomGoogleClientId` (OAuth 2.0 público já preenchido em `dados/config-cfis.js`).
+- **Isolados para CDIN (em `scripts/`):**
+  - `scripts/cfis-forms-gas.gs` → pasta `CDIN - Forms 2027`, templates de Dinâmica (`criarTemplatesBaseCDIN`) e votações `EL_CDIN_*`.
+  - `scripts/cfis-classroom-gas.gs` → planilha-mestre `CDIN • Classroom 2027` (`setupCDINClassroom`) e tópicos `M0`–`M11` de Dinâmica.
+- **Estado atual:** ambos os Web Apps estão implantados, autorizados, configurados e testados ao vivo em `dados/config-cfis.js` (`formsWebAppUrl`, `classroomWebAppUrl`, `guruWebAppUrl` e `classroomGoogleClientId`).

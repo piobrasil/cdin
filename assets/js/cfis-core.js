@@ -2418,11 +2418,95 @@
     if (guia.dica) {
       html += '<div class="lab-guia-dica"><strong>Atenção:</strong> ' + guia.dica + '</div>';
     }
+    if (guia.saibaMais) {
+      var smd = guia.saibaMais;
+      var renderLista = function (val, tag) {
+        if (!val) return '';
+        if (Array.isArray(val)) {
+          return '<' + tag + ' class="cdin-sm-list">' + val.map(function (item) {
+            return '<li>' + item + '</li>';
+          }).join('') + '</' + tag + '>';
+        }
+        return '<p>' + val + '</p>';
+      };
+      var anatomiaHtml = '';
+      if (guia.anatomia) {
+        var an = guia.anatomia;
+        var aParts = [];
+        if (an.controles && an.controles.length) {
+          aParts.push(
+            '<div class="cdin-sm-table-wrap"><table class="cdin-sm-table">' +
+            '<thead><tr><th>Controle / Parâmetro</th><th>Faixa / Opções</th><th>Passo</th><th>Padrão</th></tr></thead>' +
+            '<tbody>' + an.controles.map(function (c) {
+              return '<tr><td><strong>' + c.nome + '</strong></td><td><code>' + c.faixa + '</code></td><td><code>' + c.passo + '</code></td><td><code>' + c.padrao + '</code></td></tr>';
+            }).join('') + '</tbody></table></div>'
+          );
+        }
+        if (an.kpis && an.kpis.length) {
+          aParts.push('<div class="cdin-sm-chips-row"><span class="cdin-sm-chip-lbl">Saídas / KPIs ao vivo:</span>' +
+            an.kpis.map(function (k) { return '<span class="cdin-sm-chip kpi">' + k + '</span>'; }).join('') + '</div>');
+        }
+        if (an.perfis && an.perfis.length) {
+          aParts.push('<div class="cdin-sm-chips-row"><span class="cdin-sm-chip-lbl">Perfis prontos:</span>' +
+            an.perfis.map(function (p) { return '<span class="cdin-sm-chip perfil">' + p + '</span>'; }).join('') + '</div>');
+        }
+        if (an.recursos && an.recursos.length) {
+          aParts.push('<div class="cdin-sm-chips-row"><span class="cdin-sm-chip-lbl">Ferramentas:</span>' +
+            an.recursos.map(function (r) { return '<span class="cdin-sm-chip tool">' + r + '</span>'; }).join('') + '</div>');
+        }
+        if (aParts.length) {
+          anatomiaHtml = '<div class="cdin-guia-sm-sec cdin-sm-anatomia"><h4>🎛️ Anatomia Real da Bancada (Controles, KPIs &amp; Perfis)</h4>' + aParts.join('') + '</div>';
+        }
+      }
+      var eqHtml = '';
+      if (smd.equacoes) {
+        eqHtml = '<div class="cdin-sm-eq-banner"><span class="cdin-sm-eq-tag">Modelo Matemático Central</span><div class="cdin-sm-eq-body">' + smd.equacoes + '</div></div>';
+      }
+      var svgHtml = '';
+      if (smd.svg) {
+        svgHtml = '<figure class="cdin-sm-figure">' + smd.svg +
+          (smd.svgLegenda ? '<figcaption>' + smd.svgLegenda + '</figcaption>' : '') +
+          '</figure>';
+      }
+      var exHtml = '';
+      if (smd.exemplo) {
+        exHtml = '<div class="cdin-guia-sm-sec cdin-sm-exemplo"><h4>🧮 Exemplo Numérico Resolvido (Confira na Bancada!)</h4>' + renderLista(smd.exemplo, 'ol') + '</div>';
+      }
+      var appHtml = '';
+      if (smd.aplicacoes) {
+        appHtml = '<div class="cdin-guia-sm-sec cdin-sm-apps"><h4>🏗️ Aplicações Reais de Engenharia</h4>' + renderLista(smd.aplicacoes, 'ul') + '</div>';
+      }
+
+      html +=
+        '<details class="cdin-guia-sm">' +
+          '<summary><span>📚 Saiba Mais — Teoria Completa, Esquema Técnico &amp; Minúcias do Laboratório</span><span class="cdin-sm-badge">Guia Completo</span></summary>' +
+          '<div class="cdin-guia-sm-body">' +
+            eqHtml +
+            svgHtml +
+            (smd.teoria ? '<div class="cdin-guia-sm-sec"><h4>📐 Fundamentação Teórica &amp; Dedução Passo a Passo</h4>' + renderLista(smd.teoria, 'ul') + '</div>' : '') +
+            anatomiaHtml +
+            (smd.simulacao ? '<div class="cdin-guia-sm-sec"><h4>⚙️ Por Dentro da Simulação: Escalas, Algoritmos &amp; Hipóteses</h4>' + renderLista(smd.simulacao, 'ul') + '</div>' : '') +
+            exHtml +
+            (smd.armadilhas ? '<div class="cdin-guia-sm-sec cdin-sm-warn"><h4>⚠️ Armadilhas Clássicas de Engenharia</h4>' + renderLista(smd.armadilhas, 'ul') + '</div>' : '') +
+            (smd.experimentos ? '<div class="cdin-guia-sm-sec cdin-sm-exp"><h4>🔬 Roteiro de Experimentos Guiados</h4>' + renderLista(smd.experimentos, 'ol') + '</div>' : '') +
+            appHtml +
+          '</div>' +
+        '</details>';
+    }
 
     var corpo = byId('guia-bancada-corpo');
     corpo.innerHTML = html;
     f.classList.add('aberto');
     renderizarMath(byId('modal-guia-bancada-caixa'));
+    var detSm = corpo.querySelector('details.cdin-guia-sm');
+    if (detSm) {
+      detSm.addEventListener('toggle', function () {
+        if (detSm.open) {
+          renderizarMath(detSm);
+          setTimeout(function () { detSm.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+        }
+      });
+    }
   }
 
   /* =======================================================================
@@ -3264,4 +3348,196 @@
       }
     });
   });
+
+  /* Renderizador matemático nativo em Canvas (subscritos, sobrescritos e √) */
+  (function installCanvasRichMath() {
+    if (typeof window === 'undefined' || !window.HTMLCanvasElement || !HTMLCanvasElement.prototype.getContext) return;
+    if (HTMLCanvasElement.prototype.__cfisRichMathInstalled) return;
+
+    function hasRich(s) {
+      return typeof s === 'string' && (s.indexOf('_') >= 0 || s.indexOf('^') >= 0 || s.indexOf('√(') >= 0);
+    }
+    function parseFs(f) {
+      var m = /(\d+(?:\.\d+)?)px/.exec(f || '');
+      return m ? parseFloat(m[1]) : 12;
+    }
+    function scaledFont(f, sc) {
+      return String(f || '12px sans-serif').replace(/(\d+(?:\.\d+)?)px/, function (_, n) {
+        return Math.max(6.5, parseFloat(n) * sc).toFixed(1) + 'px';
+      });
+    }
+    function tokenize(str) {
+      var s = String(str || ''), tokens = [], i = 0, buf = '';
+      function flush() { if (buf) { tokens.push({ t: 'txt', v: buf }); buf = ''; } }
+      while (i < s.length) {
+        var ch = s[i];
+        if (ch === '√' && s[i + 1] === '(') {
+          flush();
+          var depth = 0, j = i + 1;
+          while (j < s.length) {
+            if (s[j] === '(') depth++;
+            else if (s[j] === ')') { depth--; if (depth === 0) break; }
+            j++;
+          }
+          if (depth === 0) {
+            tokens.push({ t: 'sqrt', inner: tokenize(s.slice(i + 2, j)) });
+            i = j + 1;
+            continue;
+          }
+        }
+        if (ch === '_' && i > 0 && /[^\s=+\-*/·•(,_\[]/.test(s[i - 1]) && i + 1 < s.length) {
+          var subStr = '', end = i + 1;
+          if (s[i + 1] === '{') {
+            var cb = s.indexOf('}', i + 2);
+            if (cb > i + 1) { subStr = s.slice(i + 2, cb); end = cb + 1; }
+          } else if (/[A-Za-zÀ-ÿ0-9τθαβγδεζηλμνξρσπωΔ⊥∥]/.test(s[end])) {
+            while (end < s.length && /[A-Za-zÀ-ÿ0-9τθαβγδεζηλμνξρσπωΔ⊥∥,'′]/.test(s[end])) {
+              if (s[end] === ',' && (end + 1 >= s.length || !/[A-Za-zÀ-ÿ0-9]/.test(s[end + 1]))) break;
+              end++;
+            }
+            subStr = s.slice(i + 1, end);
+          }
+          if (subStr && !(end < s.length && s[end] === '_')) {
+            flush();
+            tokens.push({ t: 'sub', v: subStr });
+            i = end;
+            continue;
+          }
+        }
+        if (ch === '^' && i > 0 && /[^\s(,]/.test(s[i - 1]) && i + 1 < s.length) {
+          var supStr = '', endS = i + 1;
+          if (s[i + 1] === '{') {
+            var cbS = s.indexOf('}', i + 2);
+            if (cbS > i + 1) { supStr = s.slice(i + 2, cbS); endS = cbS + 1; }
+          } else {
+            while (endS < s.length && /[A-Za-z0-9+\-−']/.test(s[endS])) endS++;
+            supStr = s.slice(i + 1, endS);
+          }
+          if (supStr) {
+            flush();
+            tokens.push({ t: 'sup', v: supStr });
+            i = endS;
+            continue;
+          }
+        }
+        buf += ch;
+        i++;
+      }
+      flush();
+      return tokens;
+    }
+    function measureToks(ctx, toks, bf, origM) {
+      var fs = parseFs(bf), sf = scaledFont(bf, 0.72), tot = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (tk.t === 'txt') { ctx.font = bf; tot += origM.call(ctx, tk.v).width; }
+        else if (tk.t === 'sub' || tk.t === 'sup') { ctx.font = sf; tot += origM.call(ctx, tk.v).width + 0.5; }
+        else if (tk.t === 'sqrt') { tot += fs * 0.68 + measureToks(ctx, tk.inner, bf, origM) + 3; }
+      }
+      ctx.font = bf;
+      return tot;
+    }
+    function drawToks(ctx, toks, x, baseY, bf, origF, origS, origM, isStroke) {
+      var fs = parseFs(bf), sf = scaledFont(bf, 0.72), cx = x;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (tk.t === 'txt') {
+          ctx.font = bf;
+          if (isStroke) origS.call(ctx, tk.v, cx, baseY); else origF.call(ctx, tk.v, cx, baseY);
+          cx += origM.call(ctx, tk.v).width;
+        } else if (tk.t === 'sub') {
+          ctx.font = sf;
+          var sy = baseY + fs * 0.24;
+          if (isStroke) origS.call(ctx, tk.v, cx, sy); else origF.call(ctx, tk.v, cx, sy);
+          cx += origM.call(ctx, tk.v).width + 0.5;
+        } else if (tk.t === 'sup') {
+          ctx.font = sf;
+          var uy = baseY - fs * 0.36;
+          if (isStroke) origS.call(ctx, tk.v, cx, uy); else origF.call(ctx, tk.v, cx, uy);
+          cx += origM.call(ctx, tk.v).width + 0.5;
+        } else if (tk.t === 'sqrt') {
+          var radW = fs * 0.68;
+          var iw = measureToks(ctx, tk.inner, bf, origM);
+          var topY = baseY - fs * 0.92, botY = baseY + fs * 0.14;
+          if (!isStroke) {
+            ctx.save();
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = Math.max(1.2, fs * 0.095);
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx + fs * 0.05, baseY - fs * 0.32);
+            ctx.lineTo(cx + fs * 0.22, baseY - fs * 0.38);
+            ctx.lineTo(cx + fs * 0.38, botY);
+            ctx.lineTo(cx + radW * 0.88, topY);
+            ctx.lineTo(cx + radW + iw + 2, topY);
+            ctx.stroke();
+            ctx.restore();
+          }
+          cx += radW;
+          cx = drawToks(ctx, tk.inner, cx, baseY, bf, origF, origS, origM, isStroke);
+          cx += 3;
+        }
+      }
+      ctx.font = bf;
+      return cx;
+    }
+    function wrapCtx(ctx) {
+      if (!ctx || ctx.__cfisMathWrapped || ctx.__cdinMathWrapped) return ctx;
+      var proto = Object.getPrototypeOf(ctx);
+      var origF = proto && proto.fillText ? proto.fillText : ctx.fillText;
+      var origS = proto && proto.strokeText ? proto.strokeText : ctx.strokeText;
+      var origM = proto && proto.measureText ? proto.measureText : ctx.measureText;
+      if (typeof origF !== 'function' || typeof origM !== 'function') return ctx;
+      var guard = false;
+      ctx.measureText = function (text) {
+        var s = String(text == null ? '' : text);
+        if (guard || !hasRich(s)) return origM.call(this, s);
+        guard = true;
+        try {
+          var bf = this.font;
+          var w = measureToks(this, tokenize(s), bf, origM);
+          this.font = bf;
+          return { width: w };
+        } finally { guard = false; }
+      };
+      function drawRich(target, text, x, y, maxW, isStroke) {
+        var s = String(text == null ? '' : text);
+        if (guard || !hasRich(s)) {
+          if (maxW != null) return isStroke ? origS.call(target, s, x, y, maxW) : origF.call(target, s, x, y, maxW);
+          return isStroke ? origS.call(target, s, x, y) : origF.call(target, s, x, y);
+        }
+        guard = true;
+        try {
+          var bf = target.font, al = target.textAlign, bl = target.textBaseline;
+          var toks = tokenize(s);
+          var w = measureToks(target, toks, bf, origM);
+          var useFont = bf;
+          if (maxW != null && maxW > 0 && w > maxW) {
+            useFont = scaledFont(bf, maxW / w);
+            w = measureToks(target, toks, useFont, origM);
+          }
+          var fs = parseFs(useFont);
+          var xStart = al === 'center' ? x - w / 2 : ((al === 'right' || al === 'end') ? x - w : x);
+          var baseY = bl === 'middle' ? y + fs * 0.34 : (bl === 'top' ? y + fs * 0.84 : (bl === 'bottom' ? y - fs * 0.14 : y));
+          drawToks(target, toks, xStart, baseY, useFont, origF, origS, origM, isStroke);
+          target.font = bf; target.textAlign = al; target.textBaseline = bl;
+        } finally { guard = false; }
+      }
+      ctx.fillText = function (text, x, y, maxW) { return drawRich(this, text, x, y, maxW, false); };
+      ctx.strokeText = function (text, x, y, maxW) { return drawRich(this, text, x, y, maxW, true); };
+      ctx.__cfisMathWrapped = true;
+      return ctx;
+    }
+
+    var origGetCtx = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type) {
+      var ctx = origGetCtx.apply(this, arguments);
+      if (type === '2d' && ctx) wrapCtx(ctx);
+      return ctx;
+    };
+    HTMLCanvasElement.prototype.__cfisRichMathInstalled = true;
+  })();
 })();
