@@ -62,9 +62,31 @@
     return v.toFixed(casas).replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '').replace('.', ',');
   }
 
-  function desenharGrafico(ctx, w, h, estado, pontoDestacado) {
+  function desenharGrafico(ctx, w, h, estado, pontoDestacado, forcarClaro) {
+    var T = (!forcarClaro && window.CFIS && typeof window.CFIS.temaCanvas === 'function')
+      ? window.CFIS.temaCanvas()
+      : { dark: false };
+    var dark = !!T.dark;
+    var corFundo = dark ? '#0F172A' : '#FFFFFF';
+    var corArea = dark ? '#131C31' : '#FCFEFF';
+    var corSubGrade = dark ? 'rgba(251, 146, 60, 0.08)' : 'rgba(154, 52, 18, 0.065)';
+    var corGrade = dark ? 'rgba(251, 146, 60, 0.19)' : 'rgba(154, 52, 18, 0.16)';
+    var corEixo = dark ? '#94A3B8' : '#334155';
+    var corTick = dark ? '#CBD5E1' : '#475569';
+    var corTitulo = dark ? '#FB923C' : '#9A3412';
+    var corRotulo = dark ? '#E2E8F0' : '#1E293B';
+    var corReta = dark ? '#FBBF24' : '#D97706';
+    var corPonto = dark ? '#FB923C' : '#9A3412';
+    var corPontoBorda = dark ? '#0F172A' : '#FFFFFF';
+    var corBarra = dark ? 'rgba(251, 146, 60, 0.78)' : 'rgba(154, 52, 18, 0.72)';
+    var corCaixaBg = dark ? 'rgba(15, 23, 42, 0.94)' : 'rgba(255, 255, 255, 0.94)';
+    var corCaixaBorda = dark ? 'rgba(251, 146, 60, 0.45)' : '#FED7AA';
+    var corOk = dark ? '#4ADE80' : '#15803D';
+    var corWarn = dark ? '#FBBF24' : '#B45309';
+    var corBad = dark ? '#F87171' : '#B91C1C';
+
     ctx.save();
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = corFundo;
     ctx.fillRect(0, 0, w, h);
 
     var padL = Math.max(66, Math.round(w * 0.11));
@@ -100,13 +122,13 @@
     function mapY(y) { return padT + ph - ((y - limY.min) / (limY.max - limY.min)) * ph; }
 
     // Fundo área do gráfico
-    ctx.fillStyle = '#FCFEFF';
+    ctx.fillStyle = corArea;
     ctx.fillRect(padL, padT, pw, ph);
 
     // Subgrade fina (papel milimetrado 5 divisões por tick principal)
     var subX = limX.step / 5;
     var subY = limY.step / 5;
-    ctx.strokeStyle = 'rgba(154, 52, 18, 0.065)';
+    ctx.strokeStyle = corSubGrade;
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     for (var sx = Math.ceil(limX.min / subX) * subX; sx <= limX.max + subX * 1e-6; sx += subX) {
@@ -122,7 +144,7 @@
     ctx.stroke();
 
     // Grade principal
-    ctx.strokeStyle = 'rgba(154, 52, 18, 0.16)';
+    ctx.strokeStyle = corGrade;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (var gx = limX.min; gx <= limX.max + limX.step * 1e-6; gx += limX.step) {
@@ -138,12 +160,12 @@
     ctx.stroke();
 
     // Moldura dos eixos
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = corEixo;
     ctx.lineWidth = 1.6;
     ctx.strokeRect(padL, padT, pw, ph);
 
     // Ticks numéricos
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = corTick;
     ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -158,14 +180,14 @@
     }
 
     // Título do gráfico
-    ctx.fillStyle = '#9A3412';
+    ctx.fillStyle = corTitulo;
     ctx.font = '800 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(estado.titulo || 'Análise Gráfica Experimental', padL, padT * 0.48);
 
     // Rótulo eixo X
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = corRotulo;
     ctx.font = '700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
@@ -189,7 +211,7 @@
 
       var y1 = reg.a * limX.min + reg.b;
       var y2 = reg.a * limX.max + reg.b;
-      ctx.strokeStyle = '#D97706';
+      ctx.strokeStyle = corReta;
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(mapX(limX.min), mapY(y1));
@@ -208,7 +230,7 @@
       if (estado.mostrarBarras && isFinite(p.tdy) && p.tdy > 0) {
         var pyTop = mapY(p.ty + p.tdy);
         var pyBot = mapY(p.ty - p.tdy);
-        ctx.strokeStyle = 'rgba(154, 52, 18, 0.72)';
+        ctx.strokeStyle = corBarra;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(px, pyTop);
@@ -223,16 +245,16 @@
       var isHover = (pontoDestacado === i);
       ctx.beginPath();
       ctx.arc(px, py, isHover ? 7 : 4.8, 0, Math.PI * 2);
-      ctx.fillStyle = isHover ? '#D97706' : '#9A3412';
+      ctx.fillStyle = isHover ? corReta : corPonto;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeStyle = corPontoBorda;
       ctx.stroke();
     });
 
     // Mensagem se não houver pontos
     if (!pts.length) {
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = dark ? '#94A3B8' : '#64748B';
       ctx.font = '600 13px -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -254,17 +276,17 @@
       var bx = padL + 12;
       var by = padT + 12;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-      ctx.strokeStyle = '#FED7AA';
+      ctx.fillStyle = corCaixaBg;
+      ctx.strokeStyle = corCaixaBorda;
       ctx.lineWidth = 1.2;
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeRect(bx, by, bw, bh);
 
-      ctx.fillStyle = '#9A3412';
+      ctx.fillStyle = corTitulo;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       ctx.fillText(eqStr, bx + 11, by + 8);
-      ctx.fillStyle = reg.r2 >= 0.98 ? '#15803D' : (reg.r2 >= 0.90 ? '#B45309' : '#B91C1C');
+      ctx.fillStyle = reg.r2 >= 0.98 ? corOk : (reg.r2 >= 0.90 ? corWarn : corBad);
       ctx.fillText(r2Str, bx + 11, by + 24);
     }
 
@@ -319,12 +341,12 @@
     off.height = h * scale;
     var ctx = off.getContext('2d');
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    desenharGrafico(ctx, w, h, estado, null);
+    desenharGrafico(ctx, w, h, estado, null, true);
 
     var url = off.toDataURL('image/png');
     var a = document.createElement('a');
     a.href = url;
-    a.download = nomeArquivo || 'cfis-grafico-experimental.png';
+    a.download = nomeArquivo || 'cdin-grafico-experimental.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

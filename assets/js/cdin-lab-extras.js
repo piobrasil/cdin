@@ -74,19 +74,35 @@
     // Botão PNG 2× (exportação em alta resolução com marca d'água)
     var cvEl = pane.querySelector('canvas[id]');
     if (cvEl) {
+      var bLabDados = document.createElement('button');
+      bLabDados.type = 'button';
+      bLabDados.className = 'lab-chip lab-btn-mmq';
+      bLabDados.setAttribute('title', 'Enviar série experimental desta bancada para regressão linear no Lab de Dados (MMQ)');
+      bLabDados.innerHTML = '↗ Lab de Dados';
+      bLabDados.style.marginLeft = 'auto';
+      bLabDados.addEventListener('click', function () {
+        var pag = (document.body && document.body.getAttribute('data-pagina')) || '';
+        var mm = /^modulos\/(m\d+)-/.exec(pag);
+        var mid = mm ? mm[1] : 'm0';
+        var payload = gerarSerieExperimental(mid, pane);
+        try { window.sessionStorage.setItem('cdin_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        try { window.localStorage.setItem('cdin_lab_dados_import_v1', JSON.stringify(payload)); } catch (e) {}
+        var base = (window.CFIS && window.CFIS.getBase) ? window.CFIS.getBase() : '../';
+        window.location.href = base + 'lab-dados.html?import=1';
+      });
+      tb.appendChild(bLabDados);
+
       var bPng = document.createElement('button');
       bPng.type = 'button';
       bPng.className = 'lab-chip lab-btn-png';
       bPng.setAttribute('title', 'Exportar bancada em imagem PNG 2× com marca d’água');
       bPng.innerHTML = '⬇ PNG 2×';
-      if (!meta.guia) bPng.style.marginLeft = 'auto';
       bPng.addEventListener('click', function () {
         var pid = pane.getAttribute('data-lab-pane') || cvEl.id;
         if (window.CDIN_LAB && typeof window.CDIN_LAB.exportPng === 'function') {
           window.CDIN_LAB.exportPng(cvEl.id, 'cdin-' + cvEl.id.replace(/^cv-/, '') + '-' + pid + '.png');
         }
       });
-      bPng.style.marginLeft = 'auto';
       tb.appendChild(bPng);
     }
 
@@ -254,6 +270,84 @@
         }
       });
     });
+  }
+
+  function gerarSerieExperimental(mid, pane) {
+    // Lê os primeiros sliders da bancada para gerar uma série experimental realista p/ MMQ
+    function ru(amp, idx) {
+      return amp * Math.sin((idx + 1) * 2.37 + 0.6);
+    }
+    function pt(x, y, dy) {
+      return { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), dy: Number(dy.toFixed(3)) };
+    }
+    var sliders = pane ? Array.prototype.slice.call(pane.querySelectorAll('input[type="range"]')) : [];
+    var v0 = sliders[0] ? Number(sliders[0].value) : 2;
+    var v1 = sliders[1] ? Number(sliders[1].value) : 1;
+    var lin = [], tit = '', rx = 'x', ry = 'y', modelo = 'linear', nota = '';
+
+    if (mid === 'm0') {
+      var a0 = Math.max(0.5, Math.min(6, Math.abs(v1) || 2.0));
+      tit = 'M0 — MRUV (s × t²/2)'; rx = 't²/2 (s²)'; ry = 's (m)';
+      for (var i = 1; i <= 7; i++) { var t = i * 0.8; var x = 0.5 * t * t; lin.push(pt(x, a0 * x + ru(0.35, i), 0.4)); }
+      nota = 'Série gerada da bancada M0: inclinação esperada ≈ a = ' + fmtBr(a0, 2) + ' m/s².';
+    } else if (mid === 'm1') {
+      var c = Math.max(0.5, Math.min(5, Math.abs(v0) || 1.5));
+      tit = 'M1 — Cinemática (v × t)'; rx = 't (s)'; ry = 'v (m/s)';
+      for (var i1 = 0; i1 < 7; i1++) { var t1 = i1 * 1.0; lin.push(pt(t1, c * t1 + 1.2 + ru(0.25, i1), 0.3)); }
+      nota = 'Série gerada da bancada M1: inclinação = dv/dt ≈ a média.';
+    } else if (mid === 'm2') {
+      tit = 'M2 — Reta v × t (Método Gráfico)'; rx = 't (s)'; ry = 'v (m/s)';
+      var a2 = Math.max(0.5, Math.min(5, Math.abs(v0) * 0.4 || 2.0));
+      for (var i2 = 0; i2 < 7; i2++) { lin.push(pt(i2, a2 * i2 + ru(0.3, i2), 0.35)); }
+      nota = 'Inclinação da reta fornece a aceleração constante do trecho.';
+    } else if (mid === 'm3') {
+      tit = 'M3 — Momento Linear (p × v)'; rx = 'v (m/s)'; ry = 'p (kg·m/s)';
+      var m3 = Math.max(0.5, Math.min(10, Math.abs(v0) || 3.0));
+      for (var i3 = 1; i3 <= 7; i3++) { lin.push(pt(i3 * 1.5, m3 * i3 * 1.5 + ru(0.5, i3), 0.6)); }
+      nota = 'Inclinação esperada = massa efetiva m ≈ ' + fmtBr(m3, 2) + ' kg.';
+    } else if (mid === 'm4') {
+      tit = 'M4 — Impulso Linear (J × Δt)'; rx = 'Δt (s)'; ry = 'J (N·s)';
+      var Fm = Math.max(20, Math.min(500, Math.abs(v0) * 10 || 120));
+      for (var i4 = 1; i4 <= 7; i4++) { var dt = i4 * 0.05; lin.push(pt(dt, Fm * dt + ru(0.8, i4), 1.0)); }
+      nota = 'Inclinação esperada = força média F_m ≈ ' + fmtBr(Fm, 1) + ' N.';
+    } else if (mid === 'm5') {
+      tit = 'M5 — Centrífuga (a_c × ω²)'; rx = 'ω² (rad²/s²)'; ry = 'a_c (m/s²)';
+      var r5 = Math.max(0.1, Math.min(2.0, Math.abs(v1) > 0 ? Math.abs(v1) / (Math.abs(v1) > 5 ? 10 : 1) : 0.4));
+      for (var i5 = 1; i5 <= 7; i5++) { var w2 = i5 * 20; lin.push(pt(w2, r5 * w2 + ru(0.6, i5), 0.8)); }
+      nota = 'Inclinação esperada = raio r ≈ ' + fmtBr(r5, 2) + ' m.';
+    } else if (mid === 'm6') {
+      tit = 'M6 — MCUV (ω × t)'; rx = 't (s)'; ry = 'ω (rad/s)';
+      var al6 = Math.max(0.5, Math.min(8, Math.abs(v1) > 0 ? Math.abs(v1) * 0.5 : 2.5));
+      for (var i6 = 0; i6 < 7; i6++) { lin.push(pt(i6, al6 * i6 + 2.0 + ru(0.35, i6), 0.4)); }
+      nota = 'Inclinação esperada = aceleração angular α ≈ ' + fmtBr(al6, 2) + ' rad/s².';
+    } else if (mid === 'm7') {
+      tit = 'M7 — Inércia (I × M)'; rx = 'M (kg)'; ry = 'I (kg·m²)';
+      var k2 = 0.25;
+      for (var i7 = 1; i7 <= 7; i7++) { var M7 = i7 * 2; lin.push(pt(M7, k2 * M7 + ru(0.06, i7), 0.08)); }
+      nota = 'Inclinação esperada = k² (quadrado do raio de giração).';
+    } else if (mid === 'm8') {
+      tit = 'M8 — Steiner Linearizado (I × d²)'; rx = 'd² (m²)'; ry = 'I (kg·m²)';
+      var M8 = Math.max(1, Math.min(20, Math.abs(v0) || 4.0));
+      var Icm = 0.5 * M8 * 0.16;
+      for (var i8 = 0; i8 < 7; i8++) { var d8 = i8 * 0.1; var d2 = d8 * d8; lin.push(pt(d2, Icm + M8 * d2 + ru(0.03, i8), 0.04)); }
+      nota = 'Inclinação = M (≈ ' + fmtBr(M8, 1) + ' kg) e intercepto = I_cm (≈ ' + fmtBr(Icm, 2) + ' kg·m²).';
+    } else if (mid === 'm9') {
+      tit = 'M9 — 2ª Lei na Rotação (τ × α)'; rx = 'α (rad/s²)'; ry = 'τ (N·m)';
+      var I9 = Math.max(0.2, Math.min(10, Math.abs(v0) * 0.25 || 1.5));
+      for (var i9 = 1; i9 <= 7; i9++) { var a9 = i9 * 2; lin.push(pt(a9, I9 * a9 + ru(0.25, i9), 0.3)); }
+      nota = 'Inclinação esperada = momento de inércia I ≈ ' + fmtBr(I9, 2) + ' kg·m².';
+    } else if (mid === 'm10') {
+      tit = 'M10 — Momento Angular (L × ω)'; rx = 'ω (rad/s)'; ry = 'L (kg·m²/s)';
+      var I10 = Math.max(0.5, Math.min(10, Math.abs(v0) * 0.5 || 2.0));
+      for (var i10 = 1; i10 <= 7; i10++) { var w10 = i10 * 3; lin.push(pt(w10, I10 * w10 + ru(0.4, i10), 0.5)); }
+      nota = 'Inclinação esperada = momento de inércia efetivo I ≈ ' + fmtBr(I10, 2) + ' kg·m².';
+    } else {
+      tit = 'M11 — Impulso Angular (ΔL × Δt)'; rx = 'Δt (s)'; ry = 'ΔL (N·m·s)';
+      var tm = Math.max(2, Math.min(60, Math.abs(v0) * 2 || 15));
+      for (var i11 = 1; i11 <= 7; i11++) { var dt11 = i11 * 0.5; lin.push(pt(dt11, tm * dt11 + ru(0.45, i11), 0.5)); }
+      nota = 'Inclinação esperada = torque médio τ_m ≈ ' + fmtBr(tm, 1) + ' N·m.';
+    }
+    return { titulo: tit, rotuloX: rx, rotuloY: ry, modelo: modelo, forcarOrigem: false, nota: nota, linhas: lin };
   }
 
   function init() {

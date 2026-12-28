@@ -1728,8 +1728,12 @@
     }
 
     // 5. Fallback transparente ancorado no módulo e na seção atuais
+    var temBackend = !!getWebAppUrl();
+    var avisoBackend = temBackend
+      ? 'O backend do Gemini está temporariamente indisponível — usando o **Tutor Local**.'
+      : 'O backend do Gemini ainda não está configurado via `guruWebAppUrl` — usando o **Tutor Local**.';
     if (ctx.ehInicio) {
-      return 'Estou no **Tutor Local** (o backend do Gemini ainda não está conectado via `guruWebAppUrl`).\n\n' +
+      return avisoBackend + '\n\n' +
         'Posso responder sobre os temas centrais de **Dinâmica (M0–M11)** — escolha uma sugestão abaixo ou mencione o conceito (ex.: *caixa planetária*, *Steiner*, *polia real*, *restituição*).';
     }
 
@@ -1741,8 +1745,11 @@
       : '\n\nMe conte: **(1)** quais dados você já converteu para o SI, **(2)** qual equação pretende aplicar e **(3)** em que passo travou.';
     var secTxt = ctx.secaoRotulo ? (' • *' + ctx.secaoRotulo + '*') : '';
 
-    return 'Não tenho uma resposta pronta no **Tutor Local** para essa pergunta exata — para respostas abertas com IA, é preciso conectar o proxy do Gemini em `guruWebAppUrl` (`dados/config-cfis.js`).\n\n' +
-      'Enquanto isso, em **' + formatarTituloCtx(ctx) + '**' + secTxt + ':' + eqs + dica +
+    return 'Não tenho uma resposta pronta no **Tutor Local** para essa pergunta exata. ' +
+      (temBackend
+        ? 'Tente novamente em alguns instantes para obter resposta aberta via Gemini.'
+        : 'Para respostas abertas com IA, configure o proxy do Gemini em `guruWebAppUrl` (`dados/config-cfis.js`).') +
+      '\n\nEnquanto isso, em **' + formatarTituloCtx(ctx) + '**' + secTxt + ':' + eqs + dica +
       '\n*(Dica: clique em **Copiar** no topo para levar o prompt com todo o contexto direto ao Gemini, ou use as sugestões abaixo!)*';
   }
 

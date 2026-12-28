@@ -1,7 +1,7 @@
 /* =========================================================================
    CDIN — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cdin-offline-v2026-12-28h';
+const CACHE_NAME = 'cdin-offline-v2026-12-28i';
 
 const PRECACHE_URLS = [
   "./",
@@ -126,7 +126,11 @@ const PRECACHE_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.all(PRECACHE_URLS.map((u) => cache.add(u).catch(() => {}))))
+      .then((cache) => Promise.all(PRECACHE_URLS.map((u) =>
+        cache.add(u).catch((err) => {
+          console.warn('[CDIN SW] Falha no precache:', u, err && err.message ? err.message : err);
+        })
+      )))
       .then(() => self.skipWaiting())
   );
 });

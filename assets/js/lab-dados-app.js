@@ -327,14 +327,42 @@
     }
 
     var presetUrl = (params.get('preset') || '').toLowerCase();
-    if (presetUrl && window.LAB_MATH.PRESETS[presetUrl]) {
-      aplicarPreset(presetUrl);
-    } else if (carregarLocal()) {
-      sincronizarCampos();
-      renderizarTabela();
-      recalcular();
-    } else {
-      aplicarPreset('mruv');
+    var importUrl = params.get('import') === '1';
+    var importadoOk = false;
+    if (importUrl) {
+      try {
+        var rawImp = window.sessionStorage.getItem('cdin_lab_dados_import_v1') || window.localStorage.getItem('cdin_lab_dados_import_v1');
+        if (rawImp) {
+          var imp = JSON.parse(rawImp);
+          if (imp && Array.isArray(imp.linhas) && imp.linhas.length >= 2) {
+            estado.titulo = imp.titulo || 'Dados importados da Bancada';
+            estado.rotuloX = imp.rotuloX || 'X';
+            estado.rotuloY = imp.rotuloY || 'Y';
+            estado.modelo = imp.modelo || imp.transformacao || 'linear';
+            estado.forcarOrigem = !!imp.forcarOrigem;
+            estado.linhas = imp.linhas;
+            if (byId('lab-preset-nota') && imp.nota) byId('lab-preset-nota').textContent = imp.nota;
+            sincronizarCampos();
+            renderizarTabela();
+            recalcular();
+            importadoOk = true;
+            if (window.CFIS) window.CFIS.mostrarAviso('Dados da bancada carregados no Lab de Dados!');
+          }
+          try { window.sessionStorage.removeItem('cdin_lab_dados_import_v1'); } catch (e) {}
+          try { window.localStorage.removeItem('cdin_lab_dados_import_v1'); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    if (!importadoOk) {
+      if (presetUrl && window.LAB_MATH.PRESETS[presetUrl]) {
+        aplicarPreset(presetUrl);
+      } else if (carregarLocal()) {
+        sincronizarCampos();
+        renderizarTabela();
+        recalcular();
+      } else {
+        aplicarPreset('mruv');
+      }
     }
 
     // 2. Presets
@@ -462,7 +490,7 @@
     // 9. Exportação
     byId('btn-baixar-png').addEventListener('click', function () {
       var slug = (estado.titulo || 'grafico').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      window.LAB_PLOT.exportarPNG2x(ultimoCalculo, 'cfis-' + (slug || 'dados') + '.png');
+      window.LAB_PLOT.exportarPNG2x(ultimoCalculo, 'cdin-' + (slug || 'dados') + '.png');
       if (window.CFIS) window.CFIS.mostrarAviso('Gráfico PNG 2x baixado com marca d\'água!');
     });
     byId('btn-copiar-resumo').addEventListener('click', copiarResumoTecnico);
@@ -518,6 +546,11 @@
         window.LAB_PLOT.renderizar(canvas, ultimoCalculo, hoverIdx);
       }, 100);
     });
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (ultimoCalculo) window.LAB_PLOT.renderizar(canvas, ultimoCalculo, hoverIdx);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+    }
 
     // Modal "Sobre" do Laboratório de Dados
     var btnSobre = byId('btn-lab-sobre');

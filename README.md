@@ -33,7 +33,7 @@ Derivado da arquitetura consolidada da **CFIS / CFIS2** (100% HTML5, CSS3 e JS E
 - **Guia *Saiba Mais* (`saiba-mais.html`):** 48 tópicos alinhados 1:1 com os slides (`M0`–`M11`), com SVGs físicos nítidos, ponte matemática, exemplos resolvidos e erros comuns.
 - **Folha de Fórmulas (`formulas.html`) & Gerador de Listas (`listas.html`)** dinâmicos com QR-Codes e Versão Aluno + Gabarito.
 - **Simulado Cronometrado (`simulado.html`)**, **Lab de Dados MMQ (`lab-dados.html`)** com presets **MRU / MRUV / Steiner ($I\times d^2$) / MCUV ($\omega\times t$)**, **Busca Global (`Ctrl+K` / `⌘K`)**, **Meu Progresso** (`cdin_*`), **PWA offline completo** (`manifest.json` + `sw.js`, incluindo foto e fontes `.woff2` do KaTeX).
-- **Banco de questões:** 5 Prof + 5 Aluno + 2 SPs + 21 graduadas por módulo = **396 itens**.
+- **Banco de questões:** 5 Prof + 5 Aluno + 2 SPs + 42 graduadas por módulo = **648 itens** (**504 no banco**, sendo **360 objetivas A/B/C/D = 71,4%**, com **36 diagramas SVG** técnicos em questões/SPs).
 - **Integrações Google Apps Script (arquitetura isolada — Opção A):**
   - `guruWebAppUrl` (proxy Gemini) e `classroomGoogleClientId` (OAuth público) já configurados e compartilhados com `CFIS`/`CFIS2`.
   - Web Apps próprios da disciplina já implantados via `clasp` em [scripts/cfis-forms-gas.gs](scripts/cfis-forms-gas.gs) (pasta `CDIN - Forms 2027`, templates de Dinâmica e votações `EL_CDIN_*`) e [scripts/cfis-classroom-gas.gs](scripts/cfis-classroom-gas.gs) (planilha `CDIN • Classroom 2027` e tópicos `M0`–`M11`), com as URLs `/exec` configuradas em [dados/config-cfis.js](dados/config-cfis.js).

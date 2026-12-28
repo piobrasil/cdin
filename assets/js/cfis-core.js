@@ -1316,7 +1316,7 @@
       var cod = obterCodigoModuloDaPagina(getPaginaAtual()) || 'sim';
       var slug = String(titulo || cod).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
       var link = document.createElement('a');
-      link.download = (getConfig().sigla || 'cfis').toLowerCase().replace(/\s+/g, '') + '-' + (slug || cod) + '.png';
+      link.download = (getConfig().sigla || 'cdin').toLowerCase().replace(/\s+/g, '') + '-' + (slug || cod) + '.png';
       link.href = off.toDataURL('image/png');
       link.click();
       mostrarAviso('Imagem PNG 2× exportada com marca d\'água!');
@@ -1381,7 +1381,18 @@
     if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
     if (!('serviceWorker' in navigator)) return;
     try {
-      navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
+      navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
+        if (!reg) return;
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              mostrarAviso('Nova versão da CDIN disponível! Recarregue a página para atualizar.');
+            }
+          });
+        });
+      }).catch(function () {});
     } catch (e) {}
   }
 

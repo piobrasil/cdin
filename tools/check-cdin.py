@@ -72,6 +72,11 @@ def check_html(root):
             if 'noopener' not in m.group(0).lower():
                 errors.append(f'target=_blank without noopener in {rel}: {m.group(0)[:60]}')
 
+        # Open Graph checks
+        for og in ('og:title', 'og:description', 'og:image'):
+            if f'property="{og}"' not in txt:
+                errors.append(f'Missing {og} meta tag in {rel}')
+
     return len(html_files), errors
 
 
@@ -172,7 +177,7 @@ def check_namespace_and_residuals(root):
             if "'cdin'" not in txt and '"cdin"' not in txt:
                 errors.append(f'Namespace bug in assets/js/{fname}: missing cdin detection')
 
-    # Guard against leftover "Física I" in visible HTML
+    # Guard against leftover "Física I" or visible "CFIS" in HTML text/titles
     for hf in sorted(glob.glob(os.path.join(root, '*.html')) + glob.glob(os.path.join(root, 'modulos', '*.html'))):
         rel = os.path.relpath(hf, root)
         txt = open(hf, encoding='utf-8').read()
@@ -180,6 +185,26 @@ def check_namespace_and_residuals(root):
             errors.append(f'Leftover "Física I" title in {rel}')
         if rel.startswith('modulos' + os.sep) and 'conceito-ilustra' in txt and 'ilustra-latex-badge' not in txt:
             errors.append(f'Module {rel} has .conceito-ilustra without any .ilustra-latex-badge')
+        # Check visible text for standalone CFIS (outside tags, scripts, styles)
+        vis = re.sub(r'<script\b.*?</script>', '', txt, flags=re.S | re.I)
+        vis = re.sub(r'<style\b.*?</style>', '', vis, flags=re.S | re.I)
+        vis = re.sub(r'<!--.*?-->', '', vis, flags=re.S)
+        vis = re.sub(r'<[^>]+>', ' ', vis)
+        if re.search(r'\bCFIS2?\b', vis):
+            errors.append(f'Leftover visible "CFIS" text in {rel}')
+
+    # Image size budget (prevent multi-MB assets bloating PWA precache)
+    img_dir = os.path.join(root, 'assets', 'img')
+    if os.path.isdir(img_dir):
+        for fn in sorted(os.listdir(img_dir)):
+            fp = os.path.join(img_dir, fn)
+            if os.path.isfile(fp) and os.path.getsize(fp) > 400 * 1024:
+                errors.append(f'Image exceeds 400 KB budget: assets/img/{fn} ({os.path.getsize(fp)//1024} KB)')
+
+    # Check lab-dados-app.js doesn't export with 'cfis-' prefix
+    ld_app = os.path.join(root, 'assets', 'js', 'lab-dados-app.js')
+    if os.path.exists(ld_app) and "'cfis-'" in open(ld_app, encoding='utf-8').read():
+        errors.append('Residual cfis- export prefix in assets/js/lab-dados-app.js')
 
     return errors
 
@@ -211,17 +236,50 @@ for (let i = 0; i < 12; i++) {
   bmTotal += keys.length;
 }
 let qTotal = 0;
+let bancoTotal = 0;
+let mcTotal = 0;
+let svgTotal = 0;
+const seenIds = new Set();
 for (let i = 0; i < 12; i++) {
   const q = window['M' + i + '_QUESTOES'];
-  const n = q.professor.length + q.aluno.length + q.situacoesProblema.length + q.banco.length;
-  if (n !== 33) errs.push('M' + i + '_QUESTOES count=' + n + ' (expected 33)');
-  qTotal += n;
+  if (!q || !Array.isArray(q.professor) || !Array.isArray(q.aluno) || !Array.isArray(q.situacoesProblema) || !Array.isArray(q.banco)) {
+    errs.push('M' + i + '_QUESTOES missing required arrays');
+    continue;
+  }
+  for (const x of [...q.professor, ...q.aluno]) {
+    if (!x.id || !x.enunciado || !x.gab || !x.res) errs.push('M' + i + ' prof/alu invalid: ' + (x.id || '?'));
+    if (seenIds.has(x.id)) errs.push('Duplicate ID: ' + x.id);
+    seenIds.add(x.id);
+    if (x.diagrama && /<svg/i.test(x.diagrama)) svgTotal++;
+  }
+  for (const x of q.situacoesProblema) {
+    if (!x.id || !x.titulo || !x.texto || !x.parecer) errs.push('M' + i + ' SP invalid: ' + (x.id || '?'));
+    if (seenIds.has(x.id)) errs.push('Duplicate ID: ' + x.id);
+    seenIds.add(x.id);
+    if (x.diagrama && /<svg/i.test(x.diagrama)) svgTotal++;
+  }
+  let modMc = 0;
+  for (const x of q.banco) {
+    if (!x.id || !x.nivel || !x.q || !x.gab || !x.res) errs.push('M' + i + ' banco invalid: ' + (x.id || '?'));
+    if (seenIds.has(x.id)) errs.push('Duplicate ID: ' + x.id);
+    seenIds.add(x.id);
+    if (Array.isArray(x.alternativas)) {
+      if (x.alternativas.length !== 4 || new Set(x.alternativas).size !== 4) errs.push('Invalid alternativas: ' + x.id);
+      if (!(x.correta >= 0 && x.correta <= 3) || x.alternativas[x.correta] !== x.gab) errs.push('Invalid correta index: ' + x.id);
+      modMc++;
+    }
+    if (x.diagrama && /<svg/i.test(x.diagrama)) svgTotal++;
+  }
+  if (q.banco.length < 40) errs.push('M' + i + ' banco count=' + q.banco.length + ' (<40)');
+  if (modMc / q.banco.length < 0.6) errs.push('M' + i + ' objective ratio=' + (modMc / q.banco.length).toFixed(2) + ' (<0.60)');
+  bancoTotal += q.banco.length;
+  mcTotal += modMc;
+  qTotal += q.professor.length + q.aluno.length + q.situacoesProblema.length + q.banco.length;
 }
 if ((window.CFIS_BUSCA_TOPICOS || []).length < 48) {
   errs.push('CFIS_BUSCA_TOPICOS too small: ' + (window.CFIS_BUSCA_TOPICOS || []).length);
 }
-// Verify cdin namespace in cfis-progresso-ui / simulado logic is valid (checked statically too)
-console.log(JSON.stringify({ ok: errs.length === 0, errs, bmTotal, qTotal }));
+console.log(JSON.stringify({ ok: errs.length === 0, errs, bmTotal, qTotal, bancoTotal, mcTotal, svgTotal }));
 """
     proc = subprocess.run(['node', '-e', script], cwd=root, capture_output=True, text=True)
     if proc.returncode != 0:
@@ -248,7 +306,10 @@ def main():
     errors = e_js + e_html + e_mod + e_sw + e_ns + e_rt
     print(f'[OK] JS checked: {n_js} | HTML checked: {n_html} | Modules checked: {n_mod} | SW precache: {n_sw}')
     if rt_info:
-        print(f'[OK] Runtime data: bancadas={rt_info.get("bmTotal")} | questoes={rt_info.get("qTotal")}')
+        bt = rt_info.get("bancoTotal") or 0
+        mt = rt_info.get("mcTotal") or 0
+        pct = f" ({100*mt/bt:.1f}%)" if bt else ""
+        print(f'[OK] Runtime data: bancadas={rt_info.get("bmTotal")} | questoes={rt_info.get("qTotal")} (banco={bt}, objetivas={mt}{pct}) | svgs_q={rt_info.get("svgTotal")}')
     for w in w_mod:
         print(f'[WARN] {w}')
     for e in errors:

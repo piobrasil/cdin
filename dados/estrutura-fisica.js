@@ -286,122 +286,159 @@
   var REVISAO_POR_MODULO = {
     m0: {
       sintese: [
-        'MRU: $s(t) = s_0 + vt$. MRUV: $v = v_0 + at$, $s = s_0 + v_0 t + \\frac{1}{2}at^2$, $v^2 = v_0^2 + 2a\\Delta s$.',
-        '2ª Lei de Newton: $\\vec{F}_R = m\\vec{a}$. Sempre desenhe o <strong>DCL</strong> antes de equacionar!'
+        '<strong>MRU ($a = 0$):</strong> $s(t) = s_0 + vt$, $\\Delta s = v\\Delta t$ ($v$ em $\\text{m/s}$, $s$ em $\\text{m}$, $t$ em $\\text{s}$).',
+        '<strong>MRUV ($a = \\text{cte}$):</strong> $v = v_0 + at$; $\\;s = s_0 + v_0 t + \\frac{1}{2}at^2$; $\\;v^2 = v_0^2 + 2a\\Delta s$; $\\;\\Delta s = \\frac{v_0+v}{2}t$.',
+        '<strong>Frenagem com reação:</strong> $d_{\\text{parada}} = v_0 t_r + \\frac{v_0^2}{2|a|}$ (parcela de frenagem quadruplica quando $v_0$ dobra).',
+        '<strong>2ª Lei de Newton:</strong> $\\sum \\vec{F} = m\\vec{a}$ ($1\\,\\text{N} = 1\\,\\text{kg}\\cdot\\text{m/s}^2$), $P = mg$ ($g \\approx 9{,}81\\,\\text{m/s}^2$). Sempre desenhe o <strong>DCL</strong> antes de projetar.'
       ],
       resgate: [
         '<strong>Conversão rápida:</strong> $\\text{km/h} \\xrightarrow{\\div 3{,}6} \\text{m/s}$ e $\\text{m/s} \\xrightarrow{\\times 3{,}6} \\text{km/h}$.',
-        '<strong>Deslocamento vs. distância:</strong> $\\Delta s = s_f - s_i$ pode ser negativo; distância percorrida é sempre $\\ge 0$.'
+        '<strong>Deslocamento vs. distância:</strong> $\\Delta s = s_f - s_i$ carrega sinal; distância percorrida é sempre $\\ge 0$.',
+        '<strong>Plano inclinado:</strong> $P_x = mg\\sin\\theta$ (paralelo) e $P_y = mg\\cos\\theta$ (normal). Convenção fixa: eixo $+x$ no sentido do movimento.'
       ]
     },
     m1: {
       sintese: [
-        'Derivação: $v(t) = \\frac{ds}{dt}$ e $a(t) = \\frac{dv}{dt} = \\frac{d^2s}{dt^2}$. Integração: $\\Delta v = \\int a\\,dt$ e $\\Delta s = \\int v\\,dt$.',
-        'Regra da cadeia: $a\\,ds = v\\,dv \\implies \\int_{s_0}^s a\\,ds = \\frac{1}{2}(v^2 - v_0^2)$.'
+        '<strong>Derivação:</strong> $v(t) = \\frac{ds}{dt}$ e $a(t) = \\frac{dv}{dt} = \\frac{d^2s}{dt^2}$ ($[s]=\\text{m}$, $[v]=\\text{m/s}$, $[a]=\\text{m/s}^2$).',
+        '<strong>Integração no tempo:</strong> $v(t) = v_0 + \\int_{t_0}^{t} a(t\')\\,dt\'$ e $s(t) = s_0 + \\int_{t_0}^{t} v(t\')\\,dt\'$.',
+        '<strong>Regra da cadeia (sem tempo explícito):</strong> $a\\,ds = v\\,dv \\implies \\int_{s_0}^{s} a(s\')\\,ds\' = \\frac{1}{2}(v^2 - v_0^2)$.',
+        '<strong>Distância total em $[t_1,t_2]$:</strong> $d = \\int_{t_1}^{t_2} |v(t)|\\,dt$ (particione nos instantes em que $v(t)=0$).'
       ],
       resgate: [
         '<strong>Regra da potência:</strong> $\\frac{d}{dt}(ct^n) = cnt^{n-1}$ e $\\int ct^n\\,dt = \\frac{ct^{n+1}}{n+1} + C$ ($n\\neq -1$).',
-        '<strong>Inversão de sentido:</strong> verifique sempre as raízes de $v(t)=0$ dentro do intervalo antes de calcular a distância total!'
+        '<strong>Extremos:</strong> $s_{\\max/\\min}$ ocorre onde $v(t)=0$ ($a<0$ máximo, $a>0$ mínimo); $v_{\\max/\\min}$ onde $a(t)=0$.',
+        '<strong>Erro clássico:</strong> confundir deslocamento $\\Delta s = s(t_2)-s(t_1)$ com distância total quando há inversão de sentido.'
       ]
     },
     m2: {
       sintese: [
-        '<strong>Inclinação</strong> da tangente: $s\\text{–}t \\to v(t)$ e $v\\text{–}t \\to a(t)$.',
-        '<strong>Área</strong> sob a curva: $a\\text{–}t \\to \\Delta v$ e $v\\text{–}t \\to \\Delta s$ (áreas abaixo do eixo são negativas!).'
+        '<strong>Inclinação da tangente (derivada gráfica):</strong> $s\\text{–}t \\xrightarrow{\\text{tg}} v(t)$ e $v\\text{–}t \\xrightarrow{\\text{tg}} a(t)$.',
+        '<strong>Área sob a curva (integral gráfica):</strong> $a\\text{–}t \\xrightarrow{\\text{área}} \\Delta v$ e $v\\text{–}t \\xrightarrow{\\text{área}} \\Delta s$.',
+        '<strong>Sinal das áreas:</strong> regiões acima do eixo somam ($+$); abaixo do eixo subtraem ($-$) no deslocamento e em $\\Delta v$.',
+        '<strong>Grau das curvas:</strong> se $a(t)$ é constante (grau 0), $v(t)$ é reta (grau 1) e $s(t)$ é parábola (grau 2).'
       ],
       resgate: [
-        '<strong>Áreas básicas:</strong> retângulo $b\\cdot h$, triângulo $\\frac{b\\cdot h}{2}$ e trapézio $\\frac{(B+b)\\cdot h}{2}$.',
-        '<strong>Continuidade:</strong> em trechos consecutivos (piecewise), a posição e a velocidade final de um trecho viram a condição inicial do próximo.'
+        '<strong>Áreas geométricas:</strong> retângulo $b\\cdot h$; triângulo $\\frac{b\\cdot h}{2}$; trapézio $\\frac{(B+b)\\cdot h}{2}$.',
+        '<strong>Continuidade:</strong> em movimentos por partes (piecewise), o valor final de um trecho é a condição inicial do trecho seguinte.',
+        '<strong>Concavidade em $s\\text{–}t$:</strong> voltada para cima $\\implies a>0$; para baixo $\\implies a<0$; ponto de inflexão $\\implies a=0$.'
       ]
     },
     m3: {
       sintese: [
-        'Momento linear: $\\vec{p} = m\\vec{v}$ ($\\text{kg}\\cdot\\text{m/s}$). Sem forças externas: $\\sum m_i \\vec{v}_{i,\\text{antes}} = \\sum m_i \\vec{v}_{i,\\text{depois}}$.',
-        'Coeficiente de restituição: $e = \\frac{v_{B2} - v_{A2}}{v_{A1} - v_{B1}}$ ($e=1$ elástica; $0<e<1$ inelástica; $e=0$ perf. inelástica).'
+        '<strong>Momento linear:</strong> $\\vec{p} = m\\vec{v}$ ($\\text{kg}\\cdot\\text{m/s}$). Para um sistema: $\\vec{P} = \\sum m_i\\vec{v}_i$.',
+        '<strong>Conservação ($\\sum \\vec{F}_{\\text{ext}} = 0$):</strong> $m_A v_{A1} + m_B v_{B1} = m_A v_{A2} + m_B v_{B2}$.',
+        '<strong>Restituição (impacto 1D):</strong> $e = \\frac{v_{B2}-v_{A2}}{v_{A1}-v_{B1}}$ ($e=1$ elástica; $0<e<1$ inelástica; $e=0$ perf. inelástica).',
+        '<strong>Perfeitamente inelástica ($e=0$):</strong> $v_f = \\frac{m_A v_{A1} + m_B v_{B1}}{m_A + m_B}$; perda $\\Delta K = K_f - K_i < 0$.'
       ],
       resgate: [
-        '<strong>Cuidado com sinais!</strong> Adote um sentido positivo fixo (ex.: direita $+$, esquerda $-$) para todas as velocidades na colisão 1D.',
-        '<strong>Energia cinética:</strong> $K = \\frac{1}{2}mv^2$ só se conserva em colisões elásticas ($e=1$).'
+        '<strong>Convenção de sinais:</strong> fixe direita ($+$) e esquerda ($-$) para <em>todas</em> as velocidades antes e depois da colisão.',
+        '<strong>Energia cinética:</strong> $K = \\frac{1}{2}mv^2$ ($\\text{J}$) só se conserva em colisões elásticas ($e=1$).',
+        '<strong>Caso clássico ($e=1$, $m_A=m_B$):</strong> os corpos trocam suas velocidades ($v_{A2}=v_{B1}$, $v_{B2}=v_{A1}$).'
       ]
     },
     m4: {
       sintese: [
-        'Impulso linear: $\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_m \\Delta t$ ($\\text{N}\\cdot\\text{s} = \\text{kg}\\cdot\\text{m/s}$).',
-        'Teorema do Impulso: $\\vec{J} = \\Delta\\vec{p} = m\\vec{v}_f - m\\vec{v}_i$ (área sob o gráfico $F\\text{–}t$).'
+        '<strong>Impulso linear:</strong> $\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\vec{F}_{\\text{méd}}\\,\\Delta t$ ($\\text{N}\\cdot\\text{s} = \\text{kg}\\cdot\\text{m/s}$).',
+        '<strong>Teorema do Impulso:</strong> $\\vec{J} = \\Delta \\vec{p} = m\\vec{v}_f - m\\vec{v}_i$ (área líquida sob o gráfico $F\\text{–}t$).',
+        '<strong>Força média de impacto:</strong> $F_{\\text{méd}} = \\frac{\\Delta p}{\\Delta t}$ (mesmo $\\Delta p$, maior $\\Delta t \\implies$ menor pico de força).',
+        '<strong>Pulso triangular:</strong> se $F_{\\max}$ ocorre por duração $\\Delta t$, $J = \\frac{1}{2}F_{\\max}\\Delta t = F_{\\text{méd}}\\Delta t \\implies F_{\\max} = 2F_{\\text{méd}}$.'
       ],
       resgate: [
-        '<strong>Rebote:</strong> se uma bola bate a $+v$ e volta a $-v$, $\\Delta p = m(-v) - m(+v) = -2mv$ (dobra o módulo!).',
-        '<strong>Projeto de segurança:</strong> para um mesmo $\\Delta p$, aumentar $\\Delta t$ (airbag, para-choque) reduz drasticamente $F_m$.'
+        '<strong>Rebote:</strong> impacto a $+v$ com retorno a $-v$ gera $\\Delta p = m(-v)-m(+v) = -2mv$ (dobra o impulso!).',
+        '<strong>Unidades:</strong> $\\text{ms} \\xrightarrow{\\div 1000} \\text{s}$ antes de calcular $F_{\\text{méd}} = J/\\Delta t$.',
+        '<strong>Força líquida:</strong> em quedas verticais, lembre que $J_{\\text{solo}} - P\\Delta t = \\Delta p$ (desprezar peso só se $F_{\\text{imp}} \\gg P$).'
       ]
     },
     m5: {
       sintese: [
-        'Angular: $\\omega = \\frac{d\\theta}{dt}$, $\\alpha = \\frac{d\\omega}{dt}$, $T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$.',
-        'Linear–angular: $s = \\theta r$, $v = \\omega r$, $a_t = \\alpha r$, $a_c = \\omega^2 r = \\frac{v^2}{r}$ e $a = \\sqrt{a_t^2 + a_c^2}$.'
+        '<strong>Cinemática angular:</strong> $\\omega = \\frac{d\\theta}{dt}$ ($\\text{rad/s}$), $\\alpha = \\frac{d\\omega}{dt}$ ($\\text{rad/s}^2$), $T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$.',
+        '<strong>Relação linear–angular:</strong> $s = \\theta r$, $\\;v = \\omega r$, $\\;a_t = \\alpha r$, $\\;a_c = \\omega^2 r = \\frac{v^2}{r}$.',
+        '<strong>Aceleração resultante:</strong> $\\vec{a} = \\vec{a}_t + \\vec{a}_c$, com módulo $a = \\sqrt{a_t^2 + a_c^2}$ ($\\vec{a}_t \\perp \\vec{a}_c$).',
+        '<strong>No MCU ($\\alpha = 0$):</strong> $a_t = 0$, $\\omega = \\text{cte}$, mas $a_c = \\omega^2 r \\neq 0$ (direção de $\\vec{v}$ varia).'
       ],
       resgate: [
-        '<strong>Unidades obrigatórias:</strong> $\\text{rpm} \\xrightarrow{\\div 60} \\text{Hz}$ e $\\omega = 2\\pi f = \\frac{2\\pi N}{60}\\,\\text{rad/s}$.',
-        '<strong>Graus → radianos:</strong> $1\\,\\text{volta} = 360^\\circ = 2\\pi\\,\\text{rad}$. Nunca misture graus com $v = \\omega r$!'
+        '<strong>Conversão obrigatória:</strong> $\\omega = 2\\pi f = \\frac{2\\pi N}{60}\\,\\text{rad/s}$ ($N$ em rpm) e $1\\,\\text{volta} = 2\\pi\\,\\text{rad} = 360^\\circ$.',
+        '<strong>Erro comum:</strong> usar graus ou rpm diretamente em $v = \\omega r$ ou $a_c = \\omega^2 r$ — converta sempre para $\\text{rad/s}$ e $\\text{m}$!',
+        '<strong>Direção:</strong> $\\vec{a}_c$ aponta sempre para o centro da trajetória; $\\vec{a}_t$ acompanha $\\vec{v}$ (acelera) ou se opõe (freia).'
       ]
     },
     m6: {
       sintese: [
-        'MCUV ($\\alpha$ cte): $\\omega = \\omega_0 + \\alpha t$, $\\theta = \\theta_0 + \\omega_0 t + \\frac{1}{2}\\alpha t^2$, $\\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$.',
-        'Transmissões: <strong>correia/engrenagem</strong> $\\to v_1=v_2$ ($\\omega_1 r_1 = \\omega_2 r_2$); <strong>eixo comum</strong> $\\to \\omega_1 = \\omega_2$.'
+        '<strong>MCUV ($\\alpha = \\text{cte}$):</strong> $\\omega = \\omega_0 + \\alpha t$; $\\;\\theta = \\theta_0 + \\omega_0 t + \\frac{1}{2}\\alpha t^2$; $\\;\\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$.',
+        '<strong>Número de voltas:</strong> $n = \\frac{\\Delta\\theta}{2\\pi}$ (com $\\Delta\\theta$ em $\\text{rad}$).',
+        '<strong>Correia / Engrenagem ($v_1 = v_2$):</strong> $\\omega_1 r_1 = \\omega_2 r_2$ e $\\alpha_1 r_1 = \\alpha_2 r_2$; razão $i = \\frac{\\omega_1}{\\omega_2} = \\frac{r_2}{r_1} = \\frac{Z_2}{Z_1}$.',
+        '<strong>Eixo coaxial (mesmo eixo):</strong> $\\omega_1 = \\omega_2$ e $\\alpha_1 = \\alpha_2$ (mas $v_i = \\omega r_i$ varia com o raio).'
       ],
       resgate: [
-        '<strong>Sentido de giro:</strong> correia aberta e eixo comum mantêm o sentido; engrenagens externas e correia cruzada invertem o sentido!',
-        '<strong>Engrenagens:</strong> $\\frac{\\omega_1}{\\omega_2} = \\frac{r_2}{r_1} = \\frac{N_2}{N_1}$ (número de dentes $N$).'
+        '<strong>Sentido de giro:</strong> correia aberta e eixo comum mantêm o sentido; engrenagens externas e correia cruzada <em>invertem</em> o sentido.',
+        '<strong>Trem composto (multi-estágio):</strong> $i_{\\text{total}} = i_1 \\cdot i_2 \\cdots i_k$ (multiplique as razões dos pares engrenados).',
+        '<strong>Engrenagem ociosa (intermediária):</strong> altera o sentido de giro final, mas não altera a razão de velocidades entre entrada e saída.'
       ]
     },
     m7: {
       sintese: [
-        'Partículas: $I = \\sum m_i r_i^2$. Contínuo: $I = \\int r^2\\,dm$ ($\\text{kg}\\cdot\\text{m}^2$). Raio de giração: $I = m k^2 \\implies k = \\sqrt{I/m}$.',
-        'Clássicos (pelo CM): anel $mR^2$; disco/cilindro $\\frac{1}{2}mR^2$; esfera maciça $\\frac{2}{5}mR^2$; barra $\\frac{1}{12}mL^2$ (ponta $\\frac{1}{3}mL^2$).'
+        '<strong>Definição:</strong> partículas $I = \\sum m_i r_i^2$; contínuo $I = \\int r^2\\,dm$ ($\\text{kg}\\cdot\\text{m}^2$). Raio de giração: $k = \\sqrt{I/m}$.',
+        '<table style="width:100%;border-collapse:collapse;font-size:0.78rem;margin-top:0.35rem;">' +
+          '<thead><tr style="border-bottom:1.5px solid var(--border-strong);text-align:left;"><th style="padding:2px 4px;">Corpo (eixo pelo CM)</th><th style="padding:2px 4px;">$I_{\\text{cm}}$</th><th style="padding:2px 4px;">$k$</th></tr></thead>' +
+          '<tbody>' +
+          '<tr style="border-bottom:1px solid var(--border-color);"><td style="padding:2px 4px;">Anel / casca cilíndrica fina</td><td style="padding:2px 4px;">$mR^2$</td><td style="padding:2px 4px;">$R$</td></tr>' +
+          '<tr style="border-bottom:1px solid var(--border-color);"><td style="padding:2px 4px;">Disco / cilindro maciço</td><td style="padding:2px 4px;">$\\frac{1}{2}mR^2$</td><td style="padding:2px 4px;">$0{,}707R$</td></tr>' +
+          '<tr style="border-bottom:1px solid var(--border-color);"><td style="padding:2px 4px;">Cilindro oco ($R_{\\text{int}}, R_{\\text{ext}}$)</td><td style="padding:2px 4px;">$\\frac{1}{2}m(R_{\\text{int}}^2 + R_{\\text{ext}}^2)$</td><td style="padding:2px 4px;">$\\sqrt{\\frac{R_1^2+R_2^2}{2}}$</td></tr>' +
+          '<tr style="border-bottom:1px solid var(--border-color);"><td style="padding:2px 4px;">Esfera maciça / casca esférica</td><td style="padding:2px 4px;">$\\frac{2}{5}mR^2$ / $\\frac{2}{3}mR^2$</td><td style="padding:2px 4px;">$0{,}632R$ / $0{,}816R$</td></tr>' +
+          '<tr><td style="padding:2px 4px;">Barra delgada (CM / ponta)</td><td style="padding:2px 4px;">$\\frac{1}{12}mL^2$ / $\\frac{1}{3}mL^2$</td><td style="padding:2px 4px;">$0{,}289L$ / $0{,}577L$</td></tr>' +
+          '</tbody></table>'
       ],
       resgate: [
-        '<strong>Atenção ao eixo:</strong> o mesmo corpo possui valores diferentes de $I$ dependendo do eixo escolhido.',
-        '<strong>Significado físico:</strong> quanto mais massa afastada do eixo, maior $I$ e maior a inércia à rotação.'
+        '<strong>Atenção ao eixo:</strong> $I$ depende sempre da posição e orientação do eixo de rotação (não é propriedade fixa do corpo).',
+        '<strong>Ranking de inércia (mesmos $m, R$):</strong> esfera maciça ($0{,}4$) &lt; disco ($0{,}5$) &lt; casca esférica ($0{,}67$) &lt; anel ($1{,}0$).'
       ]
     },
     m8: {
       sintese: [
-        'Teorema dos Eixos Paralelos (Steiner): $I = I_{\\text{cm}} + Md^2$ ($d$ = distância perpendicular entre os dois eixos paralelos).',
-        'Corpos compostos: $I_{\\text{total}} = \\sum I_i$ (e furos/vazios entram subtraindo!).'
+        '<strong>Teorema de Steiner:</strong> $I_O = I_{\\text{cm}} + Md^2$, onde $d$ é a distância perpendicular entre o eixo paralelo em $O$ e o eixo pelo CM.',
+        '<strong>Corpos compostos:</strong> $I_{\\text{total}} = \\sum_i I_{i,O}$ (todo termo já transladado para o <em>mesmo</em> eixo $O$).',
+        '<strong>Peças com furo/recorte:</strong> calcule $I_{\\text{cheio}} - I_{\\text{furo}}$ (ambos referidos ao eixo $O$!).',
+        '<strong>Forma parabólica:</strong> o gráfico $I(d)$ é parábola com vértice em $(0, I_{\\text{cm}})$; linearizando $I \\times d^2$, inclinação $= M$ e intercepto $= I_{\\text{cm}}$.'
       ],
       resgate: [
-        '<strong>Regra de ouro:</strong> o teorema só é válido se um dos eixos passar <em>exatamente</em> pelo centro de massa (CM)!',
+        '<strong>Regra de ouro:</strong> Steiner <em>exige</em> que um dos eixos passe exatamente pelo CM! Para ir de $A \\to B$, passe pelo CM: $I_B = I_A - Md_A^2 + Md_B^2$.',
         '<strong>Mínimo absoluto:</strong> $I_{\\text{cm}}$ é sempre o menor momento de inércia entre todos os eixos paralelos.'
       ]
     },
     m9: {
       sintese: [
-        'Torque: $\\tau = rF\\sin\\theta = F\\,d_\\perp$ ($\\text{N}\\cdot\\text{m}$). 2ª Lei para rotação: $\\sum \\tau = I\\alpha$.',
-        'Energia e potência: $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$, $W = \\int \\tau\\,d\\theta$ ($= \\tau\\Delta\\theta$ se cte), $P = \\tau\\omega$ ($\\text{W}$).'
+        '<strong>Torque:</strong> $\\tau = rF\\sin\\theta = F\\,d_\\perp$ ($\\text{N}\\cdot\\text{m}$; anti-horário $+$, horário $-$).',
+        '<strong>2ª Lei na rotação:</strong> $\\sum \\tau_O = I_O \\alpha$ ($I$ em $\\text{kg}\\cdot\\text{m}^2$, $\\alpha$ em $\\text{rad/s}^2$).',
+        '<strong>Trabalho e energia:</strong> $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$ ($\\text{J}$); $W = \\int \\tau\\,d\\theta$ ($= \\tau\\Delta\\theta$ se $\\tau$ cte).',
+        '<strong>Potência mecânica:</strong> $P = \\tau\\omega$ ($\\text{W}$); em rolamento puro sem deslizar: $v_{\\text{cm}} = \\omega R$ e $K = \\frac{1}{2}mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$.'
       ],
       resgate: [
-        '<strong>Polias reais:</strong> quando a polia tem massa, as trações dos dois lados são <em>diferentes</em> ($T_1 \\neq T_2$), pois $(T_1 - T_2)R = I\\alpha$.',
-        '<strong>Potência em RPM:</strong> converta sempre $\\omega$ para $\\text{rad/s}$ antes de usar $P = \\tau\\omega$.'
+        '<strong>Polia real (com massa):</strong> trações nos dois ramos são <em>diferentes</em> ($T_1 \\neq T_2$), pois $(T_1 - T_2)R = I\\alpha$.',
+        '<strong>Potência em RPM:</strong> converta $\\omega = \\frac{2\\pi N}{60}\\,\\text{rad/s}$ antes de usar $P = \\tau\\omega$; $1\\,\\text{cv} \\approx 735{,}5\\,\\text{W}$, $1\\,\\text{hp} \\approx 745{,}7\\,\\text{W}$.'
       ]
     },
     m10: {
       sintese: [
-        'Momento angular: partícula $\\vec{L} = \\vec{r}\\times\\vec{p}$ ($L = mvr\\sin\\theta$); corpo rígido $L = I\\omega$ ($\\text{kg}\\cdot\\text{m}^2/\\text{s}$).',
-        'Relação dinâmica: $\\sum \\tau_{\\text{ext}} = \\frac{dL}{dt}$. Se $\\sum \\tau_{\\text{ext}} = 0$: $I_i\\omega_i = I_f\\omega_f$.'
+        '<strong>Momento angular:</strong> partícula $\\vec{L} = \\vec{r}\\times\\vec{p}$ ($L = mvr\\sin\\theta = mv\\,d_\\perp$); corpo rígido $L = I\\omega$ ($\\text{kg}\\cdot\\text{m}^2/\\text{s}$).',
+        '<strong>Teorema dinâmico:</strong> $\\sum \\tau_{\\text{ext}} = \\frac{dL}{dt}$.',
+        '<strong>Conservação ($\\sum \\tau_{\\text{ext}} = 0$):</strong> $I_i\\omega_i = I_f\\omega_f$ (ou $\\sum I_k\\omega_k = \\text{cte}$).',
+        '<strong>Acoplamento coaxial:</strong> $\\omega_f = \\frac{I_1\\omega_1 + I_2\\omega_2}{I_1 + I_2}$ (analogo à colisão perfeitamente inelástica!).'
       ],
       resgate: [
-        '<strong>Conservação de $L$ vs. $K$:</strong> se $I$ diminui ($I_f < I_i$), $\\omega$ aumenta na mesma proporção, mas $K_{\\text{rot}} = \\frac{L^2}{2I}$ <em>aumenta</em> (trabalho interno!).',
-        '<strong>Partícula em linha reta:</strong> mesmo andando reto, uma partícula tem momento angular $L = mv\\,d_\\perp$ em relação a um pivô fora da linha.'
+        '<strong>$L$ vs. $K_{\\text{rot}}$:</strong> $K_{\\text{rot}} = \\frac{L^2}{2I}$. Se $L$ se conserva e $I$ cai pela metade, $\\omega$ e $K_{\\text{rot}}$ <em>dobram</em> (trabalho muscular/interno!).',
+        '<strong>Partícula em linha reta:</strong> mesmo com trajetória retilínea, tem $L = mv\\,d_\\perp \\neq 0$ em relação a qualquer ponto fora da reta.'
       ]
     },
     m11: {
       sintese: [
-        'Impulso angular: $\\mathcal{J}_\\theta = \\int_{t_1}^{t_2} \\tau(t)\\,dt = \\Delta L = I\\omega_f - I\\omega_i$ ($\\text{N}\\cdot\\text{m}\\cdot\\text{s}$).',
-        'Impactos excêntricos em barra com pino: conserva-se $L$ em torno do pino (e não $p$, pois o pino gera reação impulsiva!).'
+        '<strong>Impulso angular:</strong> $\\mathcal{J}_\\theta = \\int_{t_1}^{t_2} \\tau(t)\\,dt = \\tau_{\\text{méd}}\\,\\Delta t$ ($\\text{N}\\cdot\\text{m}\\cdot\\text{s} = \\text{kg}\\cdot\\text{m}^2/\\text{s}$).',
+        '<strong>Teorema do Impulso Angular:</strong> $\\mathcal{J}_\\theta = \\Delta L = I\\omega_f - I\\omega_i$ (área líquida sob o gráfico $\\tau\\text{–}t$).',
+        '<strong>Com $I$ constante e $\\tau$ variável:</strong> $\\omega(t) = \\omega_0 + \\frac{1}{I}\\int_{t_0}^{t} \\tau(t\')\\,dt\'$.',
+        '<strong>Impacto excêntrico (barra com pino):</strong> conserva-se $L$ em torno do pino $O$ ($m v_1 d = I_O\\omega_2 + m v_2 d$), usando $e = \\frac{\\omega_2 d - v_2}{v_1}$.'
       ],
       resgate: [
-        '<strong>Integração do torque:</strong> para $\\tau(t) = at^2 + b$, integre termo a termo entre $t_1$ e $t_2$ para achar $\\Delta L$.',
-        '<strong>Coeficiente de restituição angular:</strong> use as velocidades lineares no ponto de impacto ($v_{\\text{barra}} = \\omega\\,d$).'
+        '<strong>Por que $p$ não se conserva no pino?</strong> Porque o pino exerce força impulsiva externa — mas seu braço em relação a $O$ é zero ($\\tau_O = 0$), preservando $L_O$!',
+        '<strong>Sinal do torque frenante:</strong> se $\\omega_0 > 0$ e o freio atua contra o giro, $\\tau < 0$ e $\\mathcal{J}_\\theta < 0$, reduzindo $L$.'
       ]
     }
   };
