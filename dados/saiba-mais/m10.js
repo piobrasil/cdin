@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Precessão Giroscópica & Rodas de Reação Espaciais",
+    "subtitulo": "Por que um pião não cai de lado — e como o Telescópio Hubble aponta para estrelas sem gastar combustível.",
+    "ondeQuebra": {
+      "resumo": "No caso escalar ($L = I\\omega$), um torque paralelo ao eixo apenas acelera ou freia o giro. Quando o torque é <strong>perpendicular</strong> ao momento angular $\\vec{L}$, ele muda a <em>direção</em> de $\\vec{L}$ — nascendo a <strong>precessão giroscópica</strong>:",
+      "eq": "$$\\vec{\\tau} = \\frac{d\\vec{L}}{dt} = \\vec{\\Omega}_p \\times \\vec{L} \\implies \\Omega_p \\approx \\frac{\\tau}{I\\omega}$$",
+      "pontos": [
+        "<strong>Regra contra-intuitiva:</strong> empurrar o eixo de um giroscópio rápido para a frente faz o eixo virar <em>de lado</em> (perpendicular ao torque aplicado!).",
+        "<strong>Satélites e telescópios espaciais:</strong> usam <em>rodas de reação</em> (reaction wheels) — para girar a nave para a direita, basta acelerar uma roda interna para a esquerda ($\\Delta L_{\\text{total}} = 0$!).",
+        "<strong>Dessaturação:</strong> ao absorver torques externos pequenos (vento solar), a roda chega perto do limite de RPM e precisa ser descarregada com propulsores ou magnetorquers."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Astrodinâmica & Controle de Atitude",
+        "texto": "Rodas de reação, CMGs (Control Moment Gyroscopes) na Estação Espacial e pontaria de alta precisão."
+      },
+      {
+        "disciplina": "Dinâmica de Motocicletas & Bicicletas",
+        "texto": "Contra-esterço (counter-steering) e efeito giroscópico somado à geometria de cáster/trail."
+      },
+      {
+        "disciplina": "Mecânica Quântica",
+        "texto": "Precessão de Larmor de spins nucleares — princípio físico da ressonância magnética médica (RM)!"
+      }
+    ],
+    "desafio": {
+      "titulo": "Como girar um satélite em órbita sem nenhuma gota de propelente?",
+      "enunciado": "Um satélite de $500\\,\\mathrm{kg}$ ($I_{\\text{sat}} = 200\\,\\mathrm{kg\\cdot m^2}$) carrega uma roda de reação de $I_r = 0{,}2\\,\\mathrm{kg\\cdot m^2}$ no seu centro. Para apontar o satélite $90^\\circ$ para o lado, o computador gira a roda até $3000\\,\\mathrm{RPM}$ e depois a freia. <strong>Em que sentido o satélite gira</strong> — e qual ordem de grandeza da velocidade angular do satélite enquanto a roda está em $3000\\,\\mathrm{RPM}$?",
+      "criterios": [
+        "Aplicar conservação do momento angular total ($I_{\\text{sat}}\\omega_{\\text{sat}} + I_r\\omega_r = 0$) no sentido <em>oposto</em> ao da roda.",
+        "Converter $3000\\,\\mathrm{RPM} \\approx 314\\,\\mathrm{rad/s}$ e achar $|\\omega_{\\text{sat}}| \\approx 0{,}314\\,\\mathrm{rad/s}$ (~$18^\\circ/\\mathrm{s}$, portanto ~5 s para girar $90^\\circ$!).",
+        "Lembrar de incluir a fase de <em>frenagem</em> da roda para parar o satélite exatamente no ângulo desejado."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Momento Angular (M10 - CDIN): usar uma roda de reação (I_r = 0,2 kg·m² a 3000 RPM) para apontar um satélite (I_sat = 200 kg·m²) em 90°. Me guie com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Feynman Lectures Vol. 1 — Cap. 20 (Rotação no Espaço)",
+        "texto": "Explicação inesquecível de precessão, nutação e estabilização giroscópica."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Cap. 19.3 e 21.6",
+        "texto": "Conservação de momento angular e movimento giroscópico estacionário."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Cadeira giratória + halteres (Phyphox)",
+        "texto": "Filme/grave $\\omega(t)$ abrindo e fechando os braços numa cadeira giratória e confira se $I\\omega$ se mantém aproximadamente constante apesar do atrito."
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

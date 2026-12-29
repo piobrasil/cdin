@@ -451,6 +451,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Do Ponto Material ao Corpo Rígido Real",
+    "subtitulo": "Como decidir quando a partícula basta — e quando a rotação e a geometria do corpo dominam o problema.",
+    "ondeQuebra": {
+      "resumo": "Na revisão de Física I, quase todo objeto é tratado como um <strong>ponto material</strong> sem tamanho. Na Dinâmica Aplicada à Engenharia, o tamanho e a distribuição de massa entram em cena — e surgem duas equações independentes acopladas:",
+      "eq": "$$\\sum \\vec{F} = m\\,\\vec{a}_{CM} \\qquad \\sum \\vec{\\tau}_{CM} = I_{CM}\\,\\vec{\\alpha}$$",
+      "pontos": [
+        "<strong>Deslizamento vs. rolamento:</strong> um cilindro e uma esfera descendo a mesma rampa não chegam juntos — a inércia rotacional rouba parte da energia potencial.",
+        "<strong>Diagramas de Corpo Livre (DCL) completos:</strong> agora o <em>ponto de aplicação</em> de cada força importa tanto quanto sua direção e módulo.",
+        "<strong>Ativos vs. reativos:</strong> escolher corretamente entre leis de Newton/Euler, Energia ou Impulso/Momento evita páginas de álgebra desnecessária."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Mecânica dos Sólidos / Estática",
+        "texto": "Esforços internos (normal, cortante e momento fletor) nascem diretamente do equilíbrio e da dinâmica de corpos rígidos."
+      },
+      {
+        "disciplina": "Projeto de Máquinas",
+        "texto": "Eixos, polias, rolamentos e engrenagens sempre exigem balanço simultâneo de força e torque."
+      },
+      {
+        "disciplina": "Robótica & Controle",
+        "texto": "Equações de Newton–Euler recursivas são o motor de cálculo de manipuladores industriais."
+      }
+    ],
+    "desafio": {
+      "titulo": "Partícula ou corpo rígido: quando simplificar é seguro?",
+      "enunciado": "Você precisa modelar três situações: (1) um carro freando numa reta longa; (2) um carro alto fazendo uma curva fechada com risco de capotamento; (3) uma roda acelerando num dinamômetro. <strong>Em quais o modelo de partícula falha totalmente</strong> — e qual informação geométrica passa a ser obrigatória?",
+      "criterios": [
+        "Reconhecer que (1) ainda funciona como partícula para estimar distância, mas falha se você quiser calcular transferência de peso entre eixos dianteiro/traseiro!",
+        "Explicar por que (2) exige posição do centro de massa ($h_{CM}$) e bitola para checar momento de tombamento.",
+        "Explicar por que (3) exige o momento de inércia $I$ (não apenas a massa total $m$)."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' da revisão (M0 - CDIN): decidir quando o modelo de partícula basta e quando preciso de corpo rígido (carro freando, curva com risco de capotamento, roda no dinamômetro). Me guie com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Awano — Dinâmica Aplicada à Engenharia",
+        "texto": "Introdução: ponte direta entre a Física Básica e a modelagem de mecanismos industriais."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Dinâmica (Cap. 12 e 16)",
+        "texto": "Contraste clássico entre cinemática de partícula e movimento plano geral."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Checklist de modelagem no semestre",
+        "texto": "Em cada módulo novo, anote em 1 linha qual hipótese simplificadora foi liberada em relação à Física I."
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

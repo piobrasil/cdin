@@ -32,7 +32,7 @@
     // Senha local do professor para desbloqueio rápido dos cadeados em sala (Base64 de "cdin")
     senhaProfessorB64: 'Y2Rpbg==',
     // Versão de assets para cache-busting e armazenamento local (isolado via prefixo cdin_)
-    assetVersion: '2026-12-28i',
+    assetVersion: '2026-12-28m',
     storageVersion: 'v1'
   };
 })();

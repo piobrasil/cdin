@@ -446,6 +446,62 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Steiner 3D, Subtração de Cavidades & Otimização de Massa",
+    "subtitulo": "Como aliar leveza e alta rigidez/inércia projetando seções vazadas, nervuras e volantes de aro.",
+    "ondeQuebra": {
+      "resumo": "O Teorema de Steiner ($I = I_{CM} + md^2$) é extremamente útil, mas <strong>só vale se um dos dois eixos passar exatamente pelo centro de massa</strong>! E para o tensor 3D completo, existem termos de translação cruzados:",
+      "eq": "$$I_{xx} = \\bar{I}_{xx} + m(d_y^2 + d_z^2) \\qquad I_{xy} = \\bar{I}_{xy} + m\\,d_x d_y$$",
+      "pontos": [
+        "<strong>Armadilha do salto entre dois eixos não-CM:</strong> nunca aplique $I_B = I_A + md_{AB}^2$ diretamente — sempre volte primeiro ao CM e depois avance até B!",
+        "<strong>Furos e vazios em peças reais:</strong> em peças compostas, tratamos furos como \"massas negativas\" (atento ao sinal no $CM$ e no termo $md^2$!).",
+        "<strong>Raio de giração $k_g = \\sqrt{I/m}$:</strong> resume em um único comprimento onde a massa está efetivamente concentrada — essencial para comparar projetos de volantes e perfis estruturais."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Resistência dos Materiais",
+        "texto": "O mesmo teorema de Steiner vale para o <em>momento de inércia de área</em> ($I_y = \\bar{I}_y + Ad^2$) no dimensionamento de vigas I e caixão!"
+      },
+      {
+        "disciplina": "Otimização Topológica & Impressão 3D",
+        "texto": "Remover material perto do eixo reduz massa com impacto mínimo em $I$ (eficiência material)."
+      },
+      {
+        "disciplina": "Aerospace & Automotivo",
+        "texto": "Rodas forjadas e volantes leves de competição minimizam $I$ para acelerar/frear mais rápido."
+      }
+    ],
+    "desafio": {
+      "titulo": "Cortar 20% da massa perto do centro estraga um volante de inércia?",
+      "enunciado": "Um volante de disco maciço ($R = 0{,}30\\,\\mathrm{m}$, massa $M$) precisa ficar mais leve para o transporte, então um engenheiro propõe usinar um furo concêntrico de raio $r = 0{,}15\\,\\mathrm{m}$ ($R/2$). <strong>Qual porcentagem da massa é removida — e qual porcentagem de $I$ é perdida?</strong> Vale a pena o alívio?",
+      "criterios": [
+        "Calcular a massa removida: $\\pi (R/2)^2 / (\\pi R^2) = 25\\%$ da massa total!",
+        "Calcular a fração de inércia removida: $(r/R)^4 = (1/2)^4 = 6{,}25\\%$ (apenas um dezesseis avos!).",
+        "Concluir o princípio de projeto: massa próxima ao eixo pesa muito na balança e rende quase nada em $I$ — por isso volantes reais concentram massa no aro!"
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Steiner e Peças Compostas (M8 - CDIN): usinar um furo de raio R/2 em um disco maciço de raio R. Me guie com perguntas socráticas sobre o impacto na massa versus no momento de inércia!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Awano — Cap. 4 (Momento de Inércia)",
+        "texto": "Exemplos aplicados de peças vazadas e cálculo via Steiner."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Cap. 17.1",
+        "texto": "Dedução compacta e problemas de corpos compostos e raios de giração."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Validar Steiner no pêndulo físico",
+        "texto": "Meça o período $T$ de uma barra furada em várias distâncias $d$ do CM e linearize $T^2 d$ vs. $d^2$ no Lab de Dados para obter $I_{CM}$!",
+        "href": "lab-dados.html",
+        "linkLabel": "Abrir Lab de Dados →"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

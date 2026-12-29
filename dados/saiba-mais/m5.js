@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Rotações 3D, Gimbal Lock & Quaternions",
+    "subtitulo": "Por que ângulos de rotação em 3D não são vetores comutativos — e como drones e jogos resolvem isso.",
+    "ondeQuebra": {
+      "resumo": "No plano 2D, ângulos somam simplesmente ($\\theta_1 + \\theta_2 = \\theta_2 + \\theta_1$). Em 3D, <strong>a ordem das rotações muda o resultado final</strong> — ângulos finitos não são vetores (apenas a velocidade angular $\\vec{\\omega}$ é!):",
+      "eq": "$$\\vec{v} = \\vec{\\omega} \\times \\vec{r} \\qquad \\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$$",
+      "pontos": [
+        "<strong>Não comutatividade:</strong> gire um celular $90^\\circ$ em X e depois $90^\\circ$ em Y — inverta a ordem e ele terminará apontando para outro lugar!",
+        "<strong>Gimbal lock:</strong> sistemas com 3 ângulos de Euler (<em>roll, pitch, yaw</em>) perdem um grau de liberdade quando o nariz aponta verticalmente ($\\pm 90^\\circ$).",
+        "<strong>Quaternions ($q = w + xi + yj + zk$):</strong> usados em drones, foguetes, satélites e engines 3D para interpolar atitude sem travar!"
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Robótica & Aeronáutica",
+        "texto": "Cinemática direta/inversa de braços articulados e orientação de aeronaves/satélites."
+      },
+      {
+        "disciplina": "Álgebra Linear",
+        "texto": "Matrizes de rotação ortogonais ($SO(3)$) com $\\det(R) = +1$ e autovalores unitários."
+      },
+      {
+        "disciplina": "Computação Gráfica & Jogos",
+        "texto": "Interpolação esférica (SLERP) com quaternions."
+      }
+    ],
+    "desafio": {
+      "titulo": "Um giroscópio simples trava numa manobra vertical?",
+      "enunciado": "Um drone de inspeção usa ângulos de Euler (<em>roll, pitch, yaw</em>) para controlar a câmera. Ao apontar a câmera exatamente $90^\\circ$ para baixo, o algoritmo começa a girar descontroladamente em <em>yaw</em>. <strong>O que aconteceu geometricamente</strong> — e por que quaternions ou sensores redundantes resolvem o problema?",
+      "criterios": [
+        "Explicar intuitivamente o alinhamento de dois eixos de rotação (<em>gimbal lock</em>), reduzindo 3 graus de liberdade para 2.",
+        "Fazer o teste mental ou com o próprio celular mostrando que rotações finitas não comutam.",
+        "Mencionar a alternativa de engenharia (matrizes de rotação ou quaternions unitários)."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Cinemática Angular (M5 - CDIN): entender por que câmeras e drones travam em pitch = 90° (gimbal lock) e como o uso de quaternions contorna isso. Faça perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Cap. 15 e 18",
+        "texto": "Tratamento vetorial completo de $\\vec{\\omega}\\times\\vec{r}$ e introdução à rotação 3D."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Kuipers — Quaternions and Rotation Sequences",
+        "texto": "Referência amigável para quem quer programar orientação 3D em robótica ou drones."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Teste da não comutatividade na mão",
+        "texto": "Anote 3 faces de um livro/celular e compare $(R_x\\text{ depois }R_y)$ versus $(R_y\\text{ depois }R_x)$ — depois confira com o giroscópio do Phyphox!"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

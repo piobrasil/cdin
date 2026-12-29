@@ -500,7 +500,7 @@
     var svgLockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
     var svgUnlockProf = '<svg class="gaveta-prof-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
     var profAuth = professorAutenticado();
-    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'aula-inaugural.html');
+    var profPagAtiva = (pagina === 'listas.html' || pagina === 'pitch.html' || pagina === 'pitch-trilhas.html' || pagina === 'aula-inaugural.html');
     var profAberto = (profAuth && profPagAtiva) ? ' open' : '';
 
     html +=
@@ -523,6 +523,10 @@
           '<a class="nav-item' + (pagina === 'pitch.html' ? ' ativo' : '') + '" href="' + base + 'pitch.html">' +
             '<span class="nav-item-top">Apresentação / Pitch</span>' +
             '<span class="nav-item-sub">Visão geral &amp; instalar como app</span>' +
+          '</a>' +
+          '<a class="nav-item' + (pagina === 'pitch-trilhas.html' ? ' ativo' : '') + '" href="' + base + 'pitch-trilhas.html">' +
+            '<span class="nav-item-top">Pitch: 5 Pontos de Partida</span>' +
+            '<span class="nav-item-sub">Como usar por perfil e nível</span>' +
           '</a>' +
           '<button type="button" id="btn-gaveta-nova-turma" class="nav-item">' +
             '<span class="nav-item-top">Forms &amp; Votação Rápida</span>' +
@@ -1099,6 +1103,7 @@
       { tipo: 'Ferramenta', titulo: 'Gerador de Listas (PDF)', desc: 'Gera Lista do Aluno e Gabarito dos bancos 11/6/4', href: base + 'listas.html', tags: 'gerador lista pdf exercicios gabarito' },
       { tipo: 'Ferramenta', titulo: 'Simulado Cronometrado (Quiz)', desc: 'Quiz interativo com timer, autocorreção e revisão no Saiba Mais', href: base + 'simulado.html', tags: 'simulado quiz cronometrado treino prova revisao' },
       { tipo: 'Apresentação', titulo: 'Pitch / Apresentação da CDIN', desc: 'Recursos, diferenciais e guia completo para instalar como app (PWA)', href: base + 'pitch.html', tags: 'pitch apresentacao instalar app pwa offline android ios' },
+      { tipo: 'Apresentação', titulo: 'Pitch: 5 Pontos de Partida', desc: 'Como usar a CDIN por perfil — do resgate da base ao modo avançado', href: base + 'pitch-trilhas.html', tags: 'pitch trilhas perfis nivel base resgate formula cega avancado expansao como usar' },
       { tipo: 'Guia', titulo: 'Como Usar a CDIN', desc: 'Tutorial de abas, projetor, Guru, Forms e bancada', href: base + 'como-usar.html', tags: 'como usar ajuda tutorial guia projetor guru' },
       { tipo: 'Ferramenta', titulo: 'Votação Rápida (QR-Code)', desc: 'Enquetes e eleições ao vivo em sala', href: base + 'votar.html', tags: 'votacao rapida eleicao qr code enquete' }
     ];

@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Pulsos Reais, Jatos de Fluido & Curvas Força × Tempo",
+    "subtitulo": "Como o Teorema do Impulso dimensiona turbinas Pelton, suportes de tubulações e dispositivos de absorção de choque.",
+    "ondeQuebra": {
+      "resumo": "No impacto real, $F(t)$ raramente é um retângulo bonito — costuma ser um pulso agudo (meio-seno ou triangular) onde o <strong>pico $F_{\\max}$</strong> pode ser $2\\times$ ou mais a força média:",
+      "eq": "$$\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}(t)\\,dt = \\Delta\\vec{p} \\qquad \\vec{F}_{\\text{jato}} = \\dot{m}\\,(\\vec{v}_{\\text{out}} - \\vec{v}_{\\text{in}})$$",
+      "pontos": [
+        "<strong>Forma do pulso importa para ruptura:</strong> dois impactos com o mesmo impulso total ($\\Delta p$) podem quebrar ou não uma peça dependendo de $F_{\\max}$ (pico!).",
+        "<strong>Empuxo de fluidos em curvas:</strong> bombeiros e tubulações industriais precisam de blocos de ancoragem porque mudar a direção da velocidade gera impulso contínuo $\\dot{m}\\Delta\\vec{v}$.",
+        "<strong>Turbina Pelton:</strong> inverter o jato ($180^\\circ$, ou na prática $\\sim 165^\\circ$) dobra o impulso entregue às conchas em comparação com uma placa plana!"
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Fenômenos de Transportes (CFIS II)",
+        "texto": "Teorema de Transporte de Reynolds para quantidade de movimento em volumes de controle."
+      },
+      {
+        "disciplina": "Máquinas de Fluxo",
+        "texto": "Projeto de pás de turbinas hidráulicas, a gás e hélices navais."
+      },
+      {
+        "disciplina": "Vibrações & Ensaio de Choque",
+        "texto": "Ensaios de queda (drop test) de embalagens, eletrônicos e equipamentos médicos."
+      }
+    ],
+    "desafio": {
+      "titulo": "Por que dobrar o jato quase dobra a força na turbina Pelton?",
+      "enunciado": "Um jato d’água ($\\dot{m} = 20\\,\\mathrm{kg/s}$, $v = 30\\,\\mathrm{m/s}$) atinge uma pá. Compare o caso (A) a pá para o jato lateralmente ($90^\\circ$) e o caso (B) a concha inverte o jato quase totalmente ($\\sim 170^\\circ$). <strong>Qual ganha mais força</strong> — e por que na prática não se usa $180^\\circ$ exatos?",
+      "criterios": [
+        "Aplicar $\\vec{F} = \\dot{m}\\,\\Delta\\vec{v}$ na direção do jato e notar que $\\Delta v_x$ vai de $-v$ até $-v(1 + \\cos 10^\\circ) \\approx -1{,}98v$!",
+        "Destacar o limite prático: a $180^\\circ$ exatos a água que sai bateria na própria pá/jato seguinte!",
+        "Comentar brevemente que a potência máxima ocorre quando a pá se move em torno de $v_{\\text{pá}} \\approx v/2$."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Impulso Linear (M4 - CDIN): comparar força de um jato d'água em uma pá plana vs uma concha de turbina Pelton (~170°). Me conduza com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Awano — Dinâmica Aplicada à Engenharia",
+        "texto": "Aplicações de impulso linear em jatos, correias e dispositivos industriais."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Cap. 15.1–15.3 e 15.8",
+        "texto": "Fluxos contínuos de massa e propulsão de foguetes/turbinas."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Estimar pico de pulso vs. força média",
+        "texto": "Em um gráfico triangular/senoidal com mesmo impulso $J$, calcule a razão $F_{\\max}/F_{\\text{méd}}$ e veja o impacto no dimensionamento de parafusos."
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

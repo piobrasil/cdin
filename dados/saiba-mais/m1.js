@@ -446,6 +446,62 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Coordenadas Intrínsecas (n, t), Polares & Integração Numérica",
+    "subtitulo": "Como o Cálculo descreve curvas arbitrárias no espaço — base de CNCs, ferrovias e navegação de robôs.",
+    "ondeQuebra": {
+      "resumo": "Equações $a = a(t)$ raramente aparecem prontas na Engenharia: motores dão $a(v)$, molas dão $a(s)$, e o carro faz curvas onde a direção da velocidade gira o tempo todo:",
+      "eq": "$$\\vec{a} = \\dot{v}\\,\\hat{u}_t + \\frac{v^2}{\\rho}\\,\\hat{u}_n \\qquad \\rho = \\frac{[1 + (y')^2]^{3/2}}{|y''|}$$",
+      "pontos": [
+        "<strong>Regra da cadeia $a\\,ds = v\\,dv$:</strong> elimina o tempo explicitamente — poderosa para acelerações que dependem da posição $a(s)$ ou velocidade $a(v)$.",
+        "<strong>Raio de curvatura instantâneo $\\rho$:</strong> qualquer curva suave age localmente como um círculo de raio $\\rho(x)$.",
+        "<strong>Quando não há integral fechada:</strong> em código real (Python/C/CLP), resolvemos por Euler, Runge-Kutta (RK4) ou integração trapezoidal."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Cálculo III & Geometria Diferencial",
+        "texto": "Triedro de Frenet-Serret (tangente, normal e binormal) em trajetórias 3D."
+      },
+      {
+        "disciplina": "Dinâmica de Veículos & Ferrovias",
+        "texto": "Limites de aceleração lateral $v^2/\\rho$ e projeto de curvas suaves (clotóides/splines)."
+      },
+      {
+        "disciplina": "Cálculo Numérico",
+        "texto": "Integração de EDOs de movimento com arrasto, torque variável e atrasos de controle."
+      }
+    ],
+    "desafio": {
+      "titulo": "Aceleração que depende da velocidade: e se a integral ficar feia?",
+      "enunciado": "Um barco elétrico acelera segundo $a(v) = 2{,}0 - 0{,}08\\,v^2$ (em $\\mathrm{m/s}^2$) partindo do repouso. Sem abrir a solução analítica, <strong>qual é a velocidade máxima limite</strong> e como você estimaria a distância até atingir $90\\%$ dela usando apenas passos pequenos de $\\Delta v$?",
+      "criterios": [
+        "Identificar a velocidade terminal onde $a(v) = 0$ ($v_{\\max} = \\sqrt{2/0{,}08} = 5\\,\\mathrm{m/s}$).",
+        "Usar $ds = v\\,dv / a(v)$ (regra da cadeia) e reconhecer que a integral diverge perto de $v_{\\max}$ (chega assintoticamente!).",
+        "Esboçar uma soma numérica (Riemann/trapézios) dividindo $[0;\\,4{,}5]$ em 4–5 faixas para estimar a distância."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Cinemática com Cálculo (M1 - CDIN): barco com a(v) = 2 - 0,08*v^2 partindo do repouso. Me conduza com perguntas socráticas sobre velocidade limite e integração numérica de s = integral(v dv / a(v))!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Dinâmica (Cap. 12.7–12.8)",
+        "texto": "Melhor coleção de exercícios resolvidos em coordenadas $(n,t)$ e polares $(r,\\theta)$."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Meriam & Kraige — Dynamics (Cap. 2)",
+        "texto": "Tratamento muito rigoroso de movimento errático e coordenadas intrínsecas."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Comparar solução analítica vs. numérica",
+        "texto": "Implemente passos de $\\Delta t = 0{,}1\\,\\mathrm{s}$ numa planilha para $a(v) = 2 - 0{,}08v^2$ e observe a curva assintótica no Lab de Dados.",
+        "href": "lab-dados.html",
+        "linkLabel": "Abrir Lab de Dados →"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

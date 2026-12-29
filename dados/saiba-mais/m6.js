@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Correias Reais, Engrenagens Planetárias & Backlash",
+    "subtitulo": "Por que uma correia nunca transmite exatamente ω₁R₁ = ω₂R₂ e como caixas automáticas mudam marchas sem engate bruto.",
+    "ondeQuebra": {
+      "resumo": "No vínculo cinemático ideal, não há escorregamento, deformação nem folga entre dentes. Em transmissões reais, o lado tenso da correia estica mais que o lado frouxo (<em>creep</em>), e a razão de atrito segue a <strong>equação de Euler-Eytelwein</strong>:",
+      "eq": "$$\\frac{T_{\\text{tenso}}}{T_{\\text{frouxo}}} \\le e^{\\mu\\,\\beta}$$",
+      "pontos": [
+        "<strong>Ângulo de abraçamento $\\beta$:</strong> quanto menor a polia motora, menor $\\beta$ e maior o risco de escorregamento — por isso polias tensoras aumentam $\\beta$!",
+        "<strong>Trem epicicloidal (planetário):</strong> combinando sol, satélites e coroa, consegue-se altíssimas reduções em um espaço compacto (usado em câmbios automáticos e parafusadeiras!).",
+        "<strong>Backlash (folga entre dentes):</strong> necessário para lubrificação e dilatação térmica, mas gera atraso e impacto na inversão de giro em robôs CNC."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Elementos de Máquinas",
+        "texto": "Dimensionamento de correias em V/sincronizadas, perfil evolvente de dentes e trens de engrenagens."
+      },
+      {
+        "disciplina": "Cinemática de Mecanismos",
+        "texto": "Centro instantâneo de rotação (CIR), método de velocidades relativas e mecanismo biela-manivela."
+      },
+      {
+        "disciplina": "Robótica Industrial",
+        "texto": "Redutores harmônicos (Harmonic Drive) para atingir altíssimo torque com folga praticamente nula."
+      }
+    ],
+    "desafio": {
+      "titulo": "A polia menor sempre escorrega primeiro — como corrigir sem trocar o motor?",
+      "enunciado": "Numa esteira industrial acionada por correia plana, o lado tenso patina exatamente sobre a polia motora (que é a menor). O chefe sugeriu \"esticar a correia até parar\", mas isso está destruindo os rolamentos. <strong>Que alternativas de Engenharia resolvem o problema</strong> usando a física de $T_1/T_2 \\le e^{\\mu\\beta}$?",
+      "criterios": [
+        "Explicar por que o escorregamento ocorre na polia menor (menor ângulo de abraçamento $\\beta$).",
+        "Listar alavancas da exponencial: aumentar $\\beta$ (polia guia/esticador), aumentar $\\mu$ (revestimento/perfil em V) ou usar correia dentada (vínculo de forma, não atrito!).",
+        "Alertar sobre a carga radial excessiva que esticar demais a correia gera nos mancais."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Transmissões (M6 - CDIN): resolver o escorregamento na polia menor de uma correia sem esticar excessivamente e destruir os rolamentos. Me conduza com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Norton — Cinemática e Dinâmica dos Mecanismos",
+        "texto": "Referência excelente para trens planetários, correias e análise gráfica de mecanismos."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Shigley — Projeto de Engenharia Mecânica",
+        "texto": "Cap. 13 e 17: engrenagens evolventes e projeto completo de correias."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Relação de transmissão da bicicleta",
+        "texto": "Meça dentes da coroa/catraca, calcule o desenvolvimento por pedalada e compare com a velocidade medida no GPS/app."
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

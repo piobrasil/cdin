@@ -446,6 +446,62 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Colisões 2D, Zonas de Deformação & Restituição Real",
+    "subtitulo": "Por que carros modernos são projetados para amassar — e por que e depende da velocidade de impacto.",
+    "ondeQuebra": {
+      "resumo": "O coeficiente de restituição $e$ é tratado como constante tabelada. Em impactos reais, $e$ depende da velocidade, da temperatura e da geometria — e em colisões 2D é preciso alinhar os eixos na <strong>linha de impacto</strong>:",
+      "eq": "$$e = \\frac{(v_B' - v_A')_n}{(v_A - v_B)_n} \\qquad (p_A + p_B)_t = \\text{const.}$$",
+      "pontos": [
+        "<strong>Segurança veicular (crashworthiness):</strong> um choque totalmente inelástico ($e \\approx 0$) com zona de deformação controlada protege os ocupantes muito melhor que um para-choque elástico que devolve o passageiro!",
+        "<strong>Perda de energia depende de $e^2$:</strong> em impactos oblíquos, apenas a componente <em>normal</em> perde energia; a tangencial (sem atrito) permanece intacta.",
+        "<strong>Vibroimpacto e fadiga:</strong> em engrenagens com folga ou britadores, impactos repetidos geram ondas de tensão que excedem o limite elástico."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Elementos Finitos (FEA) & Crash-Test",
+        "texto": "Simulação explícita de deformação plástica em carrocerias e capacetes."
+      },
+      {
+        "disciplina": "Engenharia Forense de Acidentes",
+        "texto": "Reconstrução de velocidades pré-colisão combinando conservação de momento 2D e marcas de frenagem."
+      },
+      {
+        "disciplina": "Aerodinâmica & Propulsão",
+        "texto": "Conservação de momento aplicada a jatos, turbinas e foguetes (massa variável)."
+      }
+    ],
+    "desafio": {
+      "titulo": "Por que um carro antigo “duro” era mais perigoso numa batida?",
+      "enunciado": "Muita gente elogia carros antigos dizendo que \"não amassavam fácil\". Compare duas colisões frontais a $50\\,\\mathrm{km/h}$ contra um muro rígido: (A) chassi rígido que para em $0{,}04\\,\\mathrm{s}$ com rebote ($e=0{,}3$); (B) zona de deformação que para em $0{,}12\\,\\mathrm{s}$ sem rebote ($e=0$). <strong>Compare a desaceleração média sobre o ocupante!</strong>",
+      "criterios": [
+        "Notar que o rebote ($e=0{,}3$) <em>aumenta</em> $\\Delta v$ em $30\\%$ ($v_0 \\to -0{,}3v_0$, logo $\\Delta v = 1{,}3v_0$!).",
+        "Calcular que a desaceleração média cai cerca de <strong>4×</strong> no carro moderno (maior $\\Delta t$ + menor $\\Delta v$!).",
+        "Lembrar da distinção crucial: a <em>frente</em> amassa, mas a <em>célula de sobrevivência</em> da cabine permanece rígida."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Colisões (M3 - CDIN): comparar fisicamente um carro rígido antigo (0,04 s, e=0,3) vs um carro com zona de deformação (0,12 s, e=0) batendo num muro a 50 km/h. Conduza com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Dinâmica (Cap. 15.4)",
+        "texto": "Colisões centrais e oblíquas com excelente visualização da linha de impacto."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Cap. 13",
+        "texto": "Problemas clássicos de impacto direto, oblíquo e energia dissipada."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Medir e(h) em bolas reais",
+        "texto": "Solte uma bola de tênis e uma de pingue-pongue de alturas crescentes e teste no Lab de Dados se $e = \\sqrt{h_1/h_0}$ permanece constante.",
+        "href": "lab-dados.html",
+        "linkLabel": "Abrir Lab de Dados →"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

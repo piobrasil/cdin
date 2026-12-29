@@ -456,6 +456,62 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Telemetria Real, Ruído de Sensores & Integração Gráfica",
+    "subtitulo": "Como extrair gráficos limpos de s(t), v(t) e a(t) a partir de sinais barulhentos de carros, drones e máquinas.",
+    "ondeQuebra": {
+      "resumo": "Nos livros, gráficos são segmentos perfeitos de reta e parábola. Na telemetria real, sensores entregam nuvens de pontos com ruído — e <strong>integrar</strong> melhora o sinal, enquanto <strong>derivar</strong> amplifica o ruído:",
+      "eq": "$$\\Delta s = \\int_{t_1}^{t_2} v(t)\\,dt \\approx \\frac{\\Delta t}{3}\\left[v_0 + 4v_1 + 2v_2 + \\dots + v_n\\right]$$",
+      "pontos": [
+        "<strong>Deriva (drift) na integração:</strong> integrar $a(t)$ com um pequeno erro de zero ($+0{,}05\\,\\mathrm{m/s}^2$) produz um erro fantasma em $s(t)$ que cresce com $\\frac{1}{2}0{,}05\\,t^2$!",
+        "<strong>Transformação de gráfico $a(s)$ vs. $s$:</strong> a área sob $a \\times s$ não dá $\\Delta v$, e sim $\\frac{1}{2}(v_f^2 - v_0^2)$!",
+        "<strong>Regra de Simpson vs. trapézios:</strong> usar parábolas locais (Simpson) reduz drasticamente o erro para o mesmo espaçamento $\\Delta t$."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Cálculo Numérico",
+        "texto": "Regra dos Trapézios, 1/3 de Simpson, ajuste por mínimos quadrados e splines cúbicas."
+      },
+      {
+        "disciplina": "Instrumentação & Telemetria",
+        "texto": "Análise de voltas (aceleração × frenagem), detecção de picos de impacto e filtragem passa-baixa."
+      },
+      {
+        "disciplina": "Navegação Inercial (IMU)",
+        "texto": "Como foguetes e drones corrigem a deriva de acelerômetros usando fusão de sensores."
+      }
+    ],
+    "desafio": {
+      "titulo": "Um viés minúsculo de acelerômetro destrói a posição em 2 minutos?",
+      "enunciado": "Um acelerômetro barato preso a um carrinho parado marca $a = +0{,}02\\,\\mathrm{m/s}^2$ por erro de calibração (offset). Se você integrar esse sinal duas vezes sem calibrar por $t = 120\\,\\mathrm{s}$, <strong>a que distância o código vai achar que o carrinho está?</strong> Que procedimento simples antes do teste elimina esse desastre?",
+      "criterios": [
+        "Calcular $s_{\\text{fantasma}} = \\frac{1}{2}(0{,}02)(120)^2 = 144\\,\\mathrm{m}$ para um carrinho que não saiu do lugar!",
+        "Propor calibração de zero (<em>bias removal</em>) medindo a média do sinal parado antes da partida.",
+        "Destacar por que gráficos $v \\times t$ obtidos por encoder/GPS evitam a dupla integração."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' do Método Gráfico (M2 - CDIN): um acelerômetro parado tem offset de +0,02 m/s² e é integrado duas vezes por 120 s. Me faça perguntas socráticas sobre deriva e como mitigar!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Cap. 11.6 (Movimento Gráfico)",
+        "texto": "Exemplos excelentes de construção de $v(t)$, $s(t)$ e interpretação de áreas em $a(s)$."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Chapra & Canale — Cap. 21 (Integração Numérica)",
+        "texto": "Trapézios e Simpson aplicados a dados experimentais tabelados."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Testar erro de offset com smartphone",
+        "texto": "Deixe o Phyphox parado na mesa por 30 s, exporte $a(t)$ e meça o desvio médio (viés) no Lab de Dados.",
+        "href": "lab-dados.html",
+        "linkLabel": "Abrir Lab de Dados →"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

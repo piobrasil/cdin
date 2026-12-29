@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Impacto Excêntrico & Centro de Percussão (“Sweet Spot”)",
+    "subtitulo": "Por que bater uma bola no ponto certo da raquete ou martelo não dói na sua mão — e como proteger mancais de choque!",
+    "ondeQuebra": {
+      "resumo": "Quando um impulso linear $\\vec{J}$ atinge uma barra presa por um pino em $O$, o pino normalmente reage com uma força violenta $\\vec{R}_O$. Existe, porém, um ponto mágico — o <strong>centro de percussão</strong> $d_p$ — onde a reação no pino <em>zera</em>:",
+      "eq": "$$d_p = \\frac{I_O}{m\\,d_{CM}} \\qquad \\text{barra uniforme na ponta: } d_p = \\frac{2}{3}\\,L$$",
+      "pontos": [
+        "<strong>Raquetes, tacos e martelos:</strong> acertar no <em>sweet spot</em> elimina o tranco seco transferido para a articulação do pulso.",
+        "<strong>Dobradiças e batedores de porta:</strong> posicionar o batente ou amortecedor perto de $d_p$ evita arrancar os parafusos da dobradiça com impactos repetidos!",
+        "<strong>Conservação seletiva:</strong> durante um choque em pino fixo, $\\vec{R}_O$ impede conservação de momento linear, mas como passa por $O$ não faz torque — logo <strong>$L_O$ se conserva!</strong>"
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Dinâmica de Impactos & Mecanismos",
+        "texto": "Dimensionamento de pinos de segurança, embreagens, eixos de martelos trituradores e batentes industriais."
+      },
+      {
+        "disciplina": "Engenharia Esportiva & Biomecânica",
+        "texto": "Otimização de distribuição de massa em tacos, próteses e equipamentos de proteção."
+      },
+      {
+        "disciplina": "Sismologia & Engenharia Estrutural",
+        "texto": "Resposta de pórticos e pêndulos estruturais a impulsos angulares de base."
+      }
+    ],
+    "desafio": {
+      "titulo": "Onde instalar o batente para salvar a dobradiça de uma comporta?",
+      "enunciado": "Uma comporta uniforme de aço ($L = 1{,}8\\,\\mathrm{m}$, pivô na borda superior) fecha batendo em um batente de borracha. Se o batente estiver na ponta ($1{,}8\\,\\mathrm{m}$), a dobradiça superior sofre um tranco repetido para trás. <strong>A que distância da dobradiça você posicionaria o batente</strong> para anular o impulso reativo — e que compromisso espacial isso gera?",
+      "criterios": [
+        "Usar $I_O = \\frac{1}{3}mL^2$ e $d_{CM} = L/2$ para encontrar $d_p = \\frac{2}{3}L = 1{,}2\\,\\mathrm{m}$ da dobradiça.",
+        "Explicar fisicamente por que acima de $d_p$ o pino empurra para um lado e abaixo empurra para o lado oposto.",
+        "Apontar o compromisso real: o batente em $1{,}2\\,\\mathrm{m}$ reduz o vão livre da comporta (talvez exija um batente retrátil ou amortecedor lateral!)."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Impulso na Rotação (M11 - CDIN): posicionar o batente de uma comporta uniforme de 1,8 m articulada no topo para zerar a reação de impacto na dobradiça. Me conduza com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Cap. 17 (Impacto Excêntrico)",
+        "texto": "Excelente cobertura de impacto em corpos rígidos com pino e cálculo de reações impulsivas."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Cap. 19.4 (Impacto Excêntrico)",
+        "texto": "Problemas práticos de barras articuladas, pêndulos balísticos e centro de percussão."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Encontrar o sweet spot de uma régua/taco",
+        "texto": "Segure levemente perto de uma ponta e bata em pontos diferentes: sinta a inversão do tranco exatamente em torno de $2L/3$!"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

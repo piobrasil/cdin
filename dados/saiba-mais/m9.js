@@ -446,6 +446,62 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Motores Reais, Volantes de Inércia & Perdas Rotacionais",
+    "subtitulo": "O que acontece quando o torque depende de ω, há atrito viscoso nos mancais e a carga vem em pulsos.",
+    "ondeQuebra": {
+      "resumo": "Nos exemplos introdutórios, o torque líquido é constante e os mancais são ideais. Em máquinas reais, o motor entrega uma curva característica $\\tau_m(\\omega)$ e sofre perdas por atrito seco e viscoso proporcionais à velocidade angular:",
+      "eq": "$$I\\,\\frac{d\\omega}{dt} = \\tau_m(\\omega) - \\tau_{\\text{carga}}(t) - b\\,\\omega - \\tau_c$$",
+      "pontos": [
+        "<strong>Regime permanente dinâmico:</strong> a rotação estabiliza quando $\\tau_m(\\omega) = \\tau_{\\text{carga}} + b\\omega + \\tau_c$ (não porque o torque do motor zerou!).",
+        "<strong>Curva real de motor elétrico vs. combustão:</strong> o motor elétrico entrega torque alto já na partida ($\\omega \\approx 0$), enquanto motores a combustão têm uma faixa estreita de torque máximo — por isso precisam de embreagem e câmbio.",
+        "<strong>Cargas pulsantes:</strong> prensas, compressores e britadores pedem picos curtos de energia muito maiores que a potência média do motor; quem absorve o impacto é um <em>volante de inércia</em> (flywheel)."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Elementos de Máquinas",
+        "texto": "Dimensionamento de volantes de inércia usando o coeficiente de flutuação de velocidade $C_s = (\\omega_{\\max} - \\omega_{\\min}) / \\omega_{\\text{méd}}$."
+      },
+      {
+        "disciplina": "Controle & Sistemas Dinâmicos",
+        "texto": "A EDO $I\\dot{\\omega} + b\\omega = \\tau(t)$ é o modelo de 1ª ordem clássico de atuadores eletromecânicos, constante de tempo $\\tau_{\\text{mec}} = I/b$ e resposta em degrau."
+      },
+      {
+        "disciplina": "Energia & Mobilidade",
+        "texto": "Frenagem regenerativa e baterias mecânicas (flywheels de alta rotação a vácuo) usam $E_{\\text{rot}} = \\frac{1}{2}I\\omega^2$ para armazenar energia sem degradação química."
+      }
+    ],
+    "desafio": {
+      "titulo": "Como evitar que o motor da prensa “morra” no golpe?",
+      "enunciado": "Uma prensa mecânica precisa entregar um pulso de $4\\,\\mathrm{kJ}$ em apenas $0{,}15\\,\\mathrm{s}$ a cada $3\\,\\mathrm{s}$. Comprar um motor dimensionado só para o pico ($>26\\,\\mathrm{kW}$) seria caro e subaproveitado no resto do ciclo. <strong>Como você combinaria um motor menor + volante de inércia</strong> para manter a rotação variando no máximo $\\pm 5\\%$?",
+      "criterios": [
+        "Calcular a potência <em>média</em> do ciclo ($4\\,\\mathrm{kJ} / 3\\,\\mathrm{s} \\approx 1{,}33\\,\\mathrm{kW}$, mais perdas) e notar o contraste gigante com a potência de pico.",
+        "Relacionar a energia retirada do volante ($\\Delta E = \\frac{1}{2}I(\\omega_{\\max}^2 - \\omega_{\\min}^2) \\approx I\\omega_{\\text{méd}}^2 C_s$) com a escolha entre aumentar massa ou aumentar raio ($I \\propto mR^2$).",
+        "Discutir compromissos reais: tensão centrífuga no aro (limite de material), tempo de partida inicial do volante e segurança de frenagem."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Torque e Energia na Rotação (M9): dimensionar conceitualmente um volante de inércia + motor para uma prensa que exige 4 kJ em 0,15 s a cada 3 s, aceitando no máximo ±5% de variação de rotação. Me conduza com perguntas socráticas sem entregar os cálculos prontos!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Hibbeler — Dinâmica (Cap. 17 e 18)",
+        "texto": "Exemplos aplicados de polias com massa, engrenagens compostas e balanço energético com perdas em mancais."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Mecânica Vetorial (Cap. 16 e 17)",
+        "texto": "Excelente ponte entre diagramas de corpo livre rotacionais, método trabalho-energia e análise de sistemas acoplados."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Desaceleração real com giroscópio (Phyphox)",
+        "texto": "Colete $\\omega(t)$ de uma cadeira giratória ou roda de bicicleta desacelerando livremente e teste no Lab de Dados se o atrito é seco (reta) ou viscoso (exponencial).",
+        "href": "lab-dados.html",
+        "linkLabel": "Abrir Lab de Dados →"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",

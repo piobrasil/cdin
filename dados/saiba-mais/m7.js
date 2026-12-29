@@ -446,6 +446,60 @@
       ]
     }
   ],
+  "paraIrAlem": {
+    "titulo": "Para ir Além — Tensor de Inércia 3D & Balanceamento de Rotores",
+    "subtitulo": "Por que um objeto assimétrico pode girar em torno de um eixo — e querer chacoalhar seu mancal inteiro!",
+    "ondeQuebra": {
+      "resumo": "O escalar $I = \\int r^2\\,dm$ só descreve rotação em torno de um único eixo fixo simétrico. Em 3D geral, torque e aceleração angular nem sempre são paralelos — quem os conecta é uma matriz $3\\times 3$, o <strong>tensor de inércia $\\mathbf{I}$</strong>:",
+      "eq": "$$\\vec{L} = \\mathbf{I}\\,\\vec{\\omega} \\qquad \\mathbf{I} = \\begin{pmatrix} I_{xx} & -I_{xy} & -I_{xz} \\\\ -I_{xy} & I_{yy} & -I_{yz} \\\\ -I_{xz} & -I_{yz} & I_{zz} \\end{pmatrix}$$",
+      "pontos": [
+        "<strong>Produtos de inércia ($I_{xy}, I_{xz}, I_{yz}$):</strong> quando não são zero, o eixo é \"desbalanceado dinamicamente\" — mesmo que o centro de massa esteja exatamente no eixo!",
+        "<strong>Eixos principais de inércia:</strong> diagonalizar $\\mathbf{I}$ (autovetores!) encontra os 3 eixos naturais onde a rotação é limpa.",
+        "<strong>Teorema da raquete de tênis (eixo intermediário):</strong> girar um corpo rígido livre em torno do eixo de inércia intermediário é <em>instável</em> (ele vira sozinho no ar!)."
+      ]
+    },
+    "conexoes": [
+      {
+        "disciplina": "Álgebra Linear",
+        "texto": "Autovalores e autovetores de matriz simétrica real ($\\mathbf{I}$) viram literalmente momentos principais e eixos de equilíbrio dinâmico!"
+      },
+      {
+        "disciplina": "Vibrações & Manutenção Preditiva",
+        "texto": "Balanceamento em dois planos de turbinas, virabrequins e rodas automotivas."
+      },
+      {
+        "disciplina": "CAD / CAE (SolidWorks, ANSYS)",
+        "texto": "Todos os softwares calculam automaticamente o tensor completo de inércia para geometrias complexas."
+      }
+    ],
+    "desafio": {
+      "titulo": "Estático ≠ dinâmico: como um eixo equilibrado pode vibrar violentamente?",
+      "enunciado": "Duas massas iguais são soldadas em lados opostos de um eixo, porém em <em>pontas diferentes</em> (uma na esquerda em cima, outra na direita embaixo). Se você apoiar o eixo livre em dois cavaletes, ele fica parado em qualquer ângulo — <strong>mas ao ligá-lo a 3000 RPM os mancais sofrem um conjugado enorme.</strong> Por quê?",
+      "criterios": [
+        "Distinguir <em>balanceamento estático</em> (CM no eixo: $\\sum m_i \\vec{r}_i = 0$) de <em>balanceamento dinâmico</em> (produtos de inércia $I_{xz} = 0$!).",
+        "Visualizar o par de forças centrífugas opostas separadas axialmente gerando um torque rotativo ($F \\cdot d$).",
+        "Explicar por que máquinas de balancear rodas usam pesos em <em>dois planos</em> (interno e externo do aro)."
+      ],
+      "promptGuru": "Estou no desafio aberto 'Para ir Além' de Momento de Inércia (M7 - CDIN): duas massas iguais opostas em extremidades diferentes deixam o eixo estaticamente equilibrado, mas geram grande vibração em alta rotação. Me conduza com perguntas socráticas!"
+    },
+    "leiturasEProjetos": [
+      {
+        "tipo": "Leitura",
+        "titulo": "Beer & Johnston — Cap. 9 e 18",
+        "texto": "Introdução muito clara a produtos de inércia e matriz/tensor de inércia."
+      },
+      {
+        "tipo": "Leitura",
+        "titulo": "Meriam & Kraige — Dynamics (Apêndice B)",
+        "texto": "Rotação de eixos e teorema do eixo intermediário."
+      },
+      {
+        "tipo": "Projeto",
+        "titulo": "Teste da raquete/celular no ar",
+        "texto": "Gire um livro fino (com cuidado!) em torno dos 3 eixos principais: menor, maior e intermediário — observe a inversão espontânea!"
+      }
+    ]
+  },
   "referencias": [
     {
       "autor": "AWANO, C. M.",
