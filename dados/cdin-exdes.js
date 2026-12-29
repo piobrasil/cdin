@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  function ex(e, d, r) { return { ex: e, des: d, res: r }; }
+  function ex(e, d, r) { return { ex: e, ch: d, re: r }; }
 
   window.CDIN_EXDES = {
     m0: {

@@ -977,7 +977,7 @@
       var feitosSaiba = Array.isArray(reg.saiba) ? reg.saiba.length : 0;
       var feitosSlides = Array.isArray(reg.slides) ? reg.slides.length : 0;
       var feitosBanco = 0;
-      var totalBanco = 21;
+      var totalBanco = 42;
       try {
         var chaves = (k === 'm2')
           ? ['cdin_m2_banco_v1', 'cdin_m2_banco_feitos_v2']
@@ -2317,12 +2317,12 @@
         } else if (stage === 2) {
           stageName = 'desafio';
           tagTxt = 'Desafio ' + num;
-          bodyHtml = item.ch;
+          bodyHtml = item.ch || item.des || '';
           hintTxt = 'Clique para ver a resposta →';
         } else {
           stageName = 'resposta';
           tagTxt = 'Resolução do desafio ' + num;
-          bodyHtml = item.re;
+          bodyHtml = item.re || item.res || '';
           hintTxt = idx === 0 ? 'Clique para ocultar' : 'Clique para voltar ao exemplo';
         }
 

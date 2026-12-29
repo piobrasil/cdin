@@ -100,7 +100,14 @@
     if (card.querySelector('.bancada-warmup') || card.querySelector('.bancada-deck-trigger')) return;
 
     var aquecimento = Array.isArray(dados.aquecimento) ? dados.aquecimento : [];
-    var aprofundamentoBruto = Array.isArray(dados.aprofundamento) ? dados.aprofundamento : [];
+    var aprofundamentoBruto = Array.isArray(dados.aprofundamento)
+      ? dados.aprofundamento
+      : (Array.isArray(dados.slides) ? dados.slides : []);
+    // Garante id estável em cada item (necessário para dicas e cronômetros independentes)
+    aprofundamentoBruto = aprofundamentoBruto.map(function (item, idx) {
+      if (item && !item.id) return Object.assign({ id: modId + '-pos-' + (idx + 1) }, item);
+      return item;
+    });
     // Ordena: questões de fixação primeiro, situações-problema depois
     var questoesFixacao = aprofundamentoBruto.filter(function (item) {
       return item.tipo === 'questao' || Array.isArray(item.opcoes);

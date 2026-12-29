@@ -226,7 +226,35 @@ for (let i = 0; i < 12; i++) {
   for (let t = 1; t <= 4; t++) {
     const arr = m['m' + i + '-t' + t] || [];
     if (arr.length !== 5) errs.push('EXDES m' + i + '-t' + t + ' count=' + arr.length + ' (expected 5)');
+    arr.forEach((it, idx) => {
+      for (const k of ['ex', 'ch', 're']) {
+        if (!it || typeof it[k] !== 'string' || !it[k].trim()) {
+          errs.push('EXDES m' + i + '-t' + t + '[' + idx + '] missing/empty key "' + k + '"');
+        }
+      }
+    });
   }
+}
+const ba = window.CFIS_BANCADA_ATIVIDADES || {};
+for (let i = 0; i < 12; i++) {
+  const d = ba['m' + i];
+  if (!d) { errs.push('BANCADA_ATIVIDADES missing m' + i); continue; }
+  const aq = Array.isArray(d.aquecimento) ? d.aquecimento : [];
+  if (!aq.length) errs.push('BANCADA_ATIVIDADES m' + i + ' empty aquecimento');
+  aq.forEach((q, idx) => {
+    if (!q.id || !q.enunciado || !Array.isArray(q.opcoes) || q.opcoes.length !== 4 || typeof q.correta !== 'number' || !q.explicacao) {
+      errs.push('BANCADA_ATIVIDADES m' + i + ' aquecimento[' + idx + '] invalid');
+    }
+  });
+  const pos = Array.isArray(d.aprofundamento) ? d.aprofundamento : (Array.isArray(d.slides) ? d.slides : []);
+  if (!pos.length) errs.push('BANCADA_ATIVIDADES m' + i + ' missing aprofundamento/slides');
+  const posIds = new Set();
+  pos.forEach((it, idx) => {
+    if (!it.id) errs.push('BANCADA_ATIVIDADES m' + i + ' pos[' + idx + '] missing id');
+    else if (posIds.has(it.id)) errs.push('BANCADA_ATIVIDADES m' + i + ' duplicate id=' + it.id);
+    posIds.add(it.id);
+    if (!it.enunciado) errs.push('BANCADA_ATIVIDADES m' + i + ' pos[' + idx + '] missing enunciado');
+  });
 }
 const bm = window.CDIN_BANCADAS_META || {};
 let bmTotal = 0;
@@ -272,6 +300,24 @@ for (let i = 0; i < 12; i++) {
   }
   if (q.banco.length < 40) errs.push('M' + i + ' banco count=' + q.banco.length + ' (<40)');
   if (modMc / q.banco.length < 0.6) errs.push('M' + i + ' objective ratio=' + (modMc / q.banco.length).toFixed(2) + ' (<0.60)');
+  const fsMod = require('fs');
+  const modFile = fsMod.readdirSync('modulos').find(f => f.startsWith('m' + i + '-'));
+  if (modFile) {
+    const htmlMod = fsMod.readFileSync('modulos/' + modFile, 'utf8');
+    const cNiv = { basico: 0, intermediario: 0, desafiador: 0 };
+    q.banco.forEach(x => { cNiv[x.nivel] = (cNiv[x.nivel] || 0) + 1; });
+    const checks = [
+      [/Banco por Dificuldade \((\d+)\)/, q.banco.length, 'Banco por Dificuldade'],
+      [/data-nivel="todos">Todos \((\d+)\)</, q.banco.length, 'Todos'],
+      [/data-nivel="basico">Básico \((\d+)\)</, cNiv.basico, 'Básico'],
+      [/data-nivel="intermediario">Intermediário \((\d+)\)</, cNiv.intermediario, 'Intermediário'],
+      [/data-nivel="desafiador">Desafiador \((\d+)\)</, cNiv.desafiador, 'Desafiador']
+    ];
+    for (const [re, exp, lbl] of checks) {
+      const mm = htmlMod.match(re);
+      if (mm && Number(mm[1]) !== exp) errs.push(modFile + ': ' + lbl + ' (' + mm[1] + ') != actual ' + exp);
+    }
+  }
   bancoTotal += q.banco.length;
   mcTotal += modMc;
   qTotal += q.professor.length + q.aluno.length + q.situacoesProblema.length + q.banco.length;

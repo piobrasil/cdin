@@ -1,10 +1,11 @@
 /* =========================================================================
    CDIN — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cdin-offline-v2026-12-28n';
+const CACHE_NAME = 'cdin-offline-v2026-12-28o';
 
 const PRECACHE_URLS = [
   "./",
+  "./arena.html",
   "./aula-inaugural.html",
   "./como-usar.html",
   "./formulas.html",
@@ -45,6 +46,7 @@ const PRECACHE_URLS = [
   "./assets/vendor/katex/fonts/KaTeX_Size3-Regular.woff2",
   "./assets/vendor/katex/fonts/KaTeX_Size4-Regular.woff2",
   "./assets/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+  "./assets/css/cdin-arena.css",
   "./assets/css/cfis-extras.css",
   "./assets/css/cfis.css",
   "./assets/css/saiba-mais.css",
@@ -60,6 +62,7 @@ const PRECACHE_URLS = [
   "./modulos/m7-momento-inercia.html",
   "./modulos/m8-eixos-paralelos.html",
   "./modulos/m9-torque-rotacao.html",
+  "./assets/js/cdin-arena.js",
   "./assets/js/cdin-lab-engine.js",
   "./assets/js/cdin-lab-extras.js",
   "./dados/cdin-exdes.js",
