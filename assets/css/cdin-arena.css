@@ -159,6 +159,25 @@
   display: flex;
 }
 
+.arena-kbd-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.arena-kbd-hint kbd {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  padding: 0.08rem 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #FFFFFF;
+}
+
 .arena-confetti-cv {
   position: fixed;
   inset: 0;
@@ -328,15 +347,82 @@
 .arena-player-chip {
   background: rgba(255, 255, 255, 0.96);
   color: #0F172A;
-  padding: 0.48rem 0.95rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
   border-radius: 999px;
   font-weight: 800;
   font-size: 1rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   animation: arenaPop 0.24s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+/* ---------- SELETOR DE AVATAR (MOBILE) ---------- */
+.arena-av-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  justify-content: center;
+}
+
+.arena-av-sec {
+  text-align: left;
+}
+
+.arena-av-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.38rem;
+}
+
+.arena-av-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.arena-av-grid.acess {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cdin-av {
+  vertical-align: middle;
+}
+
+.arena-av-btn {
+  border: 2px solid #E2E8F0;
+  background: #F8FAFC;
+  border-radius: 12px;
+  padding: 0.35rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  cursor: pointer;
+  color: #334155;
+  font-size: 0.68rem;
+  font-weight: 800;
+  transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.arena-av-btn.acess {
+  padding: 0.32rem 0.2rem;
+}
+
+.arena-av-btn:hover {
+  border-color: #FB923C;
+}
+
+.arena-av-btn.ativo {
+  border-color: #9A3412;
+  background: #FFF7ED;
+  color: #9A3412;
+  transform: scale(1.04);
+  box-shadow: 0 3px 10px rgba(154, 52, 18, 0.18);
 }
 
 .arena-player-chip button {

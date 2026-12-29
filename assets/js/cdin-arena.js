@@ -40,12 +40,18 @@
         base = new URL(dataBase, window.location.href).href;
       } catch (e) {}
     }
-    return base + 'arena.html?pin=' + encodeURIComponent(pin);
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + '&v=2026-12-28p';
   }
 
   function fmtPin(pin) {
     var s = String(pin || '');
     return s.length === 6 ? s.slice(0, 3) + ' ' + s.slice(3) : s;
+  }
+
+  function avSvg(code, sz) {
+    return (window.CDIN_AVATARES && typeof window.CDIN_AVATARES.svg === 'function')
+      ? window.CDIN_AVATARES.svg(code || 'raposa:nenhum', sz || 36)
+      : '';
   }
 
   function renderMath(el) {
@@ -67,34 +73,103 @@
     }
   }
 
-  /* ==================== WEB AUDIO (100% OFFLINE) ==================== */
+  /* ==================== WEB AUDIO (MÚSICA ESTILO KAHOOT + EFEITOS) ==================== */
   var audioCtx = null;
   var somAtivo = true;
+  var musicaHandle = null;
+  var musicaModo = null; // 'lobby' | 'pergunta' | 'urgente' | null
+  var musicaPasso = 0;
 
-  function beep(freq, dur, type, vol, delay) {
-    if (!somAtivo) return;
+  function garantirAudio() {
+    if (!somAtivo) return null;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
+      if (!AC) return null;
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      var t0 = audioCtx.currentTime + (delay || 0);
-      var o = audioCtx.createOscillator();
-      var g = audioCtx.createGain();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function beep(freq, dur, type, vol, delay) {
+    var ctx = garantirAudio(); if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
       o.type = type || 'triangle';
       o.frequency.setValueAtTime(freq, t0);
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(vol || 0.14, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(vol || 0.14, t0 + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(t0); o.stop(t0 + dur + 0.02);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.025);
     } catch (e) {}
   }
 
-  function somTick(urgente) { beep(urgente ? 880 : 620, 0.08, 'sine', urgente ? 0.12 : 0.07, 0); }
+  function kick(vol, delay) {
+    var ctx = garantirAudio(); if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(145, t0);
+      o.frequency.exponentialRampToValueAtTime(42, t0 + 0.11);
+      g.gain.setValueAtTime(vol || 0.14, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0 + 0.15);
+    } catch (e) {}
+  }
+
+  // Arranjo chiptune/marimba saltitante estilo quiz-show (16 colcheias por loop)
+  var N = {
+    C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, Bb3:233.08, B3:246.94,
+    C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, Bb4:466.16, C5:523.25,
+    D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, R:0
+  };
+  var LOOP_LOBBY_MEL = [N.F4,N.R,N.A4,N.C5,N.R,N.A4,N.G4,N.R, N.D4,N.R,N.F4,N.A4,N.R,N.G4,N.F4,N.R,
+                        N.G4,N.R,N.Bb4,N.D5,N.R,N.C5,N.Bb4,N.R, N.C5,N.R,N.A4,N.G4,N.F4,N.R,N.C4,N.R];
+  var LOOP_LOBBY_BAS = [N.F3,N.R,N.R,N.C3,N.F3,N.R,N.R,N.C3, N.D3,N.R,N.R,N.A3,N.D3,N.R,N.R,N.A3,
+                        N.G3,N.R,N.R,N.D3,N.G3,N.R,N.R,N.D3, N.C3,N.R,N.E3,N.R,N.G3,N.R,N.C3,N.R];
+  var LOOP_QUIZ_MEL  = [N.D5,N.R,N.F5,N.R,N.D5,N.C5,N.D5,N.R, N.A4,N.R,N.C5,N.R,N.Bb4,N.A4,N.G4,N.R,
+                        N.F4,N.R,N.A4,N.R,N.D5,N.R,N.C5,N.Bb4, N.A4,N.G4,N.A4,N.R,N.E4,N.R,N.G4,N.R];
+  var LOOP_QUIZ_BAS  = [N.D3,N.R,N.D3,N.R,N.A3,N.R,N.D3,N.R, N.C3,N.R,N.C3,N.R,N.G3,N.R,N.C3,N.R,
+                        N.Bb3,N.R,N.Bb3,N.R,N.F3,N.R,N.Bb3,N.R, N.A3,N.R,N.A3,N.R,N.A3,N.G3,N.F3,N.E3];
+
+  function pararMusica() {
+    if (musicaHandle) { clearInterval(musicaHandle); musicaHandle = null; }
+    musicaModo = null;
+  }
+
+  function tocarMusica(modo) {
+    if (!somAtivo) { pararMusica(); return; }
+    if (musicaModo === modo && musicaHandle) return;
+    pararMusica();
+    musicaModo = modo;
+    musicaPasso = 0;
+    var stepMs = modo === 'urgente' ? 115 : (modo === 'pergunta' ? 148 : 178);
+    var mel = modo === 'lobby' ? LOOP_LOBBY_MEL : LOOP_QUIZ_MEL;
+    var bas = modo === 'lobby' ? LOOP_LOBBY_BAS : LOOP_QUIZ_BAS;
+
+    function tickBeat() {
+      if (!somAtivo || !host.overlay || !host.overlay.classList.contains('aberto')) { pararMusica(); return; }
+      var i = musicaPasso % mel.length;
+      if (mel[i]) beep(mel[i], stepMs * 0.0014, modo === 'lobby' ? 'triangle' : 'square', modo === 'lobby' ? 0.065 : 0.042, 0);
+      if (bas[i]) beep(bas[i], stepMs * 0.0018, 'triangle', 0.095, 0);
+      if (i % 4 === 0) kick(modo === 'urgente' ? 0.14 : 0.095, 0);
+      musicaPasso++;
+    }
+    tickBeat();
+    musicaHandle = setInterval(tickBeat, stepMs);
+  }
+
+  function somTick(urgente) { beep(urgente ? 880 : 620, 0.08, 'sine', urgente ? 0.11 : 0.07, 0); }
   function somVai() { beep(523.25, 0.14, 'triangle', 0.14, 0); beep(659.25, 0.14, 'triangle', 0.14, 0.09); beep(1046.5, 0.28, 'triangle', 0.16, 0.18); }
-  function somRevelar() { beep(523.25, 0.18, 'triangle', 0.15, 0); beep(659.25, 0.18, 'triangle', 0.15, 0.1); beep(783.99, 0.3, 'triangle', 0.15, 0.2); }
+  function somRevelar() { pararMusica(); beep(523.25, 0.18, 'triangle', 0.15, 0); beep(659.25, 0.18, 'triangle', 0.15, 0.1); beep(783.99, 0.3, 'triangle', 0.15, 0.2); }
   function somPodio() {
+    pararMusica();
     [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach(function (f, i) {
       beep(f, i === 5 ? 0.55 : 0.16, 'triangle', 0.16, i * 0.12 + (i === 5 ? 0.05 : 0));
     });
@@ -172,7 +247,35 @@
   function pararTimersHost() {
     if (host.pollHandle) { clearInterval(host.pollHandle); host.pollHandle = null; }
     if (host.tickHandle) { clearInterval(host.tickHandle); host.tickHandle = null; }
+    pararMusica();
     pararConfete();
+  }
+
+  function atualizarBotaoTelaCheia() {
+    var b = host.overlay && host.overlay.querySelector('#arena-btn-full');
+    if (!b) return;
+    var ativo = !!document.fullscreenElement;
+    b.textContent = ativo ? '🗗 Sair tela cheia' : '⛶ Tela cheia';
+  }
+
+  function entrarTelaCheia() {
+    var ov = garantirOverlay();
+    try {
+      if (!document.fullscreenElement && ov.requestFullscreen) {
+        var p = ov.requestFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function alternarTelaCheia() {
+    try {
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      } else {
+        entrarTelaCheia();
+      }
+    } catch (e) {}
   }
 
   function garantirOverlay() {
@@ -187,7 +290,8 @@
       '<div class="arena-host-top">' +
         '<div class="arena-brand">🎮 <span>Arena CDIN • ' + esc(host.modulo) + '</span> <span class="arena-pin-mini" id="arena-top-pin" style="display:none;"></span></div>' +
         '<div class="arena-top-btns">' +
-          '<button type="button" class="arena-icon-btn" id="arena-btn-som" title="Alternar efeitos sonoros">🔊 Som</button>' +
+          '<button type="button" class="arena-icon-btn" id="arena-btn-full" title="Alternar tela cheia">⛶ Tela cheia</button>' +
+          '<button type="button" class="arena-icon-btn" id="arena-btn-som" title="Alternar música e efeitos sonoros">🔊 Som</button>' +
           '<button type="button" class="arena-icon-btn" id="arena-btn-fechar">✕ Fechar</button>' +
         '</div>' +
       '</div>' +
@@ -199,19 +303,49 @@
     host.topPin = ov.querySelector('#arena-top-pin');
     host.confCv = ov.querySelector('#arena-confetti-cv');
 
+    ov.querySelector('#arena-btn-full').addEventListener('click', alternarTelaCheia);
+    document.addEventListener('fullscreenchange', atualizarBotaoTelaCheia);
+
     ov.querySelector('#arena-btn-som').addEventListener('click', function () {
       somAtivo = !somAtivo;
       this.textContent = somAtivo ? '🔊 Som' : '🔇 Mudo';
+      if (!somAtivo) {
+        pararMusica();
+      } else if (host.fase === 'lobby') {
+        tocarMusica('lobby');
+      } else if (host.fase === 'pergunta') {
+        tocarMusica('pergunta');
+      }
     });
     ov.querySelector('#arena-btn-fechar').addEventListener('click', fecharOverlay);
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && host.overlay && host.overlay.classList.contains('aberto')) fecharOverlay();
+      if (!host.overlay || !host.overlay.classList.contains('aberto')) return;
+      if (ev.key === 'Escape') { fecharOverlay(); return; }
+      var tag = (ev.target && ev.target.tagName) || '';
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+      if (ev.key === 'Enter' || ev.key === 'ArrowRight' || ev.key === ' ' || ev.code === 'Space') {
+        if (host.fase === 'revelado') {
+          var bRev = host.stage.querySelector('#arena-btn-pos-rev');
+          if (bRev) { ev.preventDefault(); bRev.click(); }
+        } else if (host.fase === 'ranking') {
+          var bPrx = host.stage.querySelector('#arena-btn-prox-q');
+          if (bPrx) { ev.preventDefault(); bPrx.click(); }
+        } else if (host.fase === 'lobby') {
+          var bIni = host.stage.querySelector('#arena-btn-iniciar');
+          if (bIni) { ev.preventDefault(); bIni.click(); }
+        }
+      }
     });
     return ov;
   }
 
   function fecharOverlay() {
     pararTimersHost();
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    } catch (e) {}
     if (host.online && host.pin && host.hostKey) {
       var u = getWebAppUrl();
       if (u) {
@@ -264,6 +398,7 @@
   function renderLobby() {
     host.fase = 'lobby';
     pararConfete();
+    tocarMusica('lobby');
     host.topPin.style.display = host.online ? 'inline-block' : 'none';
     host.topPin.textContent = 'PIN: ' + fmtPin(host.pin);
 
@@ -286,7 +421,7 @@
             '<button type="button" class="arena-cta-big" id="arena-btn-iniciar">▶ Iniciar Quiz (' + host.questoes.length + ' q.)</button>' +
           '</div>' +
           '<div class="arena-players-list" id="arena-jog-lista">' +
-            (host.online ? '<span style="opacity:0.75;font-size:1rem;">Aguardando alunos escanearem o QR Code…</span>' : '<span class="arena-player-chip">🎓 Prof. Teste</span>') +
+            (host.online ? '<span style="opacity:0.75;font-size:1rem;">Aguardando alunos escanearem o QR Code…</span>' : '<span class="arena-player-chip">' + avSvg('raposa:capacete', 32) + '<span>Prof. Teste</span></span>') +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.85rem;opacity:0.88;">' +
             '<span>Mix: <strong>6 fáceis • 3 médias • 1 difícil</strong> • ' + host.tempoLim + ' s por questão</span>' +
@@ -324,7 +459,7 @@
       return;
     }
     list.innerHTML = host.jogadores.map(function (j) {
-      return '<span class="arena-player-chip">' + esc(j.nome) +
+      return '<span class="arena-player-chip">' + avSvg(j.avatar, 32) + '<span>' + esc(j.nome) + '</span>' +
         '<button type="button" data-kick="' + esc(j.token) + '" title="Remover jogador">✕</button></span>';
     }).join('');
     list.querySelectorAll('[data-kick]').forEach(function (btn) {
@@ -370,6 +505,7 @@
     host.totalResp = 0;
     host.qInicioMs = Date.now();
     host.ultSeg = host.tempoLim;
+    tocarMusica('pergunta');
     var q = host.questoes[host.qIdx];
 
     host.stage.innerHTML =
@@ -420,7 +556,7 @@
           } else {
             host.soloStreak = 0;
           }
-          host.ranking = [{ nome: 'Prof. Teste', pts: host.soloPts, streak: host.soloStreak, acertos: host.soloAcertos, ultPts: ganho, ultOk: ok, pos: 1 }];
+          host.ranking = [{ nome: 'Prof. Teste', avatar: 'raposa:capacete', pts: host.soloPts, streak: host.soloStreak, acertos: host.soloAcertos, ultPts: ganho, ultOk: ok, pos: 1 }];
           host.jogadores = host.ranking.slice();
           revelarQuestao();
         });
@@ -441,6 +577,7 @@
       if (fill) fill.style.width = pct + '%';
       if (seg !== host.ultSeg && seg > 0 && seg <= 5) {
         host.ultSeg = seg;
+        tocarMusica('urgente');
         somTick(true);
       }
       if (restMs <= 0) {
@@ -486,7 +623,8 @@
             }).join('') +
           '</div>' +
           '<div class="arena-res-box"><strong>Resolução:</strong> ' + q.res + '</div>' +
-          '<div style="display:flex;justify-content:flex-end;">' +
+          '<div style="display:flex;justify-content:flex-end;align-items:center;gap:0.75rem;flex-wrap:wrap;">' +
+            '<span class="arena-kbd-hint">Atalho: <kbd>Enter</kbd> <kbd>→</kbd> <kbd>Espaço</kbd></span>' +
             '<button type="button" class="arena-cta-big amber" id="arena-btn-pos-rev">' + (ultQ ? '🏆 Ver Pódio Final' : '📊 Ranking →') + '</button>' +
           '</div>' +
         '</div>';
@@ -518,12 +656,14 @@
             var delta = j.ultPts > 0 ? '<span class="arena-rank-delta">+' + j.ultPts + '</span>' : '';
             return '<div class="arena-rank-row' + pcls + '" style="animation-delay:' + (idx * 0.08) + 's;">' +
               '<span class="arena-rank-pos">' + (idx + 1) + '</span>' +
+              avSvg(j.avatar, 40) +
               '<div class="arena-rank-name">' + esc(j.nome) + fire + '</div>' +
               '<div style="text-align:right;"><div class="arena-rank-pts">' + j.pts + ' pts</div>' + delta + '</div>' +
             '</div>';
           }).join('') : '<div style="opacity:0.85;text-align:center;">Nenhum jogador pontuou ainda.</div>') +
         '</div>' +
-        '<button type="button" class="arena-cta-big" id="arena-btn-prox-q" style="margin-top:0.5rem;">▶ Próxima Questão (' + (host.qIdx + 2) + '/' + host.questoes.length + ')</button>';
+        '<button type="button" class="arena-cta-big" id="arena-btn-prox-q" style="margin-top:0.5rem;">▶ Próxima Questão (' + (host.qIdx + 2) + '/' + host.questoes.length + ')</button>' +
+        '<span class="arena-kbd-hint" style="margin-top:0.2rem;">Atalho: <kbd>Enter</kbd> <kbd>→</kbd> <kbd>Espaço</kbd></span>';
 
       host.stage.querySelector('#arena-btn-prox-q').addEventListener('click', function () {
         if (host.online) {
@@ -551,7 +691,9 @@
       var p1 = rk[0], p2 = rk[1], p3 = rk[2];
       function podCol(j, cls, medal) {
         if (!j) return '<div class="arena-pod-col ' + cls + '"><div class="arena-pod-block">' + medal + '</div></div>';
+        var avSz = cls === 'p1' ? 84 : (cls === 'p2' ? 70 : 62);
         return '<div class="arena-pod-col ' + cls + '">' +
+          avSvg(j.avatar, avSz) +
           '<div class="arena-pod-name">' + esc(j.nome) + '</div>' +
           '<div class="arena-pod-pts">' + j.pts + ' pts • ' + j.acertos + '/' + host.questoes.length + '</div>' +
           '<div class="arena-pod-block">' + medal + '</div>' +
@@ -736,12 +878,14 @@
       });
       painel.querySelector('#arena-launch-online').addEventListener('click', function () {
         host.online = true;
+        entrarTelaCheia();
         abrirOnline();
       });
       painel.querySelector('#arena-launch-solo').addEventListener('click', function () {
         host.online = false;
         host.pin = ''; host.hostKey = '';
         garantirOverlay().classList.add('aberto');
+        entrarTelaCheia();
         renderLobby();
       });
     }

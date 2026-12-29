@@ -1,7 +1,7 @@
 /* =========================================================================
    CDIN — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cdin-offline-v2026-12-28o';
+const CACHE_NAME = 'cdin-offline-v2026-12-28p';
 
 const PRECACHE_URLS = [
   "./",
@@ -23,6 +23,14 @@ const PRECACHE_URLS = [
   "./assets/img/icon-512.png",
   "./assets/img/apple-touch-icon.png",
   "./assets/img/prof-pedro-ivo.png",
+  "./assets/img/avatares/cachorro.jpg",
+  "./assets/img/avatares/coelho.jpg",
+  "./assets/img/avatares/coruja.jpg",
+  "./assets/img/avatares/gato.jpg",
+  "./assets/img/avatares/panda.jpg",
+  "./assets/img/avatares/raposa.jpg",
+  "./assets/img/avatares/sapo.jpg",
+  "./assets/img/avatares/urso.jpg",
   "./assets/vendor/katex/katex.min.css",
   "./assets/vendor/katex/katex.min.js",
   "./assets/vendor/katex/auto-render.min.js",
@@ -63,6 +71,7 @@ const PRECACHE_URLS = [
   "./modulos/m8-eixos-paralelos.html",
   "./modulos/m9-torque-rotacao.html",
   "./assets/js/cdin-arena.js",
+  "./assets/js/cdin-avatares.js",
   "./assets/js/cdin-lab-engine.js",
   "./assets/js/cdin-lab-extras.js",
   "./dados/cdin-exdes.js",
