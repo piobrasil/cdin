@@ -32,27 +32,32 @@
 
     // Painel esquerdo: suporte, polia, cabo desenrolando e DCL
     L.drawPanel(ctx, 20, 48, 490, 336, 'Dinâmica Acoplada (queda h = 2,0 m)', T);
-    var cx = 240, cy = 148, Rpx = 68;
+    var cx = 240, cy = 168;
+    // Raio visual proporcional ao slider R (0,10 m → 24 px; 0,80 m → 76 px)
+    var Rpx = 24 + ((b.R - 0.1) / 0.7) * 52;
     // Teto/mancal fixo
     L.drawHatch(ctx, cx - 54, 72, 108, 12, 'top', T);
     ctx.strokeStyle = T.axis; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(cx, 84); ctx.lineTo(cx, cy); ctx.stroke();
 
-    // Cabo desenrolando proporcional à queda real
-    var blkTop = 192 + (yDrop / fallH) * 116;
+    // Cabo desenrolando proporcional à queda real (sem colidir com a polia no R máximo)
+    var blkW = 48, blkH = 34;
+    var blkTop = 224 + (yDrop / fallH) * 90;
     ctx.strokeStyle = T.axis; ctx.lineWidth = 2.8;
     ctx.beginPath(); ctx.moveTo(cx + Rpx, cy); ctx.lineTo(cx + Rpx, blkTop); ctx.stroke();
 
-    L.drawWheel(ctx, cx, cy, Rpx, thetaCur, T.primary, false, 'Polia M=' + b.Mp + ' kg', T);
-    L.drawCurvedArrow(ctx, cx, cy, Rpx + 14, -0.5, 0.7, T.danger, false, hide ? 'α=?' : 'α', 2.4);
+    L.drawWheel(ctx, cx, cy, Rpx, thetaCur, T.primary, false, '', T);
+    L.drawCurvedArrow(ctx, cx, cy, Rpx + 14, Math.PI - 0.55, Math.PI + 0.55, T.danger, false, hide ? 'α=?' : 'α', 2.4);
 
     // Piso
     L.drawHatch(ctx, 64, 354, 412, 12, 'h', T);
     // Bloco
-    L.drawBlock(ctx, cx + Rpx - 28, blkTop, 56, 40, T.accent, b.m + ' kg', T);
+    L.drawBlock(ctx, cx + Rpx - blkW / 2, blkTop, blkW, blkH, T.accent, b.m + ' kg', T);
     // Vetores DCL
-    L.drawArrow(ctx, cx + Rpx, blkTop + 40, cx + Rpx, Math.min(368, blkTop + 76), T.danger, 2.8, 'P=' + L.fmt(b.m * g, 0) + 'N', { offX: 46, offY: 0, head: 7 });
-    L.drawArrow(ctx, cx + Rpx, blkTop, cx + Rpx, blkTop - 38, T.ok, 2.8, hide ? 'T=?' : 'T=' + L.fmt(tr, 0) + 'N', { offX: 46, offY: 0, head: 7 });
+    L.drawArrow(ctx, cx + Rpx, blkTop + blkH, cx + Rpx, Math.min(368, blkTop + blkH + 34), T.danger, 2.8, 'P=' + L.fmt(b.m * g, 0) + 'N', { offX: 46, offY: 0, head: 7 });
+    L.drawArrow(ctx, cx + Rpx, blkTop, cx + Rpx, blkTop - 36, T.ok, 2.8, hide ? 'T=?' : 'T=' + L.fmt(tr, 0) + 'N', { offX: 46, offY: 0, head: 7 });
+    // Legenda fixa da polia sem sobrepor cabo/bloco em nenhum raio R
+    L.drawBadge(ctx, 134, 332, 'Polia M=' + b.Mp + ' kg • R=' + L.fmt(b.R, 2) + ' m', T.primary, T.card, 'center', '700 10px ui-monospace, monospace');
 
     // Painel direito: Tabela + Balanço de Energia U → K_trans + K_rot
     L.drawPanel(ctx, 528, 48, 412, 336, 'Resultados SI & Conservação de Energia', T);

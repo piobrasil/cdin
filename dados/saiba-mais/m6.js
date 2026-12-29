@@ -10,7 +10,7 @@
   "codigo": "M6",
   "unidade": "Unidade 2",
   "titulo": "Rotação de Corpos Rígidos & Transmissões",
-  "subtitulo": "Equações do MCUV (α constante), transmissão por correias e correntes, engrenagens externas/internas e trens compostos com eixos coaxiais (Awano Cap. 4.1.7).",
+  "subtitulo": "Equações do MCUV (α constante), transmissão por correias e correntes, engrenagens externas/internas e trens compostos com eixos coaxiais.",
   "arquivoModulo": "modulos/m6-rotacao-corpos.html",
   "topicos": [
     {

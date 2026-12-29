@@ -10,7 +10,7 @@
   "codigo": "M10",
   "unidade": "Unidade 3",
   "titulo": "Momento Angular e Conservação",
-  "subtitulo": "Definição escalar L = I·ω, forma vetorial para partículas L = r × p, princípio da conservação do momento angular e balanço energético K = L²/(2I) (Awano Cap. 6.1–6.2).",
+  "subtitulo": "Definição escalar L = I·ω, forma vetorial para partículas L = r × p, princípio da conservação do momento angular e balanço energético K = L²/(2I).",
   "arquivoModulo": "modulos/m10-momento-angular.html",
   "topicos": [
     {

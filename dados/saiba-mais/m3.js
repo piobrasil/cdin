@@ -10,7 +10,7 @@
   "codigo": "M3",
   "unidade": "Unidade 1",
   "titulo": "Momento Linear, Conservação & Colisões",
-  "subtitulo": "Quantidade de movimento vetorial p = m·v, conservação em sistemas isolados, coeficiente de restituição (e) e balanço energético nas colisões elásticas, parciais e plásticas (Awano Cap. 3.1–3.4).",
+  "subtitulo": "Quantidade de movimento vetorial p = m·v, conservação em sistemas isolados, coeficiente de restituição (e) e balanço energético nas colisões elásticas, parciais e plásticas.",
   "arquivoModulo": "modulos/m3-momento-linear.html",
   "topicos": [
     {

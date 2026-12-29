@@ -10,7 +10,7 @@
   "codigo": "M7",
   "unidade": "Unidade 2",
   "titulo": "Momento de Inércia de Massa",
-  "subtitulo": "Significado físico de I = Σm·r², cálculo por integração contínua ∫r²dm, tabela clássica de fatores c = I/(MR²) e raio de giração k (Awano Cap. 5.1.1–5.1.2).",
+  "subtitulo": "Significado físico de I = Σm·r², cálculo por integração contínua ∫r²dm, tabela clássica de fatores c = I/(MR²) e raio de giração k.",
   "arquivoModulo": "modulos/m7-momento-inercia.html",
   "topicos": [
     {

@@ -10,7 +10,7 @@
   "codigo": "M1",
   "unidade": "Unidade 1",
   "titulo": "Cinemática de Partículas (Cálculo)",
-  "subtitulo": "Movimento retilíneo geral com aceleração variável: derivadas v = ds/dt e a = dv/dt, integração dupla com condições iniciais, eliminação do tempo a·ds = v·dv e distância total com inversão de sentido (Awano Cap. 2.1–2.2).",
+  "subtitulo": "Movimento retilíneo geral com aceleração variável: derivadas v = ds/dt e a = dv/dt, integração dupla com condições iniciais, eliminação do tempo a·ds = v·dv e distância total com inversão de sentido.",
   "arquivoModulo": "modulos/m1-cinematica-particulas.html",
   "topicos": [
     {

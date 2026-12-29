@@ -10,7 +10,7 @@
   "codigo": "M5",
   "unidade": "Unidade 2",
   "titulo": "Rotação de Partículas (Cinemática Angular)",
-  "subtitulo": "Coordenadas angulares (θ, ω, α) em radianos, conversão industrial RPM ↔ Hz ↔ T ↔ rad/s, ponte linear–angular (s, v, a<sub>t</sub>) e aceleração centrípeta/resultante (Awano Cap. 4.1.1–4.1.6).",
+  "subtitulo": "Coordenadas angulares (θ, ω, α) em radianos, conversão industrial RPM ↔ Hz ↔ T ↔ rad/s, ponte linear–angular (s, v, a<sub>t</sub>) e aceleração centrípeta/resultante.",
   "arquivoModulo": "modulos/m5-rotacao-particulas.html",
   "topicos": [
     {

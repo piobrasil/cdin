@@ -10,7 +10,7 @@
   "codigo": "M11",
   "unidade": "Unidade 3",
   "titulo": "Teorema do Impulso na Rotação",
-  "subtitulo": "Impulso angular J<sub>ang</sub> = ∫τ dt = ΔL, integração de gráficos τ–t variáveis, polias duplas escalonadas acopladas a blocos e choque excêntrico em barra com pino liso (Awano Cap. 6.3).",
+  "subtitulo": "Impulso angular J<sub>ang</sub> = ∫τ dt = ΔL, integração de gráficos τ–t variáveis, polias duplas escalonadas acopladas a blocos e choque excêntrico em barra com pino liso.",
   "arquivoModulo": "modulos/m11-impulso-rotacao.html",
   "topicos": [
     {

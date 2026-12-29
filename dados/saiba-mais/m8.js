@@ -10,7 +10,7 @@
   "codigo": "M8",
   "unidade": "Unidade 2",
   "titulo": "Teorema dos Eixos Paralelos (Steiner)",
-  "subtitulo": "Translação de eixos I<sub>O</sub> = I<sub>cm</sub> + M·d², prova de que I<sub>cm</sub> é o mínimo absoluto, resultados clássicos na borda e superposição de corpos compostos e furos (Awano Cap. 5.1.3).",
+  "subtitulo": "Translação de eixos I<sub>O</sub> = I<sub>cm</sub> + M·d², prova de que I<sub>cm</sub> é o mínimo absoluto, resultados clássicos na borda e superposição de corpos compostos e furos.",
   "arquivoModulo": "modulos/m8-eixos-paralelos.html",
   "topicos": [
     {

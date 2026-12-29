@@ -10,7 +10,7 @@
   "codigo": "M9",
   "unidade": "Unidade 3",
   "titulo": "Torque, 2ª Lei & Energia na Rotação",
-  "subtitulo": "Torque τ = r·F·sen θ, 2ª Lei de Newton para rotação (Στ = Iα), trabalho e energia cinética rotacional (K<sub>rot</sub> = ½Iω²) e potência mecânica em eixos P = τ·ω (Awano Cap. 5.2–5.3).",
+  "subtitulo": "Torque τ = r·F·sen θ, 2ª Lei de Newton para rotação (Στ = Iα), trabalho e energia cinética rotacional (K<sub>rot</sub> = ½Iω²) e potência mecânica em eixos P = τ·ω.",
   "arquivoModulo": "modulos/m9-torque-rotacao.html",
   "topicos": [
     {

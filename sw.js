@@ -1,7 +1,7 @@
 /* =========================================================================
    CDIN — Service Worker (Modo Offline Completo + Revalidação Imediata)
    ========================================================================= */
-const CACHE_NAME = 'cdin-offline-v2026-12-28m';
+const CACHE_NAME = 'cdin-offline-v2026-12-28n';
 
 const PRECACHE_URLS = [
   "./",

@@ -10,7 +10,7 @@
   "codigo": "M4",
   "unidade": "Unidade 1",
   "titulo": "Teorema do Impulso Linear",
-  "subtitulo": "Impulso J = ∫F(t)dt = Δp, leitura e integração de gráficos F–t, efeito do rebote na multiplicação do impulso por (1 + e) e engenharia de amortecimento (Awano Cap. 3.2–3.3).",
+  "subtitulo": "Impulso J = ∫F(t)dt = Δp, leitura e integração de gráficos F–t, efeito do rebote na multiplicação do impulso por (1 + e) e engenharia de amortecimento.",
   "arquivoModulo": "modulos/m4-impulso-linear.html",
   "topicos": [
     {

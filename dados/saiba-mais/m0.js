@@ -10,7 +10,7 @@
   "codigo": "M0",
   "unidade": "Unidade 1",
   "titulo": "Introdução e Revisão: MRU, MRUV & Leis de Newton",
-  "subtitulo": "Escopo da Dinâmica Aplicada, equações fundamentais do movimento retilíneo, vetores no plano e Diagrama de Corpo Livre com a 2ª Lei de Newton (Awano Cap. 1 • Aula #1).",
+  "subtitulo": "Escopo da Dinâmica Aplicada, equações fundamentais do movimento retilíneo, vetores no plano e Diagrama de Corpo Livre com a 2ª Lei de Newton.",
   "arquivoModulo": "modulos/m0-revisao.html",
   "topicos": [
     {
