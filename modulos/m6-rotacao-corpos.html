@@ -17,6 +17,7 @@
   <title>M6 — Rotação de Corpos Rígidos & Transmissões • CDIN</title>
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="../assets/css/cfis.css" />
+  <link rel="stylesheet" href="../assets/css/cdin-arena.css?v=2026-12-28p" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 </head>
 <body data-base="../" data-pagina="modulos/m6-rotacao-corpos.html" data-aba-inicial="conceito">
@@ -350,11 +351,13 @@
       <section class="tab-panel" data-panel="pratica">
         <div class="ex-subtabs" role="tablist">
           <button type="button" class="ex-subtab ativo" data-ex-tab="professor">Exercícios do Professor</button>
+          <button type="button" class="ex-subtab" data-ex-tab="arena" data-requer-senha="true" data-auth-titulo="Arena ao Vivo (Estilo Kahoot) • M6">🔒 Kahoot CDIN</button>
           <button type="button" class="ex-subtab" data-ex-tab="aluno">Exercícios do Aluno</button>
           <button type="button" class="ex-subtab" data-ex-tab="sp">Situações-Problema (SP1 &amp; SP2)</button>
           <button type="button" class="ex-subtab" data-ex-tab="banco">Banco por Dificuldade (42)</button>
         </div>
         <div id="ex-panel-professor" class="ex-subpanel ativo"></div>
+        <div id="ex-panel-arena" class="ex-subpanel"></div>
         <div id="ex-panel-aluno" class="ex-subpanel"></div>
         <div id="ex-panel-sp" class="ex-subpanel"></div>
         <div id="ex-panel-banco" class="ex-subpanel">
@@ -415,5 +418,7 @@
   <script src="../dados/cdin-bancadas-saiba-mais.js"></script>
   <script src="../assets/js/cdin-lab-extras.js"></script>
   <script src="../assets/js/cfis-eleicao.js"></script>
+  <script src="../assets/js/cdin-avatares.js?v=2026-12-28p"></script>
+  <script src="../assets/js/cdin-arena.js?v=2026-12-28p"></script>
 </body>
 </html>
