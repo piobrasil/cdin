@@ -43,7 +43,7 @@
       } catch (e) {}
     }
     var extra = (host.modo === 'checkin') ? '&modo=checkin' : '';
-    return base + 'arena.html?pin=' + encodeURIComponent(pin) + extra + '&v=2026-12-28u';
+    return base + 'arena.html?pin=' + encodeURIComponent(pin) + extra + '&v=2026-12-29a';
   }
 
   /* ==================== LINK ULTRA-CURTO (JSONP is.gd + fallback /j) ==================== */
